@@ -124,6 +124,9 @@
   font-size: 14px;
   color: var(--muted2);
 }
+[dir="rtl"] .sign {
+  --dx: 1;
+}
 
 .principles {
   display: grid;
@@ -159,11 +162,16 @@
 }
 
 /* Scroll-driven choreography.
-   `contain X% contain Y%` = while the section is pinned (0% = pin starts, 100% = pin ends). */
+   `contain X% contain Y%` = while the section is pinned (0% = pin starts, 100% = pin ends).
+   Timeline: 0–9% intro (line + quote mark) → 0–66% words light up one by one →
+   66–72% signature → 70–91% principle cards → 74–92% the quote steps back to give them focus. */
 @supports (animation-timeline: view()) {
   .word {
-    animation: lit linear both;
+    animation: word-in linear both;
     animation-timeline: --mf;
+  }
+  .hl {
+    animation-name: word-hl;
   }
   .orb {
     animation: slide linear both;
@@ -184,39 +192,63 @@
     animation-timeline: --mf;
     animation-range: var(--mark-range);
   }
-  .sign {
-    animation: lit linear both;
+  .text {
+    animation: settle linear both;
     animation-timeline: --mf;
-    animation-range: contain 66% contain 72%;
+    animation-range: contain 74% contain 92%;
+  }
+  .sign {
+    animation: sign-in linear both;
+    animation-timeline: --mf;
+    animation-range: contain 66% contain 73%;
   }
   .pr {
-    animation: up linear both;
+    animation: card-in linear both;
     animation-timeline: --mf;
   }
   .pr:nth-child(1) {
-    animation-range: contain 70% contain 80%;
+    animation-range: contain 70% contain 82%;
   }
   .pr:nth-child(2) {
-    animation-range: contain 73% contain 83%;
+    animation-range: contain 73% contain 85%;
   }
   .pr:nth-child(3) {
-    animation-range: contain 76% contain 86%;
+    animation-range: contain 76% contain 88%;
   }
   .pr:nth-child(4) {
-    animation-range: contain 79% contain 89%;
+    animation-range: contain 79% contain 91%;
   }
 }
+
+/* Reduced motion: scroll-driven animations ignore the global duration override, so switch them off here
+   and show the finished state (everything readable, nothing moving). */
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .orb,
+  .orb2,
+  .line,
+  .quoteMark,
+  .hl::after,
+  .text,
+  .sign,
+  .pr {
+    animation: none;
+  }
+}
+
+/* Easing is set per keyframe: a scroll-linked animation is "linear" overall, but each segment can still ease. */
 @keyframes slide {
   from {
-    transform: translateX(-35%) scale(0.8);
+    transform: translateX(-35%) scale(0.8) rotate(-18deg);
   }
   to {
-    transform: translateX(35%) scale(1.2);
+    transform: translateX(35%) scale(1.2) rotate(18deg);
   }
 }
 @keyframes grow {
   from {
     transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   to {
     transform: scaleX(1);
@@ -225,7 +257,8 @@
 @keyframes quote {
   from {
     opacity: 0;
-    transform: translateY(40px) rotate(-12deg);
+    transform: translateY(48px) rotate(-14deg) scale(0.8);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   to {
     opacity: 0.16;
@@ -288,23 +321,80 @@
     transform: translate(70px, -50px) scale(1.18);
   }
 }
-@keyframes lit {
+/* Words rise out of a blur into focus. `translate`/`scale` (not `transform`) keep the highlighter's own transform free. */
+@keyframes word-in {
   from {
-    opacity: 0.14;
-    filter: blur(3px);
+    opacity: 0.12;
+    filter: blur(6px);
+    translate: 0 0.32em;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   to {
     opacity: 1;
     filter: blur(0);
+    translate: none;
   }
 }
-@keyframes up {
+/* Highlighted words add a small overshoot so they land with emphasis. */
+@keyframes word-hl {
   from {
-    opacity: 0;
-    transform: translateY(80px) scale(0.97);
+    opacity: 0.12;
+    filter: blur(6px);
+    translate: 0 0.32em;
+    scale: 0.94;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(0);
+    translate: none;
+    scale: 1.06;
+    animation-timing-function: ease-in-out;
   }
   to {
     opacity: 1;
-    transform: none;
+    filter: blur(0);
+    translate: none;
+    scale: 1;
+  }
+}
+/* Once the principles arrive, the quote steps back a little. */
+@keyframes settle {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0.6;
+    translate: 0 -14px;
+  }
+}
+@keyframes sign-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: calc(var(--dx, -1) * 22px) 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: none;
+  }
+}
+/* Uses `translate`/`scale` (not `transform`) so the card's hover lift is not overridden by the animation's final frame. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 72px;
+    scale: 0.94;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: none;
+    scale: none;
   }
 }
