@@ -1,0 +1,117 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 22px;
+}
+
+/* Card with an animated conic-gradient border that appears on hover */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 1px;
+  background: var(--line2);
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent 0 62%, #bee27c 75%, #c9b3f5 86%, #f7b99a 94%, transparent 100%);
+  animation: spin 4.5s linear infinite paused;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card:hover::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  border-radius: 27px;
+  background: var(--tile2);
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+.inner::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -120px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 226, 124, 0.3), transparent 65%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.6s,
+    transform 0.8s var(--ease-out-soft);
+}
+.card:hover .inner::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line2);
+  transition: transform 0.7s var(--ease-spring);
+}
+.card:hover .icon {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+.num {
+  position: absolute;
+  inset-inline-end: 30px;
+  top: 24px;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line2);
+  transition: transform 0.7s var(--ease-out-soft);
+}
+.card:hover .num {
+  transform: translateY(10px) scale(1.15);
+}
+
+.title {
+  margin: 14px 0 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+}
+@media (max-width: 640px) {
+  .inner {
+    padding: 28px;
+  }
+}
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

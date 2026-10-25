@@ -1,0 +1,26 @@
+{
+  "label": "01 / About",
+  "title": { "a": "A developer with a ", "b": "designer’s", "c": " eye." },
+  "lead": {
+    "a": "I’m Fatima — a frontend developer who turns ideas and designs into interfaces people ",
+    "b": "enjoy",
+    "c": " using."
+  },
+  "body": "From academic platforms to brand landing pages, I focus on what makes a product feel finished: clean components, smooth motion, and layouts that hold up on every screen.",
+  "education": { "label": "Education", "title": "B.Sc. Computer Science", "text": "University of Technology" },
+  "focus": {
+    "label": "Focus",
+    "title": "React · TypeScript · Next.js",
+    "text": "Modern, component-driven interfaces that scale."
+  },
+  "cares": {
+    "label": "What I care about",
+    "items": ["Clean code", "Calm interfaces", "Meaningful motion", "Accessibility", "Pixel accuracy"]
+  },
+  "availability": {
+    "label": "Availability",
+    "title": "Open to work",
+    "text": "Taking on new frontend projects — landing pages, dashboards and web apps.",
+    "cta": "Start a project"
+  }
+}

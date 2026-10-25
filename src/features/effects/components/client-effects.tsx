@@ -1,0 +1,124 @@
+"use client";
+
+import { useEffect, type CSSProperties } from "react";
+import { cn } from "@/lib/cn";
+import { playSound } from "@/shared/sound/sound-engine";
+import { usePreferences } from "@/shared/stores/preferences-store";
+import { useClickBursts } from "../hooks/use-click-bursts";
+import s from "./effects.module.css";
+
+const HOVER_TARGETS = "a,button,.pill,[data-sound]";
+
+/**
+ * Global, invisible-until-used effects:
+ * - restores saved preferences (sound on/off)
+ * - click fireworks + click / hover sounds
+ * - fallbacks for browsers without scroll-driven animations
+ */
+export function ClientEffects() {
+  const bursts = useClickBursts();
+
+  // Restore the saved sound preference (default: ON).
+  useEffect(() => {
+    void usePreferences.persist.rehydrate();
+  }, []);
+
+  // Tiny "tick" when hovering interactive things (desktop only).
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    let last: Element | null = null;
+    const onOver = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.(HOVER_TARGETS) ?? null;
+      if (el === last) return;
+      last = el;
+      if (el && usePreferences.getState().sound) playSound("hover");
+    };
+    document.addEventListener("mouseover", onOver, { passive: true });
+    return () => document.removeEventListener("mouseover", onOver);
+  }, []);
+
+  // Pause looping animations of big decorative areas while they're off-screen (saves battery & CPU).
+  // (Other sections use `content-visibility: auto`, which the browser skips natively.)
+  useEffect(() => {
+    const zones = document.querySelectorAll<HTMLElement>("[data-loop-zone]");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((en) => {
+          if (en.isIntersecting) delete (en.target as HTMLElement).dataset.paused;
+          else (en.target as HTMLElement).dataset.paused = "";
+        }),
+      { rootMargin: "200px 0px" },
+    );
+    zones.forEach((z) => io.observe(z));
+    return () => io.disconnect();
+  }, []);
+
+  // Fallbacks: scroll progress + scroll reveals for browsers without animation-timeline.
+  useEffect(() => {
+    const root = document.documentElement;
+    const cleanups: (() => void)[] = [];
+
+    if (!CSS.supports("animation-timeline: scroll()")) {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const max = root.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        root.style.setProperty("--sp", p.toFixed(4));
+        root.style.setProperty("--ring-o", p > 0.04 ? "1" : "0");
+        root.style.setProperty("--ring-v", p > 0.04 ? "visible" : "hidden");
+      };
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      cleanups.push(() => window.removeEventListener("scroll", onScroll));
+    }
+
+    if (!CSS.supports("animation-timeline: view()")) {
+      root.classList.add("js-reveal");
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              io.unobserve(en.target);
+            }
+          }),
+        { rootMargin: "0px 0px -12% 0px" },
+      );
+      document.querySelectorAll(".up, .jin, .up-item").forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    }
+
+    return () => cleanups.forEach((c) => c());
+  }, []);
+
+  return (
+    <>
+      {bursts.map((b) => (
+        <div key={b.id} className={s.burst} aria-hidden style={{ left: b.x, top: b.y }}>
+          <span className={s.bloom} style={{ "--c": b.colors[0] } as CSSProperties} />
+          <span className={s.ringFx} style={{ borderColor: b.colors[0] }} />
+          <span className={cn(s.ringFx, s.r2)} style={{ borderColor: b.colors[1] }} />
+          <span className={cn(s.ringFx, s.r3)} style={{ borderColor: b.colors[2] }} />
+          {b.sparks.map((p, i) => (
+            <span key={i} className={s.arm} style={{ transform: `rotate(${p.angle.toFixed(1)}deg)` }}>
+              <span
+                className={cn(s.spark, p.reach && s[p.reach])}
+                style={{
+                  width: p.size,
+                  height: p.size,
+                  background: p.color,
+                  boxShadow: `0 0 10px ${p.color}`,
+                  animationDelay: `${p.delay.toFixed(2)}s`,
+                }}
+              />
+            </span>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}

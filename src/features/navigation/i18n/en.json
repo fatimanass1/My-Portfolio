@@ -1,0 +1,17 @@
+{
+  "links": {
+    "about": "About",
+    "services": "Services",
+    "work": "Work",
+    "journey": "Journey",
+    "guestbook": "Guestbook",
+    "contact": "Contact"
+  },
+  "talk": "Let’s talk",
+  "menu": "Menu",
+  "mainNav": "Main",
+  "langButton": "ع",
+  "langAria": "التبديل إلى العربية",
+  "themeAria": "Toggle light and dark mode",
+  "soundAria": "Toggle interface sounds"
+}

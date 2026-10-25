@@ -1,0 +1,29 @@
+{
+  "label": "05 / Guestbook",
+  "title": { "a": "Leave a ", "b": "mark" },
+  "text": "Sign the wall — say hi, share a thought, or just leave your name.",
+  "wall": "Guestbook notes",
+  "name": "Your name",
+  "namePlaceholder": "e.g. Sara",
+  "message": "Your note",
+  "messagePlaceholder": "Say something nice…",
+  "paper": "Paper",
+  "paperAria": "Paper color {n}",
+  "doodle": "Doodle",
+  "doodles": { "star": "Star", "heart": "Heart", "flower": "Flower", "sparkle": "Sparkle" },
+  "submit": "Pin it to the wall",
+  "sending": "Pinning…",
+  "thanks": "Pinned! Thanks for stopping by ✦",
+  "hello": "Hi! Thanks for visiting — leave me a note ✦",
+  "empty": "Your note here",
+  "errors": {
+    "name_required": "Please add your name and a short note.",
+    "message_required": "Please add your name and a short note.",
+    "name_too_long": "That name is a bit long.",
+    "message_too_long": "Keep the note under 90 characters.",
+    "no_links": "Links aren’t allowed on the wall.",
+    "rate_limited": "Whoa, that’s a lot of notes! Try again in a few minutes.",
+    "network": "You seem to be offline. Try again.",
+    "default": "Something went wrong — please try again."
+  }
+}

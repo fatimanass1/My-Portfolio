@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Open to work · Frontend Developer",
+  "intro": "I craft fast, accessible interfaces with React and TypeScript — where every hover, scroll and transition feels intentional.",
+  "seeWork": "See my work",
+  "touch": "Get in touch",
+  "scroll": "Scroll to explore",
+  "edu": "B.Sc. Computer Science — University of Technology",
+  "layers": {
+    "design": "01 · Design",
+    "code": "02 · Code",
+    "ui": "03 · Interface",
+    "hint": "Hover to explode the layers",
+    "hire": "Hire me"
+  },
+  "marquee": ["Interfaces", "Motion", "Accessibility", "Performance", "Design systems", "Pixel care"],
+  "oneMore": "one more…"
+}

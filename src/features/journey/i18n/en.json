@@ -1,0 +1,23 @@
+{
+  "label": "04 / Journey",
+  "title": { "a": "How I got ", "b": "here" },
+  "text": "From a CS classroom to shipping real products — and still climbing.",
+  "items": [
+    {
+      "year": "2021 — 2025",
+      "title": "B.Sc. Computer Science",
+      "text": "University of Technology — programming foundations, HTML, CSS, JavaScript and UI/UX design."
+    },
+    {
+      "year": "During university",
+      "title": "University & graduation projects",
+      "text": "Built small web projects throughout my studies, then wrapped it all up with my graduation project."
+    },
+    {
+      "year": "Apr 2026 — Present",
+      "title": "Frontend Developer at SAS",
+      "text": "Simple Applicable Solutions — building web platforms, dashboards and company websites, from academic publishing and assessment systems to internal HR tools, with Next.js, React, TypeScript and Tailwind."
+    },
+    { "year": "Next", "title": "What’s next?", "text": "Open to new challenges — and always learning." }
+  ]
+}

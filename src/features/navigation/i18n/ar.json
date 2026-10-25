@@ -1,0 +1,17 @@
+{
+  "links": {
+    "about": "عنّي",
+    "services": "خدماتي",
+    "work": "أعمالي",
+    "journey": "مسيرتي",
+    "guestbook": "سجل الزوار",
+    "contact": "تواصل"
+  },
+  "talk": "لنتحدّث",
+  "menu": "القائمة",
+  "mainNav": "التنقّل الرئيسي",
+  "langButton": "EN",
+  "langAria": "Switch to English",
+  "themeAria": "التبديل بين الوضع الفاتح والداكن",
+  "soundAria": "تشغيل أصوات الواجهة أو إيقافها"
+}

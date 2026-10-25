@@ -1,0 +1,100 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens. Dark is the default; light overrides below.
+   The theme is set on <html data-theme="…"> before first paint.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --accent: #bee27c;
+  --accent-ink: #bee27c;
+  --grad: linear-gradient(100deg, #bee27c, #c9b3f5, #f7b99a, #bee27c);
+
+  --bg: #0b0d0c;
+  --bg2: #0e110f;
+  --bg3: #0d0f0e;
+  --band: linear-gradient(90deg, #0e110f, #15131c 50%, #0e110f);
+  --text: #edf1ea;
+  --muted: #b9c1b6;
+  --muted2: #9ba39a;
+  --soft: #d6dcd3;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.14);
+  --chip: rgba(255, 255, 255, 0.05);
+  --chip2: rgba(255, 255, 255, 0.07);
+  --nav: rgba(14, 17, 15, 0.72);
+  --tile: rgba(18, 21, 19, 0.78);
+  --tile2: #101311;
+  --stroke: rgba(237, 241, 234, 0.5);
+  --grid: rgba(255, 255, 255, 0.035);
+  --dot: rgba(255, 255, 255, 0.09);
+  --lilac: #c9b3f5;
+  --peach: #f7b99a;
+  --pink: #f4a6c0;
+  --sky: #8fd3f4;
+  --pist: #bee27c;
+  --violet: #9b7bf0;
+  --hover: #bee27c;
+  --on-lilac: #0b0d0c;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --card1: linear-gradient(150deg, #19152a, #121314 60%);
+  --card2: linear-gradient(150deg, #141c12, #121314 60%);
+  --card3: linear-gradient(150deg, #261a13, #121314 60%);
+  --card4: linear-gradient(150deg, #27151e, #121314 60%);
+  --card5: linear-gradient(150deg, #13202a, #121314 60%);
+  --ly1: #0f1210;
+  --ly3: linear-gradient(165deg, #1f2620, #121513);
+  --frame: #1b201c;
+  --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #172014, #0b0d0c 70%);
+  --sec2: linear-gradient(180deg, #0b0d0c, #0f1211 40%, #0b0d0c);
+  --sec4: linear-gradient(180deg, #0b0d0c, #100e15 50%, #0b0d0c);
+  --orbk: 1;
+  --grain-blend: overlay;
+  --grain-op: 0.07;
+  --glare-a: 0.1;
+}
+
+[data-theme="light"] {
+  --accent-ink: #5b6c3c;
+  --grad: linear-gradient(100deg, #5b6c3c, #6a4bc2, #c2582b, #5b6c3c);
+
+  --bg: #e8e2d5;
+  --bg2: #e1dacb;
+  --bg3: #e2dbcc;
+  --band: linear-gradient(90deg, #d9e3c9, #dcd3ec 50%, #ebd6c8);
+  --text: #1d211e;
+  --muted: #3f4641;
+  --muted2: #545b55;
+  --soft: #2c312d;
+  --line: rgba(29, 33, 30, 0.11);
+  --line2: rgba(29, 33, 30, 0.18);
+  --chip: rgba(242, 237, 227, 0.6);
+  --chip2: rgba(29, 33, 30, 0.07);
+  --nav: rgba(232, 226, 213, 0.8);
+  --tile: rgba(240, 235, 225, 0.62);
+  --tile2: #efeadf;
+  --stroke: rgba(29, 33, 30, 0.55);
+  --grid: rgba(29, 33, 30, 0.06);
+  --dot: rgba(29, 33, 30, 0.14);
+  --lilac: #5e42b0;
+  --peach: #a84a24;
+  --pink: #a3345c;
+  --sky: #1a6e92;
+  --pist: #4c6e1a;
+  --violet: #a58deb;
+  --hover: #4c6e1a;
+  --on-lilac: #ffffff;
+  --shadow: rgba(70, 55, 30, 0.14);
+  --card1: linear-gradient(150deg, #d6cbee, #e9e3d7 68%);
+  --card2: linear-gradient(150deg, #d2e3bc, #e9e3d7 68%);
+  --card3: linear-gradient(150deg, #eed3c1, #e9e3d7 68%);
+  --card4: linear-gradient(150deg, #edcdd8, #e9e3d7 68%);
+  --card5: linear-gradient(150deg, #c7dfec, #e9e3d7 68%);
+  --ly1: #efeadf;
+  --ly3: linear-gradient(165deg, #f1ece2, #e3dcce);
+  --frame: #efeadf;
+  --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #cfe0b5, #e8e2d5 70%);
+  --sec2: linear-gradient(180deg, #e8e2d5, #d9e2e6 45%, #e8e2d5);
+  --sec4: linear-gradient(180deg, #e8e2d5, #ddd4ec 50%, #e8e2d5);
+  --orbk: 1.6;
+  --grain-blend: multiply;
+  --grain-op: 0.06;
+  --glare-a: 0.45;
+}

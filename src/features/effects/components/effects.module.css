@@ -1,0 +1,215 @@
+/* ── Scroll progress (top bar + ring button) ── */
+.bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 120;
+  transform-origin: left;
+  transform: scaleX(var(--sp, 0));
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), #c9b3f5, #f7b99a);
+}
+[dir="rtl"] .bar {
+  transform-origin: right;
+}
+
+.ring {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  background: var(--nav);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line2);
+  opacity: var(--ring-o, 0);
+  visibility: var(--ring-v, hidden);
+  transition: transform 0.35s var(--ease-spring);
+}
+.ring:hover {
+  transform: translateY(-4px) scale(1.08);
+  color: var(--text);
+}
+.ringProgress {
+  stroke-dasharray: 138.2;
+  stroke-dashoffset: calc(138.2 * (1 - var(--sp, 0)));
+}
+
+@supports (animation-timeline: scroll()) {
+  .bar {
+    transform: scaleX(0);
+    animation: growx linear both;
+    animation-timeline: scroll(root);
+  }
+  .ringProgress {
+    stroke-dashoffset: 138.2;
+    animation: dash linear both;
+    animation-timeline: scroll(root);
+  }
+  .ring {
+    opacity: 0;
+    visibility: hidden;
+    animation: ringIn linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes growx {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ringIn {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  4%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .ring {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ── Click burst ── */
+.burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 90;
+}
+.bloom {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  animation: bloom 1.1s ease-out forwards;
+}
+@keyframes bloom {
+  from {
+    transform: scale(0.3);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+.ringFx {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0;
+  animation: bring 1.1s var(--ease-out-soft) forwards;
+}
+.r2 {
+  animation-delay: 0.12s;
+  border-width: 1px;
+}
+.r3 {
+  animation-delay: 0.24s;
+  border-width: 1px;
+}
+@keyframes bring {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+.arm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ffn 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.m {
+  animation-name: ffm;
+}
+.f {
+  animation-name: fff;
+}
+@keyframes ffn {
+  0% {
+    transform: translateX(0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(10px) scale(1);
+  }
+  100% {
+    transform: translateX(44px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes ffm {
+  0% {
+    transform: translateX(0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(14px) scale(1.1);
+  }
+  100% {
+    transform: translateX(74px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes fff {
+  0% {
+    transform: translateX(0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(18px) scale(1.2);
+  }
+  100% {
+    transform: translateX(104px) scale(0.2);
+    opacity: 0;
+  }
+}

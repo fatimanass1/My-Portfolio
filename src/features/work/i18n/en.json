@@ -1,0 +1,115 @@
+{
+  "label": "03 / Selected work",
+  "title": "Things I’ve built",
+  "hint": "Hover a project to take a closer look",
+  "caseBtn": "Read case study",
+  "live": "Live site ↗",
+  "internal": "Internal system · not public",
+  "case": {
+    "back": "Back to work",
+    "role": "Role",
+    "stack": "Stack",
+    "type": "Type",
+    "year": "Year",
+    "contribution": "My contribution",
+    "features": "What I built",
+    "gallery": "Screens",
+    "next": "Next project"
+  },
+  "projects": {
+    "innovate-iraq": {
+      "title": "Innovate Iraq",
+      "kind": "National innovation platform",
+      "desc": "A national platform where innovators submit their projects and administrators review them.",
+      "role": "Front-end developer, in a team of front-end and back-end developers",
+      "type": "National innovation platform",
+      "overview": "A platform where innovators submit projects through a guided five-step flow and administrators review them, with a built-in discussion thread between both sides.",
+      "contribution": "I built the front end across the public site, the submission wizard, the owner dashboard and the admin console.",
+      "features": [
+        "Five-step submission wizard with validation that jumps to the first invalid field",
+        "OTP sign-up and password reset with shared refresh-token handling",
+        "Role-based access to the admin area through Next.js middleware",
+        "Owner dashboard and admin console with search, filters and a submissions chart",
+        "Owner–admin discussion thread kept fresh with TanStack Query",
+        "Arabic-first RTL interface with reduced-motion-aware animations"
+      ],
+      "alt1": "Five-step project submission wizard",
+      "alt2": "Admin console with submission stats and chart"
+    },
+    "ictj": {
+      "title": "ICTJ",
+      "kind": "Peer-reviewed journal platform",
+      "desc": "A journal platform for author submission, peer review and publication.",
+      "role": "Front-end developer, in a team of front-end and back-end developers",
+      "type": "Academic journal platform",
+      "overview": "A peer-reviewed journal platform: a public website, plus separate portals where authors submit manuscripts, reviewers evaluate them and editors manage the process through publication.",
+      "contribution": "I redesigned and rebuilt the entire front end — the public website and the admin, author and reviewer portals.",
+      "features": [
+        "Hero visual rendered off the main thread — a Web Worker draws wireframe spheres to an OffscreenCanvas",
+        "Server-rendered public site with cached, revalidated data and route-level loading states",
+        "Role-based route protection in Next.js middleware, including a publish-agreement gate for authors",
+        "Author portal with a TipTap rich-text editor and Zod-validated forms",
+        "Reviewer portal to accept or decline reviews and submit reports",
+        "Admin portal with filters, stats and an async reviewer-assignment dialog"
+      ],
+      "alt1": "",
+      "alt2": ""
+    },
+    "assessiq": {
+      "title": "AssessIQ",
+      "kind": "Skills assessment platform",
+      "desc": "A platform that measures the sub-skill needs of students and employees through tests and surveys.",
+      "role": "Front-end developer — owned the public website, with parts of the admin dashboard",
+      "type": "Skills assessment platform",
+      "overview": "AssessIQ helps the Iraqi Association for ICT measure the skill needs of students and employees — with assigned tests and surveys, clear results, and admin tools to build and analyse them.",
+      "contribution": "I built the entire public website — from sign-up to taking assessments and viewing results — and contributed parts of the admin dashboard.",
+      "features": [
+        "Assessment-taking flow with a question navigator, progress tracking and resume support",
+        "Self-ratings with draft saving, so nothing is lost mid-way",
+        "Personal results page and user profiles",
+        "Fully bilingual Arabic / English interface with RTL support",
+        "Exam reports, survey responses and organization setup in the admin dashboard"
+      ],
+      "alt1": "Assigned assessments waiting for the user",
+      "alt2": "Taking an assessment with the question navigator"
+    },
+    "hr-erp": {
+      "title": "HR ERP System",
+      "kind": "HR & ERP management platform",
+      "desc": "A bilingual admin portal that runs a company’s HR end to end — employees, attendance, leave and payroll — on a multi-tenant platform.",
+      "role": "Front-end developer — built the entire front end",
+      "type": "Internal HR & ERP system",
+      "overview": "An internal HR & ERP platform where each company manages its people in one place — from hiring and attendance to leave, payroll and approvals — with a platform console to run multiple companies.",
+      "contribution": "I owned the whole front end — from the overview dashboard and every HR module to the platform console, roles and permissions, and the bilingual light / dark interface.",
+      "features": [
+        "Overview dashboard with live charts for attendance, leave and payroll",
+        "Core HR modules: employees, attendance, leave and payroll",
+        "Approvals and notifications to keep requests moving",
+        "Branches and an editable org structure",
+        "Role-based access, plus a platform console for tenants, plans and activity logs",
+        "Fully bilingual Arabic / English with RTL, and light / dark themes"
+      ],
+      "alt1": "Employees list with search and filters — light theme",
+      "alt2": "The same screen in the dark theme"
+    },
+    "loom": {
+      "title": "LOOM",
+      "kind": "Company website",
+      "desc": "The bilingual website for LOOM, a Baghdad-based consulting and media group — bold, cinematic and built to turn visitors into consultations.",
+      "role": "Front-end developer — built the entire website",
+      "type": "Company website",
+      "overview": "LOOM helps Iraqi startups, SMEs and enterprises grow with strategy, media and technology. Its website presents the company’s integrated model, services, clients and products — and turns interest into booked consultations.",
+      "contribution": "I built the whole front end — every page in Arabic and English, the interactive company-profile book, the consultation form, and the SEO setup.",
+      "features": [
+        "Bilingual Arabic / English site with RTL and localized routing",
+        "Interactive flipbook for the 26-page company profile, optimized to load fast",
+        "Consultation form with validation, spam protection and API integration",
+        "Services, clients, products and integrated-model pages",
+        "Multilingual SEO: metadata, structured data, sitemap and social previews",
+        "Privacy policy and terms pages, responsive across every screen"
+      ],
+      "alt1": "Interactive company-profile book you can flip through",
+      "alt2": "Consultation request form with direct contact channels"
+    }
+  }
+}

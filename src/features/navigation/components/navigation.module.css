@@ -1,0 +1,155 @@
+.header {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  padding: 0 24px;
+}
+
+.nav {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  padding-inline-start: 24px;
+  border-radius: 999px;
+  background: var(--nav);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.link {
+  color: var(--soft);
+  padding: 10px 14px;
+  border-radius: 999px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.link:hover {
+  background: var(--chip2);
+}
+
+.cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.talk {
+  padding: 12px 22px !important;
+  min-height: 44px !important;
+  font-size: 15px !important;
+}
+
+/* Theme icon follows the theme attribute → no hydration flicker */
+:global([data-theme="light"]) .sun,
+:global(:root:not([data-theme="light"])) .moon {
+  display: none;
+}
+
+.menuBtn {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .menuBtn {
+    display: inline-flex !important;
+  }
+  .links,
+  .cv,
+  .talk {
+    display: none !important;
+  }
+}
+
+/* ── Mobile menu ── */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 20px 24px 32px;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  animation: menuIn 0.6s var(--ease-curtain) both;
+}
+@keyframes menuIn {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menuLinks {
+  display: flex;
+  flex-direction: column;
+}
+.menuLink {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  font-size: clamp(34px, 10vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  animation: fadeup 0.6s var(--ease-out-soft) backwards;
+}
+.menuLink :global(.mono) {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted2);
+}
+.menuActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "label": "02 / Services",
+  "title": { "a": "What I can do ", "b": "for you" },
+  "hint": "Hover a card",
+  "items": [
+    {
+      "title": "Frontend development",
+      "text": "Responsive, accessible interfaces built with React, TypeScript and Next.js — fast on every screen."
+    },
+    {
+      "title": "Design to code",
+      "text": "Turning designs into pixel-accurate, animated components that feel exactly as intended."
+    },
+    {
+      "title": "Dashboards & web apps",
+      "text": "Clear, usable interfaces for dashboards and admin panels — complex data made easy to read and use."
+    }
+  ]
+}

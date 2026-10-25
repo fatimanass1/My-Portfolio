@@ -1,0 +1,432 @@
+/* ─────────────────────────────────────────────────────────────
+   Shared building blocks used by more than one feature.
+   Feature-specific styles live next to each feature (*.module.css).
+   ───────────────────────────────────────────────────────────── */
+
+/* Typography helpers */
+.disp {
+  font-family: var(--font-disp);
+}
+.mono {
+  font-family: var(--font-mono);
+}
+[dir="rtl"] .disp {
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] .it {
+  font-style: normal !important;
+}
+[dir="rtl"] .flip {
+  transform: scaleX(-1);
+}
+
+/* Section title: "label / big heading" pattern used by most sections */
+.sec-h {
+  margin: 0;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.sec-it {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Decorative layers */
+.deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.6px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000, transparent 80%);
+}
+.gridbg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+/* Moving grid: the pattern lives on a pseudo-element that slides with `transform`
+   (GPU-composited) instead of animating background-position (repaints every frame). */
+.gridmove {
+  overflow: hidden;
+  background-image: none;
+}
+.gridmove::before {
+  content: "";
+  position: absolute;
+  inset: -72px 0 0 -72px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: gridpan 20s linear infinite;
+}
+
+/*
+  Soft glowing orbs. The design used `filter: blur(90px)`, which is very expensive
+  to repaint on phones. A radial gradient gives the same soft glow for free.
+*/
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--c) 0%,
+    color-mix(in srgb, var(--c) 72%, transparent) 38%,
+    color-mix(in srgb, var(--c) 22%, transparent) 72%,
+    transparent 100%
+  );
+  transform: scale(1.35);
+  animation: orb-drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Film grain overlay — a tiny tiled PNG instead of a live SVG noise filter. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: calc(var(--grain-op) * 0.5); /* touch screens: no blend mode, so keep it subtle */
+  background: url("/grain.png") repeat;
+  background-size: 128px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grain {
+    opacity: var(--grain-op);
+    mix-blend-mode: var(--grain-blend);
+  }
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 52px;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-out-soft),
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s;
+}
+.btn svg {
+  transition: transform 0.35s;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-3px);
+  }
+  .btn:hover::after {
+    left: 130%;
+  }
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+  [dir="rtl"] .btn:hover svg.flip {
+    transform: scaleX(-1) translateX(4px);
+  }
+  .btn-cv:hover svg {
+    transform: translateY(3px);
+  }
+}
+.btn-primary,
+.btn-primary:hover {
+  background: var(--accent);
+  color: #0b0d0c;
+  border: 0;
+}
+.btn-ghost {
+  color: var(--text);
+  border: 1px solid var(--line2);
+  background: transparent;
+}
+.btn-ghost:hover {
+  background: var(--chip2);
+  color: var(--text);
+}
+.btn-cv {
+  color: var(--text);
+  border: 1px solid var(--lilac);
+  background: transparent;
+}
+.btn-cv:hover {
+  color: var(--on-lilac);
+  background: var(--lilac);
+}
+.btn-case,
+.btn-case:hover {
+  background: var(--text);
+  color: var(--bg);
+  border: 0;
+}
+
+/* Round icon button (nav toggles, close buttons) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-spring),
+    background 0.3s,
+    border-color 0.3s;
+}
+.icon-btn:hover {
+  color: var(--text);
+  transform: rotate(-12deg) scale(1.08);
+  border-color: var(--hover);
+}
+.icon-btn.on {
+  border-color: var(--hover);
+  background: var(--chip2);
+}
+
+/* Pills / tags */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  font-size: 13px;
+  color: var(--soft);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.pill:hover {
+  background: #bee27c;
+  color: #0b0d0c;
+  border-color: #bee27c;
+}
+
+/* Underlined animated link */
+.lnk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.lnk::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 8px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-soft);
+}
+[dir="rtl"] .lnk::after {
+  transform-origin: right;
+}
+.lnk:hover::after {
+  transform: scaleX(1);
+}
+
+/* Glass tile */
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px;
+  transition:
+    transform 0.5s var(--ease-out-soft),
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile {
+    backdrop-filter: blur(10px);
+  }
+  .tile:hover {
+    transform: translateY(-6px);
+    border-color: var(--hover);
+    box-shadow: 0 24px 50px var(--shadow);
+  }
+}
+
+/* Infinite marquee */
+.track {
+  display: flex;
+  width: max-content;
+  animation: marq 34s linear infinite;
+}
+.track.rev {
+  animation-direction: reverse;
+}
+.mrow:hover .track {
+  animation-play-state: paused;
+}
+.m-out {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--stroke);
+}
+
+/* Green "available" pulse dot */
+.c-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #28c941;
+}
+/* the pulse ring grows with transform/opacity (GPU) instead of animating box-shadow */
+.c-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 1.8s ease-out infinite;
+}
+
+/* Sparkle star */
+.spark {
+  position: absolute;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+/* Browser window frame (project previews) */
+.win-dots {
+  display: flex;
+  gap: 6px;
+}
+.win-dots > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.win-dots > span:nth-child(1) {
+  background: #ff6159;
+}
+.win-dots > span:nth-child(2) {
+  background: #ffbd2e;
+}
+.win-dots > span:nth-child(3) {
+  background: #28c941;
+}
+
+/* Full-screen overlays share one entrance */
+.overlay-fade {
+  animation: fadeIn 0.35s ease both;
+}
+
+/* Visually hidden but readable by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hints that only make sense with a mouse */
+@media (hover: none) {
+  .hov-hint {
+    display: none !important;
+  }
+}
+
+/* Decorative areas off-screen pause their looping animations (set by ClientEffects). */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* While the splash covers the screen, decorative loops underneath wait (only the intro runs). */
+:root:not([data-intro="skip"]) main *,
+:root:not([data-intro="skip"]) main *::before,
+:root:not([data-intro="skip"]) main *::after {
+  animation-play-state: paused;
+}
+:root:not([data-intro="skip"]) main .fade-in {
+  animation-play-state: running;
+}
+
+/* Render far-away sections lazily (huge win on low-end phones). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cv-h, 900px);
+}
+
+/* Section paddings on small screens (same breakpoints as the design) */
+@media (min-width: 641px) and (max-width: 900px) {
+  .sec:not(#top) {
+    padding-top: 110px !important;
+    padding-bottom: 110px !important;
+  }
+}
+@media (max-width: 640px) {
+  .sec {
+    padding-top: 84px !important;
+    padding-bottom: 84px !important;
+  }
+  .tile {
+    padding: 24px !important;
+  }
+  .track.disp {
+    font-size: 36px !important;
+    gap: 24px !important;
+  }
+}
+@media (max-width: 400px) {
+  .icon-btn {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 10px;
+  }
+}

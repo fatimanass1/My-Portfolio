@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, type RefObject } from "react";
+
+type Vars = Record<string, string | number>;
+
+/**
+ * Tracks the pointer over an element and writes CSS variables on it,
+ * at most once per animation frame. No React re-renders → buttery on weak devices.
+ *
+ * `compute` receives the pointer position relative to the element (0..1)
+ * and returns the CSS variables to set.
+ */
+export function usePointerVars<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  compute: (p: { x: number; y: number; px: number; py: number; el: T }) => Vars,
+  onLeave?: (el: T) => Vars,
+) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    let frame = 0;
+    let last: PointerEvent | null = null;
+
+    const apply = (vars: Vars) => {
+      for (const k in vars) el.style.setProperty(k, String(vars[k]));
+    };
+
+    const flush = () => {
+      frame = 0;
+      if (!last) return;
+      const r = el.getBoundingClientRect();
+      const px = last.clientX - r.left;
+      const py = last.clientY - r.top;
+      apply(compute({ x: px / r.width, y: py / r.height, px, py, el }));
+    };
+
+    const move = (e: PointerEvent) => {
+      last = e;
+      if (!frame) frame = requestAnimationFrame(flush);
+    };
+    const leave = () => {
+      last = null;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (onLeave) apply(onLeave(el));
+    };
+
+    el.addEventListener("pointermove", move, { passive: true });
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, [ref, compute, onLeave]);
+}

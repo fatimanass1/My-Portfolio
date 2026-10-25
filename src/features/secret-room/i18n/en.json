@@ -1,0 +1,33 @@
+{
+  "tag": "Secret room unlocked",
+  "title": "Welcome to the secret room",
+  "text": "Only the curious find this place — so here’s a little thank-you for looking closer.",
+  "count": { "before": "You’re explorer #", "after": " to find this room" },
+  "star": {
+    "title": "Light your star",
+    "text": "Add your name to the sky — every explorer who finds this room gets a star.",
+    "placeholder": "Your name",
+    "button": "Light my star",
+    "done": "Your star is shining in the sky ✦",
+    "rateLimited": "You already lit a star — come back later ✦",
+    "error": "The sky is cloudy right now — try again."
+  },
+  "badge": {
+    "button": "Share my badge",
+    "alt": "Badge: I found Fatima’s secret room",
+    "download": "Download image",
+    "explorer": "Explorer #",
+    "tag": "SECRET ROOM UNLOCKED",
+    "lines": ["I found", "Fatima’s", "secret room"],
+    "question": "Can you find it?"
+  },
+  "gift": {
+    "title": "A gift for you",
+    "text": "Mention this code when you message me and get a free UI review of your website."
+  },
+  "hood": { "title": "Under the hood", "text": "The techniques behind this site:" },
+  "quick": { "title": "Skip the scroll", "text": "Everything you need, right here." },
+  "whatsappCopied": "@fatimanass1 copied ✓",
+  "back": "Back to the site",
+  "constellation": "F constellation"
+}

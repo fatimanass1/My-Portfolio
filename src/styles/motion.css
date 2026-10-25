@@ -1,0 +1,221 @@
+/* ─────────────────────────────────────────────────────────────
+   Shared animations.
+   Scroll-reveals use native scroll-driven animations (run on the
+   compositor = zero JS). Browsers without support get a tiny
+   IntersectionObserver fallback (see shared/components/reveal-fallback).
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(80px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes jin {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lit {
+  from {
+    opacity: 0.14;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(70px, -50px) scale(1.18);
+  }
+}
+@keyframes flow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes gridpan {
+  to {
+    transform: translate(72px, 72px);
+  }
+}
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes orb-drift {
+  from {
+    transform: translate(0, 0) scale(1.35);
+  }
+  to {
+    transform: translate(70px, -50px) scale(1.6);
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes cpulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(40, 201, 65, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(40, 201, 65, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(40, 201, 65, 0);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Intro elements (hero) wait for the splash; on repeat visits the splash is skipped. */
+.fade-in {
+  animation: fadeup 1s var(--ease-out-soft) both;
+  animation-delay: max(0s, calc(var(--d, 0s) - var(--intro-skip, 0s)));
+}
+[data-intro="skip"] {
+  --intro-skip: 2.1s;
+}
+
+/* Item reveal: uses `translate`/`scale` (not `transform`) so hover effects on the item keep working.
+   --i staggers items that sit side by side. */
+@keyframes up-item {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Scroll reveal */
+@supports (animation-timeline: view()) {
+  .up-item {
+    animation: up-item linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 7%) cover calc(24% + var(--i, 0) * 7%);
+  }
+  .up {
+    animation: up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  .jin {
+    animation: jin linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+}
+@supports not (animation-timeline: view()) {
+  .js-reveal .up:not(.is-in) {
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+  }
+  .js-reveal .jin:not(.is-in) {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .js-reveal .up-item:not(.is-in) {
+    opacity: 0;
+    translate: 0 48px;
+  }
+  .js-reveal .up-item {
+    transition:
+      opacity 0.8s var(--ease-out-soft) calc(var(--i, 0) * 90ms),
+      translate 0.8s var(--ease-out-soft) calc(var(--i, 0) * 90ms);
+  }
+  .js-reveal .up,
+  .js-reveal .jin {
+    transition:
+      opacity 0.9s var(--ease-out-soft),
+      transform 0.9s var(--ease-out-soft);
+  }
+}
+
+/* Respect the OS "reduce motion" setting: keep the content, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .up,
+  .jin,
+  .up-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

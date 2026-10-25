@@ -1,0 +1,57 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.s4 {
+  grid-column: span 4;
+}
+.s3 {
+  grid-column: span 3;
+}
+.s2 {
+  grid-column: span 2;
+}
+.r2 {
+  grid-row: span 2;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.tileTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.big {
+  padding: 44px;
+}
+
+/* Same as the design: a single column under 900px */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .s4,
+  .s3,
+  .s2 {
+    grid-column: auto;
+  }
+  .r2 {
+    grid-row: auto;
+  }
+}
+@media (max-width: 640px) {
+  .big {
+    padding: 24px;
+  }
+}

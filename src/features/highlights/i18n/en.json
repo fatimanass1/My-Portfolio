@@ -1,0 +1,24 @@
+{
+  "label": "At a glance",
+  "title": { "a": "Real products, ", "b": "real users." },
+  "stats": {
+    "platforms": { "title": "Production platforms", "text": "Live national platforms I built the front end for." },
+    "interfaces": {
+      "title": "Interfaces shipped",
+      "text": "Public sites, portals and dashboards — built end to end on the front end."
+    },
+    "roles": {
+      "title": "User roles served",
+      "text": "Innovators, authors, reviewers, test-takers and admins — each with their own experience."
+    },
+    "languages": {
+      "title": "Languages, RTL-first",
+      "text": "Arabic and English, designed and built to feel native in both."
+    }
+  },
+  "job": {
+    "title": "Frontend Developer at SAS",
+    "text": "Simple Applicable Solutions · since April 2026",
+    "cta": "See the work"
+  }
+}

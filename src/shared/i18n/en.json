@@ -1,0 +1,22 @@
+{
+  "name": "Fatima Nasser",
+  "first": "Fatima",
+  "last": "Nasser",
+  "role": "Frontend Developer",
+  "viewCv": "View CV",
+  "close": "Close",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "email": "Email",
+  "backToTop": "Back to top ↑",
+  "skip": "Skip to content",
+  "meta": {
+    "title": "Fatima Nasser — Frontend Developer",
+    "description": "Frontend developer crafting fast, accessible and animated interfaces with React, Next.js and TypeScript. Open to work and freelance projects."
+  },
+  "notFound": {
+    "title": "This page drifted off",
+    "text": "The link may be broken, or the page has moved.",
+    "home": "Back home"
+  }
+}

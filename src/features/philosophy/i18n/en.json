@@ -1,0 +1,11 @@
+{
+  "label": "Philosophy",
+  "quote": "I believe the best interfaces are *felt* before they are *noticed* — so I build every screen to be fast, clear, accessible and quietly *delightful.*",
+  "sign": "— Fatima Nasser, Frontend Developer",
+  "principles": [
+    { "title": "Performance first", "text": "Fast on every device, from the very first paint." },
+    { "title": "Clarity over cleverness", "text": "Interfaces people understand at a glance." },
+    { "title": "Accessible by default", "text": "Keyboard, screen readers, reduced motion — built in." },
+    { "title": "Details that delight", "text": "Small moments of motion that make it feel alive." }
+  ]
+}

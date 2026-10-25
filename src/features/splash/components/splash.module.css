@@ -1,0 +1,127 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Accent "wall" that wipes up just behind the main panel */
+.wall {
+  z-index: 299;
+  background: var(--accent);
+  clip-path: inset(0 0 0 0);
+  animation: out 1s var(--ease-curtain) 2.12s forwards;
+}
+
+.panel {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: inset(0 0 0 0);
+  animation: out 1s var(--ease-curtain) 1.95s forwards;
+}
+
+@keyframes out {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: inner 2.1s var(--ease-out-soft) forwards;
+}
+@keyframes inner {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: none;
+  }
+  82% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
+  }
+}
+
+.mark {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  animation: logo 0.9s var(--ease-spring) 0.25s backwards;
+}
+@keyframes logo {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+}
+
+.name {
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  animation: fadeup 0.8s var(--ease-out-soft) 0.55s backwards;
+}
+[dir="rtl"] .name {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+/* Returning visitor (same tab) or reduced motion → no splash */
+:global([data-intro="skip"]) .splash {
+  display: none;
+}
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
