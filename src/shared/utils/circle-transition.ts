@@ -9,7 +9,7 @@ const prefersReducedMotion = () =>
 
 export function circleTransition(origin: Point | null, update: () => void | Promise<void>) {
   const doc = document as Document & {
-    startViewTransition?: (cb: () => void | Promise<void>) => { ready: Promise<void> };
+    startViewTransition?: (cb: () => void | Promise<void>) => { ready: Promise<void>; finished: Promise<void> };
   };
 
   if (!doc.startViewTransition || prefersReducedMotion()) {
@@ -21,14 +21,19 @@ export function circleTransition(origin: Point | null, update: () => void | Prom
   const y = origin?.y ?? 0;
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
+  const root = document.documentElement;
+  root.dataset.vt = "";
+  const done = () => delete root.dataset.vt;
+
   try {
     const transition = doc.startViewTransition(update);
+    transition.finished.then(done, done);
     transition.ready
       .then(() => {
         document.documentElement.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
           {
-            duration: 750,
+            duration: 600,
             easing: "cubic-bezier(.76,0,.24,1)",
             pseudoElement: "::view-transition-new(root)",
           },
@@ -36,6 +41,7 @@ export function circleTransition(origin: Point | null, update: () => void | Prom
       })
       .catch(() => {});
   } catch {
+    done();
     void update();
   }
 }

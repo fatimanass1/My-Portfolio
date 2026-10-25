@@ -2,6 +2,7 @@
 
 import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useLocale } from "next-intl";
+import { useEffect } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
@@ -17,6 +18,17 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
   const router = useRouter();
   const pathname = usePathname();
   const next = locale === "ar" ? "en" : "ar";
+  const prefetch = () => router.prefetch(pathname, { locale: next });
+
+  // Warm the other language's page once the browser is idle, so the switch doesn't wait on the network.
+  // (Hover alone never fires on touch screens.)
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(prefetch);
+    return () => cancel(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, next]);
 
   return (
     <button
@@ -24,7 +36,9 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
       className="icon-btn"
       aria-label={aria}
       lang={next}
-      onMouseEnter={() => router.prefetch(pathname, { locale: next })}
+      onMouseEnter={prefetch}
+      onPointerDown={prefetch}
+      onFocus={prefetch}
       onClick={(e) => {
         play("chime");
         circleTransition(origin(e), async () => {

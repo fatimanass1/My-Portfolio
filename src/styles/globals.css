@@ -103,6 +103,14 @@
     mix-blend-mode: normal;
   }
 
+  /* While the reveal runs, element color/background transitions must not run too — otherwise the page keeps
+     repainting a second, slower colour fade underneath the circle (felt as lag). Set by circleTransition(). */
+  html[data-vt] *,
+  html[data-vt] *::before,
+  html[data-vt] *::after {
+    transition: none !important;
+  }
+
   section[id] {
     scroll-margin-top: 90px;
   }
