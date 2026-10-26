@@ -4,6 +4,8 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   /* Width of the page content (every section container uses it) */
+  /* How much longer the intro splash lasts than its original 3.6s: the hero entrance waits for it (see motion.css) */
+  --intro-shift: 0.6s;
   --max-w: 1360px;
   --accent: #bee27c;
   --accent-ink: #bee27c;
