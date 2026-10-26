@@ -1,10 +1,11 @@
 "use client";
 
-import { Pin } from "lucide-react";
+import { ChevronDown, Pin } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useRef, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { DOODLES, PAPER } from "../data/paper";
+import { useCardsPerRow } from "../hooks/use-cards-per-row";
 import { useGuestbook } from "../hooks/use-guestbook";
 import { NOTE_LIMITS } from "../data/limits";
 import { formatNoteDate } from "../utils/format-date";
@@ -13,6 +14,8 @@ import { NoteCard } from "./note-card";
 import s from "./guestbook.module.css";
 
 const MIN_SLOTS = 3;
+/** The collapsed wall shows this many rows of notes. */
+const COLLAPSED_ROWS = 2;
 
 /** The interactive part of the guestbook: the form + the wall of notes. */
 export function GuestbookBoard() {
@@ -21,6 +24,30 @@ export function GuestbookBoard() {
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const { notes, newId, draft, update, submit, status } = useGuestbook(ref);
+
+  const wallId = useId();
+  const wallRef = useRef<HTMLUListElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const perRow = useCardsPerRow(wallRef);
+
+  // Cards = the welcome note + the notes from the API. The welcome note is always first, so it is never hidden.
+  const limit = perRow * COLLAPSED_ROWS;
+  const hiddenCount = Math.max(0, 1 + notes.length - limit);
+  const collapsed = !expanded && hiddenCount > 0;
+  const hide = (index: number) => collapsed && index >= limit;
+  const reveal = (index: number) => (expanded && index >= limit ? index - limit : undefined);
+
+  const toggle = () => {
+    const wrap = wrapRef.current;
+    // Collapsing from far down the page: bring the top of the wall back into view (only if it is above the viewport).
+    const scrollBack = expanded && wrap !== null && wrap.getBoundingClientRect().top < 0;
+    setExpanded(!expanded);
+    if (scrollBack) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => wrap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+    }
+  };
 
   const errorKey = status.kind === "error" ? status.code : null;
   const errorText = errorKey
@@ -129,26 +156,49 @@ export function GuestbookBoard() {
         </span>
       </form>
 
-      <ul className={cn(s.wall, "up-item")} style={{ "--i": 1 } as CSSProperties} aria-label={t("wall")}>
-        <NoteCard name={common("first")} message={t("hello")} color={0} doodle={3} rotation={-3} date="2026" />
-        {notes.map((n) => (
-          <NoteCard
-            key={n.id}
-            name={n.name}
-            message={n.message}
-            color={n.color}
-            doodle={n.doodle}
-            rotation={n.rotation}
-            date={formatNoteDate(n.createdAt, locale)}
-            isNew={n.id === newId}
-          />
-        ))}
-        {Array.from({ length: empties }, (_, i) => (
-          <li key={`empty-${i}`} className={cn(s.note, s.empty)} aria-hidden>
-            {t("empty")}
-          </li>
-        ))}
-      </ul>
+      <div
+        ref={wrapRef}
+        className={cn(s.wallWrap, collapsed && s.fade, "up-item")}
+        style={{ "--i": 1 } as CSSProperties}
+      >
+        <ul id={wallId} ref={wallRef} className={cn(s.wall, hiddenCount > 0 && s.hasMore)} aria-label={t("wall")}>
+          <NoteCard name={common("first")} message={t("hello")} color={0} doodle={3} rotation={-3} date="2026" />
+          {notes.map((n, i) => (
+            <NoteCard
+              key={n.id}
+              name={n.name}
+              message={n.message}
+              color={n.color}
+              doodle={n.doodle}
+              rotation={n.rotation}
+              date={formatNoteDate(n.createdAt, locale)}
+              isNew={n.id === newId}
+              hidden={hide(i + 1)}
+              reveal={reveal(i + 1)}
+            />
+          ))}
+          {Array.from({ length: empties }, (_, i) => (
+            <li key={`empty-${i}`} className={cn(s.note, s.empty)} aria-hidden>
+              {t("empty")}
+            </li>
+          ))}
+        </ul>
+
+        {hiddenCount > 0 && (
+          <div className={s.more}>
+            <button
+              type="button"
+              className={cn("btn btn-ghost", s.moreBtn)}
+              aria-expanded={expanded}
+              aria-controls={wallId}
+              onClick={toggle}
+            >
+              {expanded ? t("showLess") : t("showAll", { n: hiddenCount })}
+              <ChevronDown className={s.chev} size={16} aria-hidden />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

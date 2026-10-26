@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { Orb } from "@/shared/components/orb";
 import { SectionLabel } from "@/shared/components/section-label";
+import { cn } from "@/lib/cn";
 import { GuestbookBoard } from "./guestbook-board";
+import s from "./guestbook.module.css";
 
 export async function Guestbook() {
   const t = await getTranslations("guestbook");
@@ -10,8 +12,8 @@ export async function Guestbook() {
   return (
     <section
       id="guestbook"
-      className="sec cv-auto relative px-6 py-[120px]"
-      style={{ background: "var(--sec4)", "--cv-h": "1250px" } as CSSProperties}
+      className={cn("sec cv-auto relative px-6 py-[120px]", s.section)}
+      style={{ background: "var(--sec4)" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <div className="dots" />
