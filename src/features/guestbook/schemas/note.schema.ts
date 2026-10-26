@@ -1,7 +1,6 @@
 import * as z from "zod/mini";
 import { cleanText, hasLink } from "@/lib/text";
-
-export const NOTE_LIMITS = { name: 24, message: 90, colors: 5, doodles: 4 } as const;
+import { NOTE_LIMITS } from "../data/limits";
 
 /** Trims & normalises the text first, then checks it. Error messages are short codes the UI translates. */
 const text = (max: number, required: string, tooLong: string) =>

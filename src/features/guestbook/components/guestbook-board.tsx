@@ -6,7 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { DOODLES, PAPER } from "../data/paper";
 import { useGuestbook } from "../hooks/use-guestbook";
-import { NOTE_LIMITS } from "../schemas/note.schema";
+import { NOTE_LIMITS } from "../data/limits";
 import { formatNoteDate } from "../utils/format-date";
 import { DoodleIcon } from "./doodle-icon";
 import { NoteCard } from "./note-card";

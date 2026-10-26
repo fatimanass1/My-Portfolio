@@ -638,3 +638,17 @@
     transform: scale(1.03);
   }
 }
+
+/* After a language switch the hero re-mounts: show it at once instead of replaying the entrance. */
+:global(:root[data-switched]) .ltr {
+  animation: none;
+}
+:global(:root[data-switched]) .ink {
+  animation: wander 12s steps(90) infinite;
+}
+:global(:root[data-switched]) .hero[data-active] .ink {
+  animation: none;
+}
+:global(:root[data-switched]) .calliText {
+  animation: none;
+}

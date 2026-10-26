@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type RefObject } from "react";
 import { ApiClientError } from "@/lib/api-client";
 import { useNearViewport } from "@/shared/hooks/use-near-viewport";
 import { play } from "@/shared/sound/use-sound";
-import { newNoteSchema, type Note } from "../schemas/note.schema";
+import type { Note } from "../schemas/note.schema";
 import { guestbookApi } from "../services/guestbook.api";
 
 export type FormStatus = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; code: string };
@@ -46,6 +46,8 @@ export function useGuestbook(sectionRef: RefObject<HTMLElement | null>) {
   const submit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      // zod is only needed once the visitor submits — keep it out of the first-load JavaScript.
+      const { newNoteSchema } = await import("../schemas/note.schema");
       const parsed = newNoteSchema.safeParse(draft);
       if (!parsed.success) {
         play("err");

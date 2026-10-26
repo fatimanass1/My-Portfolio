@@ -40,16 +40,6 @@
     transform: none;
   }
 }
-@keyframes lit {
-  from {
-    opacity: 0.14;
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -139,6 +129,10 @@
 }
 [data-intro="skip"] {
   --intro-skip: 2.1s;
+}
+/* After a language switch the page re-mounts: it must not replay its entrance (set by LanguageToggle). */
+:root[data-switched] .fade-in {
+  animation: none;
 }
 
 /* Item reveal: uses `translate`/`scale` (not `transform`) so hover effects on the item keep working.
