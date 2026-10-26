@@ -8,6 +8,7 @@ import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { Orb } from "@/shared/components/orb";
 import { SectionLabel } from "@/shared/components/section-label";
 import { CopyButton } from "./copy-button";
+import { SecretTeaser } from "./secret-teaser";
 import s from "./contact.module.css";
 
 const MARQ_COLORS = ["var(--accent-ink)", "var(--lilac)", "var(--peach)", "var(--pink)"];
@@ -133,7 +134,7 @@ export async function Contact() {
 
         <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
           <span className="mono text-[13px] text-muted2">{t("copyright")}</span>
-          <span className="mono text-xs text-muted2 opacity-80">{t("eggHint")}</span>
+          <SecretTeaser />
           <a className={cn(s.top, "mono")} href="#top">
             {common("backToTop")}
           </a>

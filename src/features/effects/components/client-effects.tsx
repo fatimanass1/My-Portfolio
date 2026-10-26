@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
@@ -9,14 +10,32 @@ import s from "./effects.module.css";
 
 const HOVER_TARGETS = "a,button,.pill,[data-sound]";
 
+/** Module-level so React Strict Mode (double effects) and re-mounts still print the message once per page load. */
+let consoleHintLogged = false;
+
 /**
  * Global, invisible-until-used effects:
  * - restores saved preferences (sound on/off)
  * - click fireworks + click / hover sounds
  * - fallbacks for browsers without scroll-driven animations
+ * - a friendly hint for developers in the console
  */
 export function ClientEffects() {
   const bursts = useClickBursts();
+  const t = useTranslations("common");
+  const locale = useLocale();
+
+  // A wink for curious developers (once per page load, dev and prod).
+  useEffect(() => {
+    if (consoleHintLogged) return;
+    consoleHintLogged = true;
+    console.log(
+      `%c${t("consoleHint.curious")} %c${t("consoleHint.action")}`,
+      "font: 600 14px system-ui; color:#BEE27C",
+      "font: 14px system-ui; color:#C9B3F5",
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
 
   // Restore the saved sound preference (default: ON).
   useEffect(() => {

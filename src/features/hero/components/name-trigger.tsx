@@ -13,18 +13,24 @@ const COLORS = ["", "#EDF1EA", "#C9B3F5", "#F7B99A", "var(--accent)"];
 type Props = {
   className: string;
   oneMore: string;
+  clickHint: string;
   children: ReactNode;
 };
 
 /** Wraps the name: counts clicks for the easter egg and hides the name while its letters fly. */
-export function NameTrigger({ className, oneMore, children }: Props) {
-  const { hints, onClick } = useNameClicks();
+export function NameTrigger({ className, oneMore, clickHint, children }: Props) {
+  const { hints, armed, onClick } = useNameClicks();
   const flying = useUi((st) => st.secretRoom.open && !!st.secretRoom.flightFrom);
 
   return (
     <>
-      <div data-name className={cn(className, flying && s.gone)} onClick={onClick}>
+      <div data-name data-armed={armed ? "" : undefined} className={cn(className, flying && s.gone)} onClick={onClick}>
         {children}
+        {/* Decorative hint: appears after hovering ~2s, after the first tap on touch, or during the footer's "look here". */}
+        <span className={s.clickHint} aria-hidden>
+          <SparkleIcon size={14} className={s.hintSpark} />
+          <b className="mono">{clickHint}</b>
+        </span>
       </div>
       {hints.map((h) => (
         <span key={h.id} className={s.hstar} aria-hidden style={{ left: h.x, top: h.y } as CSSProperties}>
