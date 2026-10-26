@@ -4,66 +4,192 @@
   initial-value: 0;
 }
 
+/* An open "stat strip": four stats in one row, split by soft hairlines (no cards). */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 0;
+  padding-block-start: 40px;
+  border-block-start: 1px solid var(--line);
 }
 
-.card {
+.stat {
   position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 30px;
-  border-radius: 28px;
-  background: var(--tile);
-  border: 1px solid var(--line);
-  transition:
-    transform 0.5s var(--ease-out-soft),
-    border-color 0.4s;
+  padding: 8px 32px 4px;
+  /* one scroll timeline shared by the counter and the colour bar */
+  view-timeline: --stat block;
 }
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--hover);
+.stat:first-child {
+  padding-inline-start: 0;
 }
-.card::after {
+.stat:last-child {
+  padding-inline-end: 0;
+}
+/* hairline between stats: a pseudo-element so it can fade out at both ends */
+.stat + .stat::before {
   content: "";
   position: absolute;
-  width: 220px;
-  height: 220px;
-  right: -90px;
-  bottom: -90px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(190, 226, 124, 0.22), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.5s;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--line);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
 }
-.card:hover::after {
-  opacity: 1;
+
+.in {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.5s var(--ease-out-soft);
 }
 
 /* Counter: a CSS-only count-up driven by scroll (no JS) */
 .num {
   --n: var(--to);
-  font-size: clamp(64px, 7vw, 104px);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(72px, 8vw, 128px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   counter-reset: n var(--n);
+  transition: translate 0.5s var(--ease-out-soft);
 }
 .num::before {
   content: counter(n);
 }
+
+/* Short colour bar: grows from the inline start (transform only) */
+.bar {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-block-start: 18px;
+  border-radius: 3px;
+  transform-origin: left center;
+  transition: scale 0.5s var(--ease-out-soft);
+}
+[dir="rtl"] .bar {
+  transform-origin: right center;
+}
+
+.title {
+  margin-block-start: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+.text {
+  margin-block-start: 6px;
+  max-width: 26ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 @supports (animation-timeline: view()) {
   .num {
     animation: count linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 45%;
+    animation-timeline: --stat;
+    animation-range: entry 20% cover 40%;
+  }
+  .bar {
+    animation: grow linear both;
+    animation-timeline: --stat;
+    animation-range: entry 20% cover 40%;
   }
 }
+
+/* Desktop hover: the bar widens, the number lifts, the other stats step back. No glow, no box. */
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover .bar {
+    scale: 2 1;
+  }
+  .stat:hover .num {
+    translate: 0 -4px;
+  }
+  .grid:has(.stat:hover) .stat:not(:hover) .in {
+    opacity: 0.55;
+  }
+}
+
+/* Two columns: the 3rd stat starts a new row under a hairline; the 4th keeps its vertical hairline. */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat {
+    padding-block: 8px 4px;
+  }
+  .stat:nth-child(-n + 2) {
+    padding-block-end: 36px;
+  }
+  .stat:nth-child(n + 3) {
+    padding-block-start: 36px;
+  }
+  .stat:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+  .stat:nth-child(even) {
+    padding-inline-end: 0;
+  }
+  .stat:nth-child(3)::before {
+    inset-block: 0 auto;
+    inset-inline: 0 -100%;
+    width: auto;
+    height: 1px;
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  [dir="rtl"] .stat:nth-child(3)::before {
+    mask-image: linear-gradient(to left, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+/* Phones: still 2×2, just smaller */
+@media (max-width: 520px) {
+  .stat {
+    padding-inline: 20px;
+  }
+  .stat:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+  .stat:nth-child(even) {
+    padding-inline-end: 0;
+  }
+  .stat:nth-child(-n + 2) {
+    padding-block-end: 28px;
+  }
+  .stat:nth-child(n + 3) {
+    padding-block-start: 28px;
+  }
+  .num {
+    font-size: clamp(56px, 16vw, 72px);
+  }
+  .text {
+    font-size: 13px;
+  }
+}
+
+/* Reduced motion: final numbers and full bars, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .num,
+  .bar {
+    animation: none;
+  }
+  .num,
+  .bar {
+    transition: none;
+  }
+  .stat:hover .bar {
+    scale: none;
+  }
+  .stat:hover .num {
+    translate: none;
+  }
+}
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
 @keyframes count {
   from {
     --n: 0;
@@ -72,28 +198,11 @@
     --n: var(--to);
   }
 }
-
-.wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-@media (hover: none) {
-  .card:hover {
-    transform: none;
+@keyframes grow {
+  from {
+    transform: scaleX(0);
   }
-}
-@media (max-width: 980px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .grid {
-    grid-template-columns: 1fr;
+  to {
+    transform: scaleX(1);
   }
 }
