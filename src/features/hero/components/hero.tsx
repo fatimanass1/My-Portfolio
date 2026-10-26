@@ -2,11 +2,10 @@ import { ArrowRight, FileText } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { SparkleIcon } from "@/shared/components/brand-icons";
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { Orb } from "@/shared/components/orb";
 import { HeroShell } from "./hero-shell";
-import { LayersScene } from "./layers-scene";
+import { HeroLab } from "./hero-lab";
 import { NameTrigger } from "./name-trigger";
 import s from "./hero.module.css";
 
@@ -104,21 +103,15 @@ function ArabicName({ first, last, full }: { first: string; last: string; full: 
   );
 }
 
-const sparks: { left: string; top: string; size: number; color: string; delay?: string }[] = [
-  { left: "8%", top: "24%", size: 18, color: "var(--accent)" },
-  { left: "46%", top: "16%", size: 12, color: "var(--lilac)", delay: "-1s" },
-  { left: "52%", top: "78%", size: 14, color: "var(--peach)", delay: "-2.1s" },
-  { left: "4%", top: "82%", size: 16, color: "var(--lilac)", delay: "-1.7s" },
-];
-
 export async function Hero() {
   const [t, common, locale] = await Promise.all([getTranslations("hero"), getTranslations("common"), getLocale()]);
   const rtl = locale === "ar";
   const full = common("name");
+  const words = t.raw("words") as string[];
 
   return (
     <HeroShell>
-      <div aria-hidden className="gridbg gridmove" />
+      <div aria-hidden className={s.canvas} />
       <div aria-hidden className={cn(s.para, s.para1)}>
         <Orb color="var(--accent)" size={520} opacity={0.22} style={{ left: -120, top: 80 }} />
         <Orb color="var(--violet)" size={460} opacity={0.28} delay="-6s" style={{ right: -80, top: -60 }} />
@@ -127,22 +120,14 @@ export async function Hero() {
         <Orb color="#F7B99A" size={380} opacity={0.2} delay="-11s" style={{ right: "22%", bottom: -160 }} />
       </div>
       <div aria-hidden className={s.glow} />
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {sparks.map((sp, i) => (
-          <SparkleIcon
-            key={i}
-            size={sp.size}
-            className="spark"
-            style={{ left: sp.left, top: sp.top, color: sp.color, animationDelay: sp.delay }}
-          />
-        ))}
-      </div>
 
       <div className={s.grid}>
-        <div className="flex min-w-0 flex-col gap-8">
-          <div className={cn(s.eyebrow, "fade-in mono")} style={delay("2.2s")}>
-            <span className={s.dot} />
+        <div className="flex min-w-0 flex-col gap-[30px]">
+          <div className={cn(s.term, "fade-in mono")} style={delay("2.2s")}>
+            <b>~/fatima</b>
+            <i>$</i>
             {t("eyebrow")}
+            <span className="c-dot" aria-hidden />
           </div>
 
           <NameTrigger className={rtl ? s.calli : s.nameBox} oneMore={t("oneMore")}>
@@ -152,6 +137,18 @@ export async function Hero() {
               <EnglishName first={common("first")} last={common("last")} full={full} />
             )}
           </NameTrigger>
+
+          <div className={cn(s.rot, "fade-in")} style={delay("3.1s")}>
+            {t("rot")}
+            <span className={s.box} aria-hidden>
+              <span className={s.track}>
+                {[...words, words[0]].map((w, i) => (
+                  <span key={i}>{w}</span>
+                ))}
+              </span>
+            </span>
+            <span className="sr-only">{words.join(", ")}</span>
+          </div>
 
           <p className={cn(s.intro, "fade-in")} style={delay("3.3s")}>
             {t("intro")}
@@ -172,17 +169,19 @@ export async function Hero() {
           </div>
         </div>
 
-        <LayersScene
-          labels={{
-            design: t("layers.design"),
-            code: t("layers.code"),
-            ui: t("layers.ui"),
-            hint: t("layers.hint"),
-            hire: t("layers.hire"),
-          }}
+        <HeroLab
           name={full}
           role={common("role")}
           dir={rtl ? "rtl" : "ltr"}
+          labels={{
+            tabPrev: t("lab.preview"),
+            tabCode: t("lab.code"),
+            ship: t("lab.ship"),
+            shipped: t("lab.shipped"),
+            lhP: t("lab.performance"),
+            tokens: t("lab.tokens"),
+            curName: t("lab.cursor"),
+          }}
         />
       </div>
 
