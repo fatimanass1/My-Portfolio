@@ -4,7 +4,7 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   /* Width of the page content (every section container uses it) */
-  --max-w: 1440px;
+  --max-w: 1360px;
   --accent: #bee27c;
   --accent-ink: #bee27c;
   --grad: linear-gradient(100deg, #bee27c, #c9b3f5, #f7b99a, #bee27c);
