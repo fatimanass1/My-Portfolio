@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ApiClientError } from "@/lib/api-client";
+import { track } from "@/lib/analytics/track";
 import { play } from "@/shared/sound/use-sound";
 import { newStarSchema, type Star } from "../schemas/star.schema";
 import { explorersApi } from "../services/explorers.api";
@@ -63,6 +64,7 @@ export function useSky() {
         setTotal((t) => Math.max(t, number));
         setStatus("idle");
         play("post");
+        track("star_lit");
       } catch (err) {
         play("err");
         setStatus(err instanceof ApiClientError && err.code === "rate_limited" ? "rate_limited" : "error");

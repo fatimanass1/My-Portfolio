@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { fontVariables } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
+import { UmamiScript } from "@/features/analytics";
 import { clientNamespaces } from "@/i18n/messages";
 import { isRtl, routing } from "@/i18n/routing";
 import { BootScript } from "@/shared/components/boot-script";
@@ -66,6 +67,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body>
         <RootState />
         <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
+        <UmamiScript />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
 import { play } from "@/shared/sound/use-sound";
@@ -53,6 +54,7 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
       onFocus={prefetch}
       onClick={(e) => {
         play("chime");
+        track("language_switch", { to: next });
         // The page re-mounts in the new language: don't replay its entrance animations (RootState re-applies
         // this flag to <html> after the swap — setting it now would only force an extra full-page style recalc).
         try {
@@ -80,6 +82,7 @@ export function ThemeToggle({ aria }: { aria: string }) {
       onClick={(e) => {
         play("chime");
         const next = getTheme() === "light" ? "dark" : "light";
+        track("theme_switch", { to: next });
         circleTransition(origin(e), () => setTheme(next));
       }}
     >

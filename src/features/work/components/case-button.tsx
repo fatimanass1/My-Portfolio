@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { track } from "@/lib/analytics/track";
 import { play } from "@/shared/sound/use-sound";
 import { useUi } from "@/shared/stores/ui-store";
 import { preloadCaseStudy } from "./case-study-root";
@@ -15,6 +16,7 @@ export function CaseButton({ slug, label }: { slug: string; label: string }) {
       onFocus={preloadCaseStudy}
       onClick={() => {
         play("whoosh");
+        track("case_open", { project: slug });
         openCase(slug);
       }}
     >

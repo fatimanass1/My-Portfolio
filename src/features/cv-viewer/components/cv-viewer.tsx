@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { siteConfig } from "@/config/site";
+import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { useUi } from "@/shared/stores/ui-store";
@@ -40,7 +41,12 @@ export default function CvViewer() {
             <span className="mono text-xs text-muted2">{t("title")} · PDF</span>
           </div>
           <div className="flex items-center gap-2">
-            <a className={cn("btn btn-primary", s.download)} href={siteConfig.cvPath} download="Fatima-Nasser-CV.pdf">
+            <a
+              className={cn("btn btn-primary", s.download)}
+              href={siteConfig.cvPath}
+              download="Fatima-Nasser-CV.pdf"
+              onClick={() => track("cv_download")}
+            >
               <Download size={16} aria-hidden />
               {t("download")}
             </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { track } from "@/lib/analytics/track";
 import { play } from "@/shared/sound/use-sound";
 import { useUi, type Point } from "@/shared/stores/ui-store";
 
@@ -43,6 +44,7 @@ export function useNameClicks() {
       count.current = 0;
       setArmed(false);
       play("egg");
+      track("secret_room_found");
       setHints([]);
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

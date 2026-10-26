@@ -7,6 +7,7 @@ import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/shared/components/bran
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { Orb } from "@/shared/components/orb";
 import { SectionLabel } from "@/shared/components/section-label";
+import { TrackedLink } from "@/shared/components/tracked-link";
 import { CopyButton } from "./copy-button";
 import { SecretTeaser } from "./secret-teaser";
 import s from "./contact.module.css";
@@ -39,10 +40,10 @@ export async function Contact() {
             </h2>
             <p className="m-0 max-w-[520px] text-lg leading-[1.7] text-muted">{t("text")}</p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <a className={cn("btn btn-primary", s.big)} href={mailto}>
+              <TrackedLink channel="email" className={cn("btn btn-primary", s.big)} href={mailto}>
                 {t("startProject")}
                 <ArrowRight className="flip" size={20} aria-hidden />
-              </a>
+              </TrackedLink>
               <OpenCvButton className={cn("btn btn-cv", s.big)}>
                 {common("viewCv")}
                 <FileText size={18} aria-hidden />
@@ -67,11 +68,15 @@ export async function Contact() {
                 </span>
                 <span className={s.txt}>
                   <span className={cn(s.lb, "mono")}>{common("email")}</span>
-                  <a className={s.val} href={`mailto:${siteConfig.email}`} dir="ltr">
+                  <TrackedLink channel="email" className={s.val} href={`mailto:${siteConfig.email}`} dir="ltr">
                     {siteConfig.email}
-                  </a>
+                  </TrackedLink>
                 </span>
-                <CopyButton text={siteConfig.email} ariaLabel={`${common("copy")} ${siteConfig.email}`} />
+                <CopyButton
+                  text={siteConfig.email}
+                  channel="copy_email"
+                  ariaLabel={`${common("copy")} ${siteConfig.email}`}
+                />
               </div>
               <div className={s.sep} />
 
@@ -85,11 +90,15 @@ export async function Contact() {
                     @{siteConfig.whatsappUsername}
                   </span>
                 </span>
-                <CopyButton text={siteConfig.whatsappUsername} ariaLabel={`${common("copy")} WhatsApp`} />
+                <CopyButton
+                  text={siteConfig.whatsappUsername}
+                  channel="whatsapp"
+                  ariaLabel={`${common("copy")} WhatsApp`}
+                />
               </div>
               <div className={s.sep} />
 
-              <a className={s.row} href={linkedin.url} target="_blank" rel="noopener">
+              <TrackedLink channel="linkedin" className={s.row} href={linkedin.url} target="_blank" rel="noopener">
                 <span className={s.icon} style={{ color: "#3B8FE0" }}>
                   <LinkedInIcon size={23} />
                 </span>
@@ -100,10 +109,10 @@ export async function Contact() {
                   </span>
                 </span>
                 <ArrowUpRight className={s.arr} size={20} aria-hidden />
-              </a>
+              </TrackedLink>
               <div className={s.sep} />
 
-              <a className={s.row} href={github.url} target="_blank" rel="noopener">
+              <TrackedLink channel="github" className={s.row} href={github.url} target="_blank" rel="noopener">
                 <span className={s.icon} style={{ color: "var(--text)" }}>
                   <GitHubIcon size={23} />
                 </span>
@@ -114,7 +123,7 @@ export async function Contact() {
                   </span>
                 </span>
                 <ArrowUpRight className={s.arr} size={20} aria-hidden />
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>
