@@ -273,19 +273,29 @@
 }
 /* Phones: the SAME pinned, word-by-word effect as desktop — just a more compact layout so it fits the screen */
 @media (max-width: 760px) {
-  /* Phones: ~40 elements each animating a blur() on scroll is the heaviest thing on the page — it can exhaust
-     iOS Safari's graphics memory and make it reload the tab. Same choreography, but opacity + translate only. */
-  .word {
-    animation-name: word-in-lite;
+  /* Phones: no pinned section and no per-word scroll animation. That whole mechanism (a 1700px sticky pin driving
+     ~40 animated words) is the one thing on this page that made mobile Safari crash while scrolling here, so phones
+     get the quote fully lit in normal flow, with the same simple scroll-reveal the other sections use. */
+  .section {
+    height: auto;
+    view-timeline-name: none;
   }
-  .hl {
-    animation-name: word-hl-lite;
+  .pin {
+    position: static;
+    min-height: 0;
+    padding: 76px 20px 72px;
   }
-  .sign {
-    animation-name: sign-in-lite;
-  }
-  .pr {
-    animation-name: card-in-lite;
+  .word,
+  .hl,
+  .hl::after,
+  .line,
+  .quoteMark,
+  .text,
+  .sign,
+  .pr,
+  .orb,
+  .orb2 {
+    animation: none;
   }
   .orb {
     width: 380px;
@@ -297,14 +307,24 @@
     height: 320px;
     right: -120px;
     top: -80px;
-    animation: none;
   }
-  .section {
-    height: 1700px;
-  }
-  .pin {
-    min-height: 100svh;
-    padding: 84px 20px 24px;
+  @supports (animation-timeline: view()) {
+    .text,
+    .sign,
+    .principles .pr {
+      animation: rise-m linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .principles .pr:nth-child(2) {
+      animation-range: entry 6% entry 81%;
+    }
+    .principles .pr:nth-child(3) {
+      animation-range: entry 12% entry 87%;
+    }
+    .principles .pr:nth-child(4) {
+      animation-range: entry 18% entry 93%;
+    }
   }
   .inner {
     gap: 22px;
@@ -425,58 +445,22 @@
   }
 }
 
-/* Phone versions of the reveals above: no blur() filter (see the 760px block). */
-@keyframes word-in-lite {
-  from {
-    opacity: 0.12;
-    translate: 0 0.32em;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
-@keyframes word-hl-lite {
-  from {
-    opacity: 0.12;
-    translate: 0 0.32em;
-    scale: 0.94;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  70% {
-    opacity: 1;
-    translate: none;
-    scale: 1.06;
-    animation-timing-function: ease-in-out;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-    scale: 1;
-  }
-}
-@keyframes sign-in-lite {
+/* Phone reveal: opacity + translate only, driven by each element's own entry into the viewport. */
+@keyframes rise-m {
   from {
     opacity: 0;
-    translate: calc(var(--dx, -1) * 22px) 0;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    translate: 0 28px;
   }
   to {
     opacity: 1;
     translate: none;
   }
 }
-@keyframes card-in-lite {
-  from {
-    opacity: 0;
-    translate: 0 72px;
-    scale: 0.94;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  to {
-    opacity: 1;
-    translate: none;
-    scale: none;
+
+@media (prefers-reduced-motion: reduce) {
+  .text,
+  .sign,
+  .principles .pr {
+    animation: none;
   }
 }

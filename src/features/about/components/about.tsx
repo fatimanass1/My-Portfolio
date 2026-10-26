@@ -22,7 +22,7 @@ export async function About() {
         <Orb color="var(--accent)" size={460} opacity={0.14} delay="-8s" style={{ left: -160, bottom: -80 }} />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-14">
+      <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-14">
         <div className="up flex flex-col gap-[18px]">
           <SectionLabel>{t("label")}</SectionLabel>
           <h2 className="sec-h disp max-w-[900px]">

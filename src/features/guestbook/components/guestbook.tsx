@@ -21,7 +21,7 @@ export async function Guestbook() {
         <Orb color="#F4A6C0" size={460} opacity={0.16} delay="-6s" style={{ right: -120, bottom: 0 }} />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-14">
+      <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-14">
         <div className="up flex flex-col gap-[18px]">
           <SectionLabel>{t("label")}</SectionLabel>
           <h2 className="sec-h disp">

@@ -20,7 +20,7 @@ export async function Highlights() {
         <Orb color="var(--accent)" size={[520, 420]} opacity={0.07} style={{ left: "30%", top: "10%" }} />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-12">
+      <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-12">
         <div className="up flex flex-col gap-[18px]">
           <SectionLabel>✦ {t("label")}</SectionLabel>
           <h2 className="sec-h disp max-w-[900px]">

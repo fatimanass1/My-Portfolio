@@ -29,7 +29,7 @@ export async function Services() {
         <Orb color="#F7B99A" size={420} opacity={0.14} delay="-5s" style={{ right: "5%", bottom: 0 }} />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-14">
+      <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-14">
         <div className="up flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-[18px]">
             <SectionLabel>{t("label")}</SectionLabel>

@@ -24,7 +24,7 @@ export async function Work() {
         <Orb color="#F4A6C0" size={500} opacity={0.12} delay="-3s" style={{ left: "20%", bottom: -100 }} />
       </div>
 
-      <div className="relative mx-auto max-w-[1240px]">
+      <div className="relative mx-auto max-w-[var(--max-w)]">
         <div className="up mb-16 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-[18px]">
             <SectionLabel>{t("label")}</SectionLabel>

@@ -3,6 +3,8 @@
    The theme is set on <html data-theme="…"> before first paint.
    ───────────────────────────────────────────────────────────── */
 :root {
+  /* Width of the page content (every section container uses it) */
+  --max-w: 1440px;
   --accent: #bee27c;
   --accent-ink: #bee27c;
   --grad: linear-gradient(100deg, #bee27c, #c9b3f5, #f7b99a, #bee27c);
