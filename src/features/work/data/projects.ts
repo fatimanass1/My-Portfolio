@@ -5,6 +5,8 @@ import assessiqQuiz from "../assets/assessiq-quiz.webp";
 import hrErpDark from "../assets/hr-erp-dark.webp";
 import hrErpHero from "../assets/hr-erp-hero.webp";
 import hrErpLight from "../assets/hr-erp-light.webp";
+import ictjAdmin from "../assets/ictj-admin.webp";
+import ictjExplore from "../assets/ictj-explore.webp";
 import ictjHero from "../assets/ictj-hero.webp";
 import innovateAdmin from "../assets/innovate-iraq-admin.webp";
 import innovateHero from "../assets/innovate-iraq-hero.webp";
@@ -58,8 +60,8 @@ export const projects: Project[] = [
       card: "var(--card1)",
       ink: "color-mix(in srgb, #a8c55a 62%, var(--text))",
       screen: "#1E1A2B",
-      grad: "linear-gradient(135deg, #2E2547, #6E57B8 55%, #C9B3F5)",
-      blob: "#C9B3F5",
+      grad: "linear-gradient(135deg, #262E14, #6B8527 55%, #C4DE72)",
+      blob: "#C4DE72",
     },
   },
   {
@@ -70,13 +72,13 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Radix UI", "TipTap"],
     stack: "Next.js · TypeScript · Tailwind · Radix UI · TipTap · Zustand · React Hook Form + Zod",
     cover: ictjHero,
-    gallery: null,
+    gallery: [ictjExplore, ictjAdmin],
     theme: {
       card: "var(--card2)",
       ink: "color-mix(in srgb, #5568c8 62%, var(--text))",
       screen: "#151C14",
-      grad: "linear-gradient(135deg, #1A2615, #4E7A2A 55%, #BEE27C)",
-      blob: "#BEE27C",
+      grad: "linear-gradient(135deg, #1B2152, #4A5DC0 55%, #AEB9F2)",
+      blob: "#AEB9F2",
     },
   },
   {
@@ -93,8 +95,8 @@ export const projects: Project[] = [
       card: "var(--card3)",
       ink: "color-mix(in srgb, #3660d8 62%, var(--text))",
       screen: "#24190F",
-      grad: "linear-gradient(135deg, #2E1D12, #A85E3A 55%, #F7B99A)",
-      blob: "#F7B99A",
+      grad: "linear-gradient(135deg, #13224F, #2F5FD0 55%, #9DB9F5)",
+      blob: "#9DB9F5",
     },
   },
   {
@@ -128,8 +130,8 @@ export const projects: Project[] = [
       card: "var(--card5)",
       ink: "color-mix(in srgb, #d0de67 62%, var(--text))",
       screen: "#0E1008",
-      grad: "linear-gradient(135deg, #12202A, #3C7EA0 55%, #8FD3F4)",
-      blob: "#8FD3F4",
+      grad: "linear-gradient(135deg, #2B3008, #A3B52A 55%, #E4EE8A)",
+      blob: "#E4EE8A",
     },
   },
 ];

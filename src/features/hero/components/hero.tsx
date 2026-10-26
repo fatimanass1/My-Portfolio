@@ -1,8 +1,7 @@
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { Orb } from "@/shared/components/orb";
 import { HeroShell } from "./hero-shell";
 import { HeroLab } from "./hero-lab";
@@ -159,10 +158,6 @@ export async function Hero() {
               {t("seeWork")}
               <ArrowRight className="flip" size={18} aria-hidden />
             </a>
-            <OpenCvButton className={cn("btn btn-cv", s.cvBtn)}>
-              {common("viewCv")}
-              <FileText size={18} aria-hidden />
-            </OpenCvButton>
             <a href="#contact" className="btn btn-ghost">
               {t("touch")}
             </a>
