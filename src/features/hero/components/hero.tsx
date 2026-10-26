@@ -122,7 +122,7 @@ export async function Hero() {
       <div aria-hidden className={s.glow} />
 
       <div className={s.grid}>
-        <div className="flex min-w-0 flex-col gap-[30px] max-sm:gap-[22px]">
+        <div className="flex min-w-0 flex-col gap-[30px] max-sm:gap-[18px]">
           <div className={cn(s.term, "fade-in mono")} style={delay("2.2s")}>
             <b>~/fatima</b>
             <i>$</i>
