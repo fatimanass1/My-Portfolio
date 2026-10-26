@@ -56,20 +56,51 @@ export function ClientEffects() {
     return () => document.removeEventListener("mouseover", onOver);
   }, []);
 
-  // Pause looping animations of big decorative areas while they're off-screen (saves battery & CPU).
-  // (Other sections use `content-visibility: auto`, which the browser skips natively.)
+  // Pause looping animations while their section is off-screen, and while the tab is hidden
+  // (saves CPU/GPU, battery and scroll smoothness). Every section is watched, plus anything with [data-loop-zone].
+  // Only time-based loops are paused: scroll-driven animations must stay tied to the scroll position.
   useEffect(() => {
-    const zones = document.querySelectorAll<HTMLElement>("[data-loop-zone]");
+    const paused = new Map<Element, Animation[]>();
+    const isLoop = (a: Animation) =>
+      a.timeline === document.timeline &&
+      a.playState === "running" &&
+      a.effect?.getComputedTiming().iterations === Infinity;
+
+    const pause = (root: Element) => {
+      if (paused.has(root)) return;
+      const loops = root.getAnimations({ subtree: true }).filter(isLoop);
+      loops.forEach((a) => a.pause());
+      paused.set(root, loops);
+    };
+    const resume = (root: Element) => {
+      paused.get(root)?.forEach((a) => a.playState === "paused" && a.play());
+      paused.delete(root);
+    };
+
+    const visible = new Set<Element>();
+    const zones = document.querySelectorAll<HTMLElement>("[data-loop-zone], main > section");
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((en) => {
-          if (en.isIntersecting) delete (en.target as HTMLElement).dataset.paused;
-          else (en.target as HTMLElement).dataset.paused = "";
+          if (en.isIntersecting) {
+            visible.add(en.target);
+            if (!document.hidden) resume(en.target);
+          } else {
+            visible.delete(en.target);
+            pause(en.target);
+          }
         }),
       { rootMargin: "200px 0px" },
     );
     zones.forEach((z) => io.observe(z));
-    return () => io.disconnect();
+
+    const onVisibility = () => visible.forEach((z) => (document.hidden ? pause(z) : resume(z)));
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      paused.forEach((_, root) => resume(root));
+    };
   }, []);
 
   // Fallbacks: scroll progress + scroll reveals for browsers without animation-timeline.

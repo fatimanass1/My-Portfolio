@@ -1,11 +1,21 @@
 /**
  * Circle-reveal page transition (View Transitions API), used for the
  * theme and language switches. Falls back to an instant change.
+ *
+ * While a view transition's update callback is pending the browser does NOT render, and that also
+ * stops requestAnimationFrame — so anything awaited inside the callback must never depend on rAF
+ * (it would hang until the browser aborts the transition after ~4s).
  */
 type Point = { x: number; y: number };
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Runs `fn` when the browser is idle (Safari has no requestIdleCallback). */
+const whenIdle = (fn: () => void) => {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+  return w.requestIdleCallback ? w.requestIdleCallback(fn, { timeout: 400 }) : window.setTimeout(fn, 120);
+};
 
 export function circleTransition(origin: Point | null, update: () => void | Promise<void>) {
   const doc = document as Document & {
@@ -22,15 +32,20 @@ export function circleTransition(origin: Point | null, update: () => void | Prom
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
   const root = document.documentElement;
-  root.dataset.vt = "";
-  const done = () => delete root.dataset.vt;
+  const done = () => whenIdle(() => delete root.dataset.vt);
 
   try {
-    const transition = doc.startViewTransition(update);
+    const transition = doc.startViewTransition(async () => {
+      // Set in the SAME style recalculation as the theme / locale swap: while the reveal runs, colour
+      // transitions must not start (see globals.css). One full-page recalc instead of two.
+      root.dataset.vt = "";
+      await update();
+      root.dataset.vt = ""; // React clears unknown <html> attributes when the locale layout re-mounts
+    });
     transition.finished.then(done, done);
     transition.ready
       .then(() => {
-        document.documentElement.animate(
+        root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
           {
             duration: 600,
@@ -46,14 +61,20 @@ export function circleTransition(origin: Point | null, update: () => void | Prom
   }
 }
 
-/** Resolves when `check()` becomes true (or after `timeout` ms). */
-export function waitFor(check: () => boolean, timeout = 1500) {
+/**
+ * Resolves when `el` has `attr === value` (or after `timeout` ms).
+ * Uses a MutationObserver + timer — both keep working while rendering is paused.
+ */
+export function waitForAttribute(el: Element, attr: string, value: string, timeout = 600) {
   return new Promise<void>((resolve) => {
-    const start = performance.now();
-    const tick = () => {
-      if (check() || performance.now() - start > timeout) resolve();
-      else requestAnimationFrame(tick);
+    if (el.getAttribute(attr) === value) return resolve();
+    const stop = () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      resolve();
     };
-    tick();
+    const observer = new MutationObserver(() => el.getAttribute(attr) === value && stop());
+    observer.observe(el, { attributes: true, attributeFilter: [attr] });
+    const timer = window.setTimeout(stop, timeout);
   });
 }

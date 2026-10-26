@@ -380,13 +380,6 @@
   }
 }
 
-/* Decorative areas off-screen pause their looping animations (set by ClientEffects). */
-[data-paused] *,
-[data-paused] *::before,
-[data-paused] *::after {
-  animation-play-state: paused !important;
-}
-
 /* While the splash covers the screen, decorative loops underneath wait (only the intro runs). */
 :root:not([data-intro="skip"]) main *,
 :root:not([data-intro="skip"]) main *::before,

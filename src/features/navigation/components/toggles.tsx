@@ -8,8 +8,17 @@ import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
 import { play } from "@/shared/sound/use-sound";
 import { getTheme, setTheme, usePreferences } from "@/shared/stores/preferences-store";
-import { circleTransition, waitFor } from "@/shared/utils/circle-transition";
+import { circleTransition, waitForAttribute } from "@/shared/utils/circle-transition";
 import s from "./navigation.module.css";
+
+/** Downloads the other script's font files while the browser is idle, so the switch doesn't wait on them. */
+function warmFonts(next: string) {
+  const arabic = next === "ar";
+  for (const face of document.fonts) {
+    if (face.status === "unloaded" && face.unicodeRange.toUpperCase().includes("U+0600") === arabic)
+      void face.load().catch(() => {});
+  }
+}
 
 const origin = (e: React.MouseEvent) => ({ x: e.clientX, y: e.clientY });
 
@@ -25,7 +34,10 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(prefetch);
+    const id = idle(() => {
+      prefetch();
+      warmFonts(next);
+    });
     return () => cancel(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, next]);
@@ -41,9 +53,16 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
       onFocus={prefetch}
       onClick={(e) => {
         play("chime");
+        // The page re-mounts in the new language: don't replay its entrance animations (RootState re-applies
+        // this flag to <html> after the swap — setting it now would only force an extra full-page style recalc).
+        try {
+          sessionStorage.setItem("fn-switched", "1");
+        } catch {
+          /* ignore */
+        }
         circleTransition(origin(e), async () => {
           router.replace(`${pathname}${window.location.hash}`, { locale: next, scroll: false });
-          await waitFor(() => document.documentElement.lang === next);
+          await waitForAttribute(document.documentElement, "lang", next);
         });
       }}
     >

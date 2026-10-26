@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { clientNamespaces } from "@/i18n/messages";
 import { isRtl, routing } from "@/i18n/routing";
 import { BootScript } from "@/shared/components/boot-script";
+import { RootState } from "@/shared/components/root-state";
 import "@/styles/globals.css";
 
 export function generateStaticParams() {
@@ -58,17 +59,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const clientMessages = Object.fromEntries(clientNamespaces.map((ns) => [ns, messages[ns]]));
 
   return (
-    <html
-      lang={locale}
-      dir={isRtl(locale) ? "rtl" : "ltr"}
-      data-theme="dark"
-      className={fontVariables}
-      suppressHydrationWarning
-    >
+    <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} className={fontVariables} suppressHydrationWarning>
       <head>
         <BootScript />
       </head>
       <body>
+        <RootState />
         <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
       </body>
     </html>
