@@ -26,7 +26,7 @@ export async function Contact() {
       <Orb color="var(--accent)" size={600} opacity={0.14} style={{ left: "50%", top: 120, marginLeft: -300 }} />
       <Orb color="var(--violet)" size={380} opacity={0.16} delay="-4s" style={{ left: "10%", top: 0 }} />
 
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-16">
+      <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-16">
         <div className={s.grid}>
           <div className={cn(s.left, "up-item")}>
             <span className={s.status}>

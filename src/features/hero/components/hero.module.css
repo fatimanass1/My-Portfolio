@@ -14,7 +14,7 @@
 
 .grid {
   position: relative;
-  max-width: 1240px;
+  max-width: var(--max-w);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -559,12 +559,22 @@
     padding-bottom: 44px !important;
     min-height: 0;
   }
-  .intro {
-    font-size: 16px;
-    line-height: 1.65;
+  /* Bigger, calmer type for the text block (the illustration below is untouched) */
+  .name {
+    font-size: clamp(64px, 23vw, 104px);
+  }
+  .term {
+    font-size: 14px;
+    padding: 10px 16px;
   }
   .rot {
-    font-size: 21px;
+    font-size: 25px;
+    gap: 10px;
+  }
+  .intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--soft);
   }
   /* The two main buttons sit side by side; the CV stays one tap away in the menu. */
   .actions {
@@ -574,8 +584,8 @@
   .actions :global(.btn) {
     flex: 1 1 0;
     justify-content: center;
-    padding: 13px 12px;
-    font-size: 15px;
+    padding: 16px 12px;
+    font-size: 16px;
     white-space: nowrap;
   }
   .cvBtn {

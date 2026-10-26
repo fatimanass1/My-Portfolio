@@ -186,7 +186,7 @@ export async function Hero() {
       </div>
 
       <div
-        className="fade-in mono relative mx-auto mt-[70px] flex max-w-[1240px] flex-wrap items-center justify-between gap-6 text-[13px] text-muted2"
+        className="fade-in mono relative mx-auto mt-[70px] flex max-w-[var(--max-w)] flex-wrap items-center justify-between gap-6 text-[13px] text-muted2"
         style={delay("3.8s")}
       >
         <div className="flex items-center gap-3.5">

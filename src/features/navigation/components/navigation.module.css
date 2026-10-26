@@ -6,7 +6,7 @@
 }
 
 .nav {
-  max-width: 1240px;
+  max-width: var(--max-w);
   margin: 0 auto;
   display: flex;
   align-items: center;
