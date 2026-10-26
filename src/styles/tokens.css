@@ -39,8 +39,6 @@
   --card3: linear-gradient(150deg, #261a13, #121314 60%);
   --card4: linear-gradient(150deg, #27151e, #121314 60%);
   --card5: linear-gradient(150deg, #13202a, #121314 60%);
-  --ly1: #0f1210;
-  --ly3: linear-gradient(165deg, #1f2620, #121513);
   --frame: #1b201c;
   --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #172014, #0b0d0c 70%);
   --sec2: linear-gradient(180deg, #0b0d0c, #0f1211 40%, #0b0d0c);
@@ -87,8 +85,6 @@
   --card3: linear-gradient(150deg, #eed3c1, #e9e3d7 68%);
   --card4: linear-gradient(150deg, #edcdd8, #e9e3d7 68%);
   --card5: linear-gradient(150deg, #c7dfec, #e9e3d7 68%);
-  --ly1: #efeadf;
-  --ly3: linear-gradient(165deg, #f1ece2, #e3dcce);
   --frame: #efeadf;
   --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #cfe0b5, #e8e2d5 70%);
   --sec2: linear-gradient(180deg, #e8e2d5, #d9e2e6 45%, #e8e2d5);

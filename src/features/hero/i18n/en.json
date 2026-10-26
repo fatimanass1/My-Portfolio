@@ -5,13 +5,17 @@
   "touch": "Get in touch",
   "scroll": "Scroll to explore",
   "edu": "B.Sc. Computer Science — University of Technology",
-  "layers": {
-    "design": "01 · Design",
-    "code": "02 · Code",
-    "ui": "03 · Interface",
-    "hint": "Hover to explode the layers",
-    "hire": "Hire me"
-  },
   "marquee": ["Interfaces", "Motion", "Accessibility", "Performance", "Design systems", "Pixel care"],
-  "oneMore": "one more…"
+  "oneMore": "one more…",
+  "rot": "Interfaces that feel",
+  "words": ["fast", "alive", "effortless", "human"],
+  "lab": {
+    "preview": "Preview",
+    "code": "Code",
+    "ship": "Ship it",
+    "shipped": "Deployed",
+    "performance": "Performance",
+    "tokens": "Design tokens",
+    "cursor": "Fatima"
+  }
 }

@@ -60,71 +60,39 @@
   opacity: 0.35;
 }
 
-/* Eyebrow chip */
-.eyebrow {
-  position: relative;
-  overflow: hidden;
+/* Static dot canvas behind everything */
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* Terminal chip */
+.term {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: 8px 14px;
+  border-radius: 12px;
   background: var(--chip);
   border: 1px solid var(--line2);
   font-size: 13px;
   color: var(--soft);
-  transition:
-    border-color 0.3s,
-    background 0.3s;
 }
-.eyebrow::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.8s;
+.term b {
+  font-weight: 500;
+  color: var(--accent);
 }
-.eyebrow:hover {
-  border-color: var(--hover);
+.term i {
+  font-style: normal;
+  color: var(--muted2);
 }
-.eyebrow:hover::after {
-  left: 130%;
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  position: relative;
-  background: var(--accent);
-  transition: transform 0.3s;
-}
-.dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: ping 2.2s ease-out infinite;
-}
-@keyframes ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  70%,
-  100% {
-    transform: scale(3.4);
-    opacity: 0;
-  }
-}
-.eyebrow:hover .dot {
-  transform: scale(1.5);
-}
+
 /* ── Name (English): outlined letters + gradient "ink" revealed by the cursor ── */
 .nameBox {
   position: relative;
@@ -160,6 +128,7 @@
   transition:
     transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
     color 0.3s,
+    -webkit-text-stroke-color 0.3s,
     opacity 0.4s,
     filter 0.4s;
 }
@@ -207,7 +176,9 @@
   -webkit-background-clip: text;
   background-size: 300% 100%;
   animation: flow 3.6s steps(108) infinite alternate;
-  transition: transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
+    filter 0.4s;
 }
 @keyframes inkin {
   from {
@@ -244,7 +215,31 @@
   animation-play-state: running, paused;
 }
 
-/* Hovering a letter lifts it in both layers (outline + ink) */
+/* Hovering a letter lifts it in both layers (outline + ink); its direct neighbours on the same line lean in.
+   L0–L5 = first name, L6–L11 = last name, so L5 and L6 are NOT neighbours. */
+.nameBox:has(:global(.L0:hover)) :global(.L1),
+.nameBox:has(:global(.L1:hover)) :global(.L0),
+.nameBox:has(:global(.L1:hover)) :global(.L2),
+.nameBox:has(:global(.L2:hover)) :global(.L1),
+.nameBox:has(:global(.L2:hover)) :global(.L3),
+.nameBox:has(:global(.L3:hover)) :global(.L2),
+.nameBox:has(:global(.L3:hover)) :global(.L4),
+.nameBox:has(:global(.L4:hover)) :global(.L3),
+.nameBox:has(:global(.L4:hover)) :global(.L5),
+.nameBox:has(:global(.L5:hover)) :global(.L4),
+.nameBox:has(:global(.L6:hover)) :global(.L7),
+.nameBox:has(:global(.L7:hover)) :global(.L6),
+.nameBox:has(:global(.L7:hover)) :global(.L8),
+.nameBox:has(:global(.L8:hover)) :global(.L7),
+.nameBox:has(:global(.L8:hover)) :global(.L9),
+.nameBox:has(:global(.L9:hover)) :global(.L8),
+.nameBox:has(:global(.L9:hover)) :global(.L10),
+.nameBox:has(:global(.L10:hover)) :global(.L9),
+.nameBox:has(:global(.L10:hover)) :global(.L11),
+.nameBox:has(:global(.L11:hover)) :global(.L10) {
+  transform: translateY(-0.05em) rotate(-3deg) scale(1.02);
+}
+/* Must come after the neighbour rule (equal specificity): the hovered letter wins. */
 .nameBox:has(:global(.L0:hover)) :global(.L0),
 .nameBox:has(:global(.L1:hover)) :global(.L1),
 .nameBox:has(:global(.L2:hover)) :global(.L2),
@@ -259,6 +254,38 @@
 .nameBox:has(:global(.L11:hover)) :global(.L11) {
   transform: translateY(-0.13em) rotate(-7deg) scale(1.07);
 }
+/* Accent stroke on the hovered outline letter */
+.nameBox:has(:global(.L0:hover)) .ltr:global(.L0),
+.nameBox:has(:global(.L1:hover)) .ltr:global(.L1),
+.nameBox:has(:global(.L2:hover)) .ltr:global(.L2),
+.nameBox:has(:global(.L3:hover)) .ltr:global(.L3),
+.nameBox:has(:global(.L4:hover)) .ltr:global(.L4),
+.nameBox:has(:global(.L5:hover)) .ltr:global(.L5),
+.nameBox:has(:global(.L6:hover)) .ltr:global(.L6),
+.nameBox:has(:global(.L7:hover)) .ltr:global(.L7),
+.nameBox:has(:global(.L8:hover)) .ltr:global(.L8),
+.nameBox:has(:global(.L9:hover)) .ltr:global(.L9),
+.nameBox:has(:global(.L10:hover)) .ltr:global(.L10),
+.nameBox:has(:global(.L11:hover)) .ltr:global(.L11) {
+  -webkit-text-stroke-color: var(--accent);
+}
+/* Ink glow on the matching ink letter (mouse only) */
+@media (hover: hover) and (pointer: fine) {
+  .nameBox:has(:global(.L0:hover)) .ik:global(.L0),
+  .nameBox:has(:global(.L1:hover)) .ik:global(.L1),
+  .nameBox:has(:global(.L2:hover)) .ik:global(.L2),
+  .nameBox:has(:global(.L3:hover)) .ik:global(.L3),
+  .nameBox:has(:global(.L4:hover)) .ik:global(.L4),
+  .nameBox:has(:global(.L5:hover)) .ik:global(.L5),
+  .nameBox:has(:global(.L6:hover)) .ik:global(.L6),
+  .nameBox:has(:global(.L7:hover)) .ik:global(.L7),
+  .nameBox:has(:global(.L8:hover)) .ik:global(.L8),
+  .nameBox:has(:global(.L9:hover)) .ik:global(.L9),
+  .nameBox:has(:global(.L10:hover)) .ik:global(.L10),
+  .nameBox:has(:global(.L11:hover)) .ik:global(.L11) {
+    filter: drop-shadow(0 0 22px rgba(190, 226, 124, 0.55));
+  }
+}
 
 /* Name hides while its letters fly into the secret-room constellation */
 .gone .ltr {
@@ -272,7 +299,7 @@
 
 /* ── Name (Arabic): hand-drawn calligraphy ── */
 .calli {
-  max-width: 640px;
+  width: min(640px, 82vw);
   cursor: default;
   transition:
     opacity 0.5s,
@@ -328,176 +355,46 @@
   text-wrap: pretty;
 }
 
-/* ── 3D layers scene ── */
-.lx {
-  position: relative;
-  width: 480px;
-  max-width: 100%;
-  height: 560px;
-  margin: 0 auto;
-  perspective: 1600px;
-}
-.float {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  animation: bob 7s ease-in-out infinite;
-}
-.shadow {
-  position: absolute;
-  left: 60px;
-  right: 60px;
-  bottom: 40px;
-  height: 120px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, var(--accent), transparent 70%);
-  opacity: 0.25;
-  transition:
-    opacity 0.8s,
-    transform 0.8s var(--ease-out-soft);
-}
-.iso {
-  position: absolute;
-  left: 90px;
-  top: 110px;
-  width: 300px;
-  height: 380px;
-  transform-style: preserve-3d;
-  transform: rotateX(calc(56deg + (var(--fy) - 0.5) * -14deg)) rotateZ(calc(-38deg + (var(--fx) - 0.5) * 16deg));
-  transition: transform 0.6s var(--ease-out-soft);
-}
-.ly {
-  position: absolute;
-  inset: 0;
-  border-radius: 26px;
-  transform-style: preserve-3d;
-  transition:
-    transform 1s var(--ease-out-soft),
-    box-shadow 1s;
-}
-.ly1 {
-  transform: translateZ(0);
-  background: var(--ly1);
-  border: 1px solid var(--line2);
-}
-.ly2 {
-  transform: translateZ(40px);
-  background: rgba(20, 24, 21, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-}
-.ly3 {
-  transform: translateZ(80px);
-  background: var(--ly3);
-  border: 1px solid var(--line2);
-  box-shadow: 0 24px 60px var(--shadow);
-}
-.lyLabel {
-  position: absolute;
-  left: calc(100% + 16px);
-  top: 26px;
+/* ── Rotating words ── */
+.rot {
   display: flex;
   align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  font-size: 13px;
-  opacity: 0;
-  transform: translateX(-12px);
-  transition:
-    opacity 0.5s,
-    transform 0.6s var(--ease-out-soft);
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--soft);
 }
-.lyLabel > span {
-  width: 28px;
-  height: 1px;
-  background: currentColor;
+[dir="rtl"] .rot {
+  letter-spacing: 0;
 }
-.lx:hover .shadow,
-.lx.open .shadow {
-  opacity: 0.45;
-  transform: scale(1.15);
-}
-.lx:hover .ly2,
-.lx.open .ly2 {
-  transform: translateZ(130px);
-}
-.lx:hover .ly3,
-.lx.open .ly3 {
-  transform: translateZ(260px);
-  box-shadow:
-    0 40px 90px var(--shadow),
-    0 0 70px rgba(190, 226, 124, 0.25);
-}
-.lx:hover .lyLabel,
-.lx.open .lyLabel {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.35s;
-}
-.cover {
+.box {
   position: relative;
-  height: 110px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-/* gradient twice as wide, slid with transform (GPU) instead of background-position */
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 200%;
-  background: linear-gradient(120deg, var(--accent), #c9b3f5 27.5%, #f7b99a 50%, #c9b3f5 72.5%, var(--accent));
-  animation: cover-slide 5s ease-in-out infinite alternate;
-}
-@keyframes cover-slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.hint {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: var(--muted2);
-  white-space: nowrap;
-  transition: opacity 0.4s;
-}
-.lx:hover .hint {
-  opacity: 0;
-}
-.caret {
   display: inline-block;
-  width: 2px;
-  height: 14px;
-  margin-left: 2px;
-  vertical-align: -2px;
-  background: #edf1ea;
-  animation: caret 1s steps(1) infinite;
+  height: 1.5em;
+  overflow: hidden;
+  padding: 0 0.5em;
+  border-radius: 12px;
+  background: var(--chip2);
+  border: 1px solid var(--line2);
+  vertical-align: middle;
 }
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
+.track {
+  display: flex;
+  flex-direction: column;
+  animation: wordroll 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
-
-/* Rotating "open to work" badge */
-.badge {
-  position: absolute;
-  right: -6px;
-  bottom: 6px;
-  width: 120px;
-  height: 120px;
-  transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
-}
-.badge:hover {
-  transform: scale(1.15);
-}
-.spin {
-  width: 120px;
-  height: 120px;
-  animation: spin 18s linear infinite;
+.track span {
+  display: block;
+  height: 1.5em;
+  line-height: 1.5em;
+  white-space: nowrap;
+  font-weight: 700;
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Scroll cue */
@@ -597,37 +494,21 @@
     padding-bottom: 56px !important;
     min-height: 0;
   }
-  .lx {
-    width: 480px;
-    max-width: none;
-    zoom: 0.68;
-  }
-  .hint {
-    display: none;
-  }
-}
-@media (max-width: 400px) {
-  .lx {
-    zoom: 0.6;
-  }
 }
 @media (hover: none) {
-  .glow,
-  .hint {
+  .glow {
     display: none !important;
   }
 }
 
-/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
+/* Reduced motion: the rotating words stop on the first one. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
   }
 }
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
 @keyframes flow {
   from {
     background-position: 0% 0;
@@ -636,8 +517,24 @@
     background-position: 100% 0;
   }
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes wordroll {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  25%,
+  45% {
+    transform: translateY(-1.5em);
+  }
+  50%,
+  70% {
+    transform: translateY(-3em);
+  }
+  75%,
+  95% {
+    transform: translateY(-4.5em);
+  }
+  100% {
+    transform: translateY(-6em);
   }
 }
