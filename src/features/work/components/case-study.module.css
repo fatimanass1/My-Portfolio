@@ -3,6 +3,7 @@
   inset: 0;
   z-index: 200;
   overflow-y: auto;
+  overflow-x: hidden; /* never a sideways scroll */
   overscroll-behavior: contain;
   background: var(--bg);
   color: var(--text);
@@ -100,8 +101,11 @@
   position: relative;
   overflow: hidden;
   border-radius: 32px;
-  aspect-ratio: 16 / 8;
-  min-height: 280px;
+  /* Height comes from the window + padding. (An aspect-ratio + min-height here made iOS Safari widen the box to
+     min-height × ratio, pushing the window off the right edge of phones.) */
+  width: 100%;
+  min-width: 0;
+  padding-block: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,6 +120,7 @@
 }
 .win {
   position: relative;
+  min-width: 0;
   width: min(78%, 820px);
   border-radius: 18px;
   background: rgba(14, 17, 15, 0.82);
@@ -260,6 +265,9 @@
   }
   .win {
     width: 88%;
+  }
+  .hero {
+    padding-block: 38px;
   }
 }
 
