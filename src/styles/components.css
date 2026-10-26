@@ -405,11 +405,24 @@
 }
 @media (max-width: 640px) {
   .sec {
-    padding-top: 84px !important;
-    padding-bottom: 84px !important;
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+  /* tighter gaps between a section's heading and its content (utilities are in a later layer → !important) */
+  .sec .gap-12,
+  .sec .gap-14,
+  .sec .gap-16 {
+    gap: 32px !important;
+  }
+  .sec-h {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+  .btn {
+    padding: 13px 22px;
+    font-size: 15px;
   }
   .tile {
-    padding: 24px !important;
+    padding: 20px !important;
   }
   .track.disp {
     font-size: 36px !important;

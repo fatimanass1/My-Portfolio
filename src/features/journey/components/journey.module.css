@@ -111,6 +111,9 @@
 }
 @media (max-width: 640px) {
   .item {
-    padding-inline-start: 40px;
+    padding-inline-start: 36px;
+  }
+  .title {
+    font-size: 22px;
   }
 }

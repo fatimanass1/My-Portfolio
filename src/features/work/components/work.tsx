@@ -44,7 +44,7 @@ export async function Work() {
               </span>
 
               <div className={cn(s.grid, "up")}>
-                <div className="flex flex-col gap-[22px]">
+                <div className="flex flex-col gap-[22px] max-sm:gap-3">
                   <div className="flex items-center gap-3">
                     <span className="mono text-[13px]" style={{ color: p.theme.ink }}>
                       {n}
@@ -52,15 +52,17 @@ export async function Work() {
                     <span className="pill">{t(`projects.${p.slug}.kind`)}</span>
                   </div>
                   <h3 className={cn(s.title, "disp")}>{title}</h3>
-                  <p className="m-0 max-w-[460px] text-[17px] text-muted">{t(`projects.${p.slug}.desc`)}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <p className="m-0 max-w-[460px] text-[17px] text-muted max-sm:line-clamp-3 max-sm:text-sm max-sm:leading-snug">
+                    {t(`projects.${p.slug}.desc`)}
+                  </p>
+                  <div className="flex flex-wrap gap-2 max-sm:gap-1.5 max-sm:[&>span:nth-child(n+4)]:hidden">
                     {p.tags.map((tag) => (
                       <span key={tag} className="pill">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center gap-6 text-[15px]">
+                  <div className="flex flex-wrap items-center gap-6 text-[15px] max-sm:gap-4">
                     <CaseButton slug={p.slug} label={t("caseBtn")} />
                     {p.live ? (
                       <a className="lnk" href={p.live} target="_blank" rel="noopener" style={{ color: p.theme.ink }}>

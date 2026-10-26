@@ -131,19 +131,25 @@
 }
 @media (max-width: 640px) {
   .card {
-    padding: 20px;
-    border-radius: 24px;
-    margin-bottom: 24px;
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .grid {
+    gap: 12px;
   }
   .bignum {
-    font-size: 140px;
-    bottom: -30px;
+    font-size: 96px;
+    bottom: -20px;
   }
   .screen {
-    height: 200px;
+    height: 118px;
+  }
+  .bar {
+    padding: 8px 12px;
   }
   .title {
-    font-size: 34px;
+    font-size: 26px;
   }
 }
 @media (hover: none) {

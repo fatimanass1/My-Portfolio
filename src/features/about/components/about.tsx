@@ -42,7 +42,7 @@ export async function About() {
               <span className="text-accent-ink">{t("lead.b")}</span>
               {t("lead.c")}
             </p>
-            <p className="m-0 max-w-[560px] text-[17px] text-muted">{t("body")}</p>
+            <p className="m-0 max-w-[560px] text-[17px] text-muted max-sm:text-[15px]">{t("body")}</p>
           </div>
 
           <div style={{ "--i": 1 } as CSSProperties} className={cn("up-item tile flex flex-col gap-3.5", s.s2)}>
