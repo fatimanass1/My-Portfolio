@@ -555,9 +555,31 @@
 }
 @media (max-width: 640px) {
   .hero {
-    padding-top: 130px !important;
-    padding-bottom: 56px !important;
+    padding-top: 112px !important;
+    padding-bottom: 44px !important;
     min-height: 0;
+  }
+  .intro {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .rot {
+    font-size: 21px;
+  }
+  /* The two main buttons sit side by side; the CV stays one tap away in the menu. */
+  .actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .actions :global(.btn) {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 13px 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .cvBtn {
+    display: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

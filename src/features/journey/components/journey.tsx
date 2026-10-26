@@ -36,7 +36,7 @@ export async function Journey() {
             {t("title.a")}
             <span className="it sec-it text-lilac">{t("title.b")}</span>
           </h2>
-          <p className="m-0 max-w-[400px] text-[17px] text-muted">{t("text")}</p>
+          <p className="m-0 max-w-[400px] text-[17px] text-muted max-sm:text-[15px]">{t("text")}</p>
         </div>
 
         <div className={s.timeline}>

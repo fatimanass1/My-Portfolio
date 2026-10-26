@@ -52,6 +52,13 @@
 }
 @media (max-width: 640px) {
   .big {
-    padding: 24px;
+    padding: 20px;
+  }
+  .lead {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  .tileTitle {
+    font-size: 20px;
   }
 }

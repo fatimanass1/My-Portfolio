@@ -38,7 +38,7 @@ export async function Contact() {
               <span className="block">{t("title.a")}</span>
               <span className={cn(s.gradText, "it")}>{t("title.b")}</span>
             </h2>
-            <p className="m-0 max-w-[520px] text-lg leading-[1.7] text-muted">{t("text")}</p>
+            <p className="m-0 max-w-[520px] text-lg leading-[1.7] text-muted max-sm:text-base">{t("text")}</p>
             <div className="mt-1.5 flex flex-wrap gap-3">
               <TrackedLink channel="email" className={cn("btn btn-primary", s.big)} href={mailto}>
                 {t("startProject")}

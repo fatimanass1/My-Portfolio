@@ -205,7 +205,16 @@
 }
 @media (max-width: 640px) {
   .section {
-    padding-top: 84px;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+  .title {
+    font-size: clamp(36px, 10.5vw, 44px);
+  }
+  .big {
+    padding: 14px 24px !important;
+    font-size: 15px !important;
+    min-height: 50px !important;
   }
 }
 

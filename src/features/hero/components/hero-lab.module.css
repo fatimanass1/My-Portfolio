@@ -97,12 +97,22 @@
 .flip.code {
   transform: rotateY(180deg);
 }
+.flip.code .front {
+  opacity: 0;
+}
+.flip.code .back {
+  opacity: 1;
+}
 .face {
   position: absolute;
   inset: 0;
   padding: 18px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* iOS Safari ignores backface-visibility inside an overflow:hidden parent, so both faces showed through each
+     other mid-flip. The faces swap with opacity at the half-way point of the rotation instead (90°, edge-on). */
+  opacity: 1;
+  transition: opacity 0s linear 0.45s;
 }
 .front {
   display: flex;
@@ -110,6 +120,7 @@
   gap: 10px;
 }
 .back {
+  opacity: 0;
   transform: rotateY(180deg);
   background: #121513;
   color: #b9c1b6;
@@ -358,7 +369,8 @@
     display: none;
   }
   .tilt,
-  .flip {
+  .flip,
+  .face {
     transition: none;
   }
 }
