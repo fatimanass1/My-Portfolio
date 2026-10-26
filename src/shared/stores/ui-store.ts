@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { track } from "@/lib/analytics/track";
 
 export type Point = [x: number, y: number];
 
@@ -36,7 +37,10 @@ export const useUi = create<UiState>()((set) => ({
 
   setMenu: (menuOpen) => set({ menuOpen, fabOpen: false }),
   setFab: (fabOpen) => set({ fabOpen }),
-  openCv: () => set({ cvOpen: true, menuOpen: false, fabOpen: false }),
+  openCv: () => {
+    track("cv_open");
+    set({ cvOpen: true, menuOpen: false, fabOpen: false });
+  },
   closeCv: () => set({ cvOpen: false }),
   openCase: (caseSlug) => set({ caseSlug, menuOpen: false }),
   closeCase: () => set({ caseSlug: null }),

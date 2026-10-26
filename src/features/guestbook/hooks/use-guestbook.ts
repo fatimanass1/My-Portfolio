@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type RefObject } from "react";
 import { ApiClientError } from "@/lib/api-client";
+import { track } from "@/lib/analytics/track";
 import { useNearViewport } from "@/shared/hooks/use-near-viewport";
 import { play } from "@/shared/sound/use-sound";
 import type { Note } from "../schemas/note.schema";
@@ -63,6 +64,7 @@ export function useGuestbook(sectionRef: RefObject<HTMLElement | null>) {
         setDraft((d) => ({ ...emptyDraft, color: d.color, doodle: d.doodle }));
         setStatus({ kind: "success" });
         play("post");
+        track("guestbook_post");
       } catch (err) {
         play("err");
         setStatus({ kind: "error", code: err instanceof ApiClientError ? err.code : "server_error" });

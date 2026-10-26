@@ -4,6 +4,7 @@ import { Mail, MessageCircleMore, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, type CSSProperties } from "react";
 import { siteConfig } from "@/config/site";
+import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { LinkedInIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
 import { useCopy } from "@/shared/hooks/use-copy";
@@ -30,7 +31,12 @@ export function QuickContact() {
   return (
     <div className={cn(s.fab, open && s.open)} dir="ltr">
       <div className={s.menu} id="fab-menu" inert={!open}>
-        <a className={s.item} href={`mailto:${siteConfig.email}`} style={delay(".14s")}>
+        <a
+          className={s.item}
+          href={`mailto:${siteConfig.email}`}
+          style={delay(".14s")}
+          onClick={() => track("contact_click", { channel: "email" })}
+        >
           <span className={s.ic} style={{ background: "#5E42B0" }}>
             <Mail size={18} aria-hidden />
           </span>
@@ -42,6 +48,7 @@ export function QuickContact() {
           target="_blank"
           rel="noopener"
           style={delay(".08s")}
+          onClick={() => track("contact_click", { channel: "linkedin" })}
         >
           <span className={s.ic} style={{ background: "#0A66C2" }}>
             <LinkedInIcon size={18} />
@@ -51,7 +58,10 @@ export function QuickContact() {
         <button
           type="button"
           className={s.item}
-          onClick={() => copy(siteConfig.whatsappUsername)}
+          onClick={() => {
+            track("contact_click", { channel: "whatsapp" });
+            void copy(siteConfig.whatsappUsername);
+          }}
           style={delay(".02s")}
         >
           <span className={s.ic} style={{ background: "#1DA851" }}>
