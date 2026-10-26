@@ -17,7 +17,7 @@
   z-index: 299;
   background: var(--accent);
   clip-path: inset(0 0 0 0);
-  animation: out 1s var(--ease-curtain) 2.12s forwards;
+  animation: out 1s var(--ease-curtain) 2.72s forwards;
 }
 
 .panel {
@@ -26,7 +26,7 @@
   align-items: center;
   justify-content: center;
   clip-path: inset(0 0 0 0);
-  animation: out 1s var(--ease-curtain) 1.95s forwards;
+  animation: out 1s var(--ease-curtain) 2.55s forwards;
 }
 
 @keyframes out {
@@ -56,7 +56,7 @@
   transform: scale(0);
   animation:
     dotIn 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s forwards,
-    fill 0.6s cubic-bezier(0.7, 0, 0.3, 1) 1.42s forwards;
+    fill 0.6s cubic-bezier(0.7, 0, 0.3, 1) 2.02s forwards;
 }
 @keyframes dotIn {
   to {
@@ -79,7 +79,7 @@
   clip-path: inset(100% 0 0 0);
   animation:
     ink 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.45s forwards,
-    fadeOut 0.25s ease-in 1.32s forwards;
+    fadeOut 0.25s ease-in 1.92s forwards;
 }
 @keyframes ink {
   to {
@@ -100,27 +100,27 @@
   opacity: 0;
   animation:
     twinkle 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) forwards,
-    fadeOut 0.25s ease-in 1.3s forwards;
+    fadeOut 0.25s ease-in 1.9s forwards;
 }
 .s1 {
   left: -34px;
   top: 6px;
-  animation-delay: 0.55s, 1.3s;
+  animation-delay: 0.55s, 1.9s;
 }
 .s2 {
   right: -26px;
   top: -14px;
-  animation-delay: 0.68s, 1.3s;
+  animation-delay: 0.68s, 1.9s;
 }
 .s3 {
   right: -38px;
   bottom: 14px;
-  animation-delay: 0.8s, 1.3s;
+  animation-delay: 0.8s, 1.9s;
 }
 .s4 {
   left: -14px;
   bottom: -16px;
-  animation-delay: 0.9s, 1.3s;
+  animation-delay: 0.9s, 1.9s;
 }
 @keyframes twinkle {
   0% {
@@ -142,7 +142,7 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  animation: fadeOut 0.3s ease-in 1.28s forwards;
+  animation: fadeOut 0.3s ease-in 1.88s forwards;
 }
 
 /* the name is revealed in reading direction */
@@ -180,7 +180,7 @@
   background: linear-gradient(90deg, var(--accent), #c9b3f5, #f7b99a);
   transform-origin: left;
   transform: scaleX(0);
-  animation: prog 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+  animation: prog 1.65s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
 }
 @keyframes prog {
   to {
@@ -192,7 +192,7 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   counter-reset: spn var(--spn);
-  animation: count 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+  animation: count 1.65s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
 }
 .n::before {
   content: counter(spn);

@@ -52,7 +52,7 @@ function EnglishName({ first, last, full }: { first: string; last: string; full:
 
 const calliDelay = (draw: number, fill: number) =>
   ({
-    animationDelay: `max(0s, calc(${draw}s - var(--intro-skip, 0s))), max(0s, calc(${fill}s - var(--intro-skip, 0s)))`,
+    animationDelay: `max(0s, calc(${draw}s + var(--intro-shift) - var(--intro-skip, 0s))), max(0s, calc(${fill}s + var(--intro-shift) - var(--intro-skip, 0s)))`,
   }) as CSSProperties;
 
 function ArabicName({ first, last, full }: { first: string; last: string; full: string }) {

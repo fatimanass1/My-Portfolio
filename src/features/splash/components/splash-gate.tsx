@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-const SPLASH_MS = 3600;
+const SPLASH_MS = 4200; // = 3600 + --intro-shift (tokens.css)
 
 /** True after the first mount: later mounts are client-side navigations (e.g. the language switch), never a first visit. */
 let mountedBefore = false;

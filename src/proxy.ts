@@ -3,7 +3,7 @@ import { routing } from "./i18n/routing";
 
 /**
  * Redirects "/" (and any path without a locale) to /en or /ar
- * based on the visitor's saved choice or browser language.
+ * (English by default — the browser language is ignored, see i18n/routing.ts).
  */
 export default createMiddleware(routing);
 

@@ -125,10 +125,10 @@
 /* Intro elements (hero) wait for the splash; on repeat visits the splash is skipped. */
 .fade-in {
   animation: fadeup 1s var(--ease-out-soft) both;
-  animation-delay: max(0s, calc(var(--d, 0s) - var(--intro-skip, 0s)));
+  animation-delay: max(0s, calc(var(--d, 0s) + var(--intro-shift) - var(--intro-skip, 0s)));
 }
 [data-intro="skip"] {
-  --intro-skip: 2.1s;
+  --intro-skip: calc(2.1s + var(--intro-shift));
 }
 /* After a language switch the page re-mounts: it must not replay its entrance (set by LanguageToggle). */
 :root[data-switched] .fade-in {
