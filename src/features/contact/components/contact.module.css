@@ -204,9 +204,15 @@
   }
 }
 @media (max-width: 640px) {
+  /* Footer on phones: one tidy left-aligned column (copyright · teaser · back to top) */
+  .top {
+    margin-top: 4px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
   .section {
     padding-top: 64px;
-    padding-bottom: 40px;
+    padding-bottom: 96px; /* clears the floating chat and back-to-top buttons */
   }
   .title {
     font-size: clamp(36px, 10.5vw, 44px);

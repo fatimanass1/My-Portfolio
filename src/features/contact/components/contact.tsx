@@ -141,8 +141,8 @@ export async function Contact() {
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7">
-          <span className="mono text-[13px] text-muted2">{t("copyright")}</span>
+        <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7 max-sm:flex-col max-sm:items-start max-sm:gap-3 max-sm:pt-6">
+          <span className="mono text-[13px] leading-relaxed text-muted2 max-sm:text-xs">{t("copyright")}</span>
           <SecretTeaser />
           <a className={cn(s.top, "mono")} href="#top">
             {common("backToTop")}
