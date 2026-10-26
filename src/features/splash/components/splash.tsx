@@ -1,8 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/cn";
+import { SparkleIcon } from "@/shared/components/brand-icons";
 import { SplashGate } from "./splash-gate";
 import s from "./splash.module.css";
 
+/**
+ * Intro: the favicon's mark (an italic "f" on a lime circle) blooms, then the circle floods the screen.
+ * Plain HTML + CSS only — no JavaScript animation.
+ */
 export async function Splash() {
   const [t, common] = await Promise.all([getTranslations("splash"), getTranslations("common")]);
 
@@ -10,35 +15,28 @@ export async function Splash() {
     <SplashGate>
       <div className={cn(s.splash, s.wall)} aria-hidden />
       <div className={cn(s.splash, s.panel)} role="status" aria-label={t("loading")}>
-        <div className={s.inner}>
+        <div className={s.sp}>
           <div className={s.mark}>
-            <svg className={s.ring} viewBox="0 0 120 120" aria-hidden>
-              <defs>
-                <linearGradient id="spg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="var(--accent)" />
-                  <stop offset=".5" stopColor="#C9B3F5" />
-                  <stop offset="1" stopColor="#F7B99A" />
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="60" r="54" fill="none" stroke="var(--line2)" strokeWidth="1.5" />
-              <circle
-                className={s.arc}
-                cx="60"
-                cy="60"
-                r="54"
-                fill="none"
-                stroke="url(#spg)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                pathLength={1}
-                transform="rotate(-90 60 60)"
+            <span className={s.dot} />
+            <svg className={s.f} viewBox="0 0 64 64" aria-hidden>
+              <path
+                transform="translate(32 32) scale(0.02130 -0.02130) translate(-426.0 -503.0)"
+                fill="#0B0D0C"
+                d="M222 836H60L72 905L241 944L264 1066Q301 1264 408.0 1353.0Q515 1442 693 1442Q784 1442 852 1421L813 1199H749L737 1311Q716 1332 681 1332Q628 1332 595.0 1278.5Q562 1225 538 1098L509 940H715L697 836H491L269 -436H0Z"
               />
             </svg>
-            <span className={cn(s.logo, "disp")} dir="ltr">
-              fn<span style={{ color: "var(--accent-ink)" }}>.</span>
+            <SparkleIcon className={cn(s.st, s.s1)} size={16} style={{ color: "#C9B3F5" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s2)} size={11} style={{ color: "#F7B99A" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s3)} size={13} style={{ color: "#8FD3F4" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s4)} size={9} style={{ color: "var(--accent)" }} aria-hidden />
+          </div>
+          <div className={s.txt}>
+            <span className={cn(s.name, "disp")}>{common("name")}</span>
+            <span className={cn(s.bar, "mono")} dir="ltr" aria-hidden>
+              <i />
+              <b className={s.n} />
             </span>
           </div>
-          <span className={cn(s.name, "mono")}>{common("name")}</span>
         </div>
       </div>
     </SplashGate>
