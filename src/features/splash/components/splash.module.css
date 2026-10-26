@@ -1,3 +1,9 @@
+@property --spn {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .splash {
   position: fixed;
   inset: 0;
@@ -29,99 +35,178 @@
   }
 }
 
-.inner {
+.sp {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  animation: inner 2.1s var(--ease-out-soft) forwards;
+  gap: 30px;
 }
-@keyframes inner {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
+.mark {
+  position: relative;
+  width: 128px;
+  height: 128px;
+}
+
+/* 1) the lime dot pops in, 2) later it floods the whole screen */
+.dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  animation:
+    dotIn 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s forwards,
+    fill 0.6s cubic-bezier(0.7, 0, 0.3, 1) 1.42s forwards;
+}
+@keyframes dotIn {
+  to {
+    transform: scale(1);
   }
-  18% {
-    opacity: 1;
-    transform: none;
-  }
-  82% {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.94);
-    filter: blur(6px);
+}
+/* individual `scale` property so it composes with the transform above; 30 covers even ultra-wide screens */
+@keyframes fill {
+  to {
+    scale: 30;
   }
 }
 
-.mark {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ring {
+/* the "f" is written in like ink, bottom → top */
+.f {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  clip-path: inset(100% 0 0 0);
+  animation:
+    ink 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.45s forwards,
+    fadeOut 0.25s ease-in 1.32s forwards;
 }
-.arc {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
-}
-@keyframes draw {
+@keyframes ink {
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(0 0 0 0);
   }
 }
-
-.logo {
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  animation: logo 0.9s var(--ease-spring) 0.25s backwards;
-}
-@keyframes logo {
-  from {
+@keyframes fadeOut {
+  to {
     opacity: 0;
-    transform: scale(0.4) rotate(-12deg);
+    transform: scale(0.9);
   }
 }
 
-.name {
-  font-size: 13px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--muted2);
-  animation: fadeup 0.8s var(--ease-out-soft) 0.55s backwards;
+.st {
+  position: absolute;
+  display: block;
+  line-height: 0;
+  opacity: 0;
+  animation:
+    twinkle 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) forwards,
+    fadeOut 0.25s ease-in 1.3s forwards;
 }
-[dir="rtl"] .name {
+.s1 {
+  left: -34px;
+  top: 6px;
+  animation-delay: 0.55s, 1.3s;
+}
+.s2 {
+  right: -26px;
+  top: -14px;
+  animation-delay: 0.68s, 1.3s;
+}
+.s3 {
+  right: -38px;
+  bottom: 14px;
+  animation-delay: 0.8s, 1.3s;
+}
+.s4 {
+  left: -14px;
+  bottom: -16px;
+  animation-delay: 0.9s, 1.3s;
+}
+@keyframes twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-60deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.txt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeOut 0.3s ease-in 1.28s forwards;
+}
+
+/* the name is revealed in reading direction */
+.name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  clip-path: inset(0 100% 0 0);
+  animation: reveal 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.5s forwards;
+}
+:global([dir="rtl"]) .name {
+  clip-path: inset(0 0 0 100%);
   letter-spacing: 0;
-  font-size: 15px;
+}
+@keyframes reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* progress line + 0→100 counter (CSS-only: an @property integer) */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted2);
+}
+.bar i {
+  display: block;
+  width: 150px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), #c9b3f5, #f7b99a);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: prog 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+}
+@keyframes prog {
+  to {
+    transform: scaleX(1);
+  }
+}
+.n {
+  min-width: 3ch;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  counter-reset: spn var(--spn);
+  animation: count 1.05s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+}
+.n::before {
+  content: counter(spn);
+}
+@keyframes count {
+  from {
+    --spn: 0;
+  }
+  to {
+    --spn: 100;
+  }
 }
 
 /* Returning visitor (same tab) or reduced motion → no splash */
 :global([data-intro="skip"]) .splash {
   display: none;
-}
-
-/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
-@keyframes fadeup {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
