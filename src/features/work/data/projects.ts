@@ -56,7 +56,7 @@ export const projects: Project[] = [
     gallery: [innovateWizard, innovateAdmin],
     theme: {
       card: "var(--card1)",
-      ink: "var(--lilac)",
+      ink: "color-mix(in srgb, #a8c55a 62%, var(--text))",
       screen: "#1E1A2B",
       grad: "linear-gradient(135deg, #2E2547, #6E57B8 55%, #C9B3F5)",
       blob: "#C9B3F5",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     gallery: null,
     theme: {
       card: "var(--card2)",
-      ink: "var(--pist)",
+      ink: "color-mix(in srgb, #5568c8 62%, var(--text))",
       screen: "#151C14",
       grad: "linear-gradient(135deg, #1A2615, #4E7A2A 55%, #BEE27C)",
       blob: "#BEE27C",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     gallery: [assessiqList, assessiqQuiz],
     theme: {
       card: "var(--card3)",
-      ink: "var(--peach)",
+      ink: "color-mix(in srgb, #3660d8 62%, var(--text))",
       screen: "#24190F",
       grad: "linear-gradient(135deg, #2E1D12, #A85E3A 55%, #F7B99A)",
       blob: "#F7B99A",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     gallery: [loomProfile, loomContact],
     theme: {
       card: "var(--card5)",
-      ink: "var(--sky)",
+      ink: "color-mix(in srgb, #d0de67 62%, var(--text))",
       screen: "#0E1008",
       grad: "linear-gradient(135deg, #12202A, #3C7EA0 55%, #8FD3F4)",
       blob: "#8FD3F4",

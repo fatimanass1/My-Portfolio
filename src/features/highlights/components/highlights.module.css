@@ -43,7 +43,7 @@
   transition: opacity 0.5s var(--ease-out-soft);
 }
 
-/* Counter: a CSS-only count-up driven by scroll (no JS) */
+/* The numbers are fixed (no count-up): --n is simply the final value */
 .num {
   --n: var(--to);
   font-size: clamp(72px, 8vw, 128px);
@@ -88,11 +88,6 @@
 }
 
 @supports (animation-timeline: view()) {
-  .num {
-    animation: count linear both;
-    animation-timeline: --stat;
-    animation-range: entry 20% cover 40%;
-  }
   .bar {
     animation: grow linear both;
     animation-timeline: --stat;
@@ -173,7 +168,6 @@
 
 /* Reduced motion: final numbers and full bars, nothing moves. */
 @media (prefers-reduced-motion: reduce) {
-  .num,
   .bar {
     animation: none;
   }
@@ -190,14 +184,6 @@
 }
 
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
-@keyframes count {
-  from {
-    --n: 0;
-  }
-  to {
-    --n: var(--to);
-  }
-}
 @keyframes grow {
   from {
     transform: scaleX(0);
