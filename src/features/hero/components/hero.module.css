@@ -287,6 +287,70 @@
   }
 }
 
+/* ── "×5" hint next to the name (decorative) ──
+   Shown: desktop → after the pointer rests on the name for 2s (transition-delay, no JS timer; hides at once on leave);
+   touch → after the first tap (data-armed); everywhere → while the footer teaser's "look here" pulse runs (data-look).
+   Only opacity/transform move. */
+.clickHint {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 46%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--accent-ink);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft);
+}
+.calli .clickHint {
+  top: 52%;
+}
+.hintSpark {
+  color: var(--accent);
+  animation: hintTwinkle 1.8s ease-in-out infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nameBox:hover .clickHint,
+  .calli:hover .clickHint {
+    opacity: 1;
+    transform: none;
+    transition-delay: 2s;
+  }
+}
+@media (hover: none) {
+  .nameBox[data-armed] .clickHint,
+  .calli[data-armed] .clickHint {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nameBox[data-look] .clickHint,
+.calli[data-look] .clickHint {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+/* Never while the letters fly into the secret room */
+.gone .clickHint {
+  opacity: 0 !important;
+  transition-delay: 0s !important;
+}
+
+/* Footer teaser → the name does two small bumps ("look here") */
+.nameBox[data-look],
+.calli[data-look] {
+  transform-origin: left center;
+  animation: lookHere 2.4s ease-in-out;
+}
+[dir="rtl"] .calli[data-look] {
+  transform-origin: right center;
+}
+
 /* Name hides while its letters fly into the secret-room constellation */
 .gone .ltr {
   opacity: 0 !important;
@@ -299,6 +363,7 @@
 
 /* ── Name (Arabic): hand-drawn calligraphy ── */
 .calli {
+  position: relative;
   width: min(640px, 82vw);
   cursor: default;
   transition:
@@ -495,6 +560,18 @@
     min-height: 0;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .nameBox[data-look],
+  .calli[data-look] {
+    animation: none;
+  }
+  .clickHint {
+    transform: none;
+  }
+  .hintSpark {
+    animation: none;
+  }
+}
 @media (hover: none) {
   .glow {
     display: none !important;
@@ -536,5 +613,28 @@
   }
   100% {
     transform: translateY(-6em);
+  }
+}
+@keyframes hintTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+@keyframes lookHere {
+  0%,
+  40%,
+  80%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: scale(1.03);
   }
 }

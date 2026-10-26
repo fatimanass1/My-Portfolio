@@ -130,7 +130,7 @@ export async function Hero() {
             <span className="c-dot" aria-hidden />
           </div>
 
-          <NameTrigger className={rtl ? s.calli : s.nameBox} oneMore={t("oneMore")}>
+          <NameTrigger className={rtl ? s.calli : s.nameBox} oneMore={t("oneMore")} clickHint={t("clickHint")}>
             {rtl ? (
               <ArabicName first={common("first")} last={common("last")} full={full} />
             ) : (

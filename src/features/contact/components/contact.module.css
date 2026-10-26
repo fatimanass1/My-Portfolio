@@ -215,3 +215,24 @@
     transform: rotate(360deg);
   }
 }
+
+/* Footer secret-room teaser */
+.num {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.teaserLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+.teaserLink:hover,
+.teaserLink:focus-visible {
+  text-decoration: underline;
+  color: var(--text);
+}

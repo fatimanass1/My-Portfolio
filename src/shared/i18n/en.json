@@ -18,5 +18,9 @@
     "title": "This page drifted off",
     "text": "The link may be broken, or the page has moved.",
     "home": "Back home"
+  },
+  "consoleHint": {
+    "curious": "👀 Curious?",
+    "action": "Click my name 5 times."
   }
 }

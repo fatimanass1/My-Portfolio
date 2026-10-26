@@ -15,6 +15,9 @@ const RESET_AFTER_MS = 1500;
  */
 export function useNameClicks() {
   const [hints, setHints] = useState<HintStar[]>([]);
+  /** true after the first click until the counter resets — touch screens use it to show the "×5" hint */
+  const [armed, setArmed] = useState(false);
+  const armTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const count = useRef(0);
   const lastAt = useRef(0);
   const nextId = useRef(0);
@@ -27,7 +30,10 @@ export function useNameClicks() {
       lastAt.current = now;
       count.current += 1;
 
+      clearTimeout(armTimer.current);
       if (count.current < CLICKS_TO_UNLOCK) {
+        setArmed(true);
+        armTimer.current = setTimeout(() => setArmed(false), RESET_AFTER_MS);
         const id = ++nextId.current;
         setHints((h) => [...h.slice(-4), { id, x: e.clientX, y: e.clientY, level: count.current }]);
         setTimeout(() => setHints((h) => h.filter((x) => x.id !== id)), 1500);
@@ -35,6 +41,7 @@ export function useNameClicks() {
       }
 
       count.current = 0;
+      setArmed(false);
       play("egg");
       setHints([]);
 
@@ -61,5 +68,5 @@ export function useNameClicks() {
     [openSecretRoom],
   );
 
-  return { hints, onClick };
+  return { hints, armed, onClick };
 }

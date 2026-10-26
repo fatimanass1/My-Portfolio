@@ -43,6 +43,7 @@ export async function loadMessages(locale: Locale) {
  */
 export const clientNamespaces = [
   "common",
+  "contact",
   "work",
   "guestbook",
   "quickContact",
