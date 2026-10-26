@@ -100,6 +100,7 @@ src/
 2. **SQL Editor → New query** → الصقي محتوى `supabase/schema.sql` → **Run**.
 3. **Project Settings → API**: انسخي `Project URL` و `service_role key` إلى `.env.local`.
 4. لإخفاء ملاحظة مسيئة: من **Table Editor** خلّي `is_visible = false`.
+5. **لو شغّلتِ `schema.sql` من قبل:** شغّليه مرة ثانية (آمن، ما يمسح شيء). فيه جدول جديد `room_finders` يسجّل كل من يجد الغرفة السرية (مجهول بالكامل: رقم عشوائي من المتصفح + hash للـ IP) حتى لو ما أضاء نجمة، ومنه يطلع رقم «أنت المستكشف رقم N».
 
 ---
 

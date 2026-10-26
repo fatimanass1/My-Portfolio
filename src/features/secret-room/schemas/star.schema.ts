@@ -17,9 +17,16 @@ export const newStarSchema = z.object({
 
 export type NewStar = z.infer<typeof newStarSchema>;
 
+/** What a browser sends when it finds the room: a random id it made up (kept in its localStorage). */
+export const finderSchema = z.object({ id: z.uuid() });
+
+/** The visitor's place among everyone who found the room, and how many have found it so far. */
+export type Finder = { number: number; total: number };
+
 /** A star in the sky (x / y are percentages of the screen). */
 export type Star = { id: string; name: string; x: number; y: number };
 
+/** `total` = how many visitors found the room (a star is optional). */
 export type Sky = { total: number; stars: Star[] };
 
 export type LitStar = { star: Star; number: number };

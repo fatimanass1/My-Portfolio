@@ -33,9 +33,28 @@ create table if not exists public.explorers (
 create index if not exists explorers_created_at_idx on public.explorers (created_at desc);
 create index if not exists explorers_ip_hash_idx    on public.explorers (ip_hash, created_at);
 
--- 3) Security ---------------------------------------------------------
+-- 3) Secret-room finders (everyone who finds the room, even without lighting a star) --
+-- Anonymous: a random id the browser makes up for itself + the same salted IP hash used for spam limits.
+create table if not exists public.room_finders (
+  id          bigint generated always as identity primary key,
+  finder_id   uuid        not null unique,
+  ip_hash     text,
+  created_at  timestamptz not null default now()
+);
+
+create index if not exists room_finders_ip_hash_idx on public.room_finders (ip_hash, created_at);
+
+-- One-time: count the explorers who already lit a star as finders too (only runs while the table is empty).
+insert into public.room_finders (finder_id, ip_hash, created_at)
+select gen_random_uuid(), ip_hash, created_at
+from public.explorers
+where not exists (select 1 from public.room_finders)
+order by created_at;
+
+-- 4) Security ---------------------------------------------------------
 -- Row Level Security ON with NO policies = nobody can read/write these tables
 -- with the public "anon" key. Only our server (service-role key, kept secret
 -- in environment variables) can — and it always validates input first.
 alter table public.guestbook_notes enable row level security;
 alter table public.explorers       enable row level security;
+alter table public.room_finders    enable row level security;
