@@ -93,12 +93,13 @@
 }
 .screen {
   position: relative;
-  height: 340px;
+  /* the screenshots are ~16:9 — the box follows their ratio so nothing is cropped (any leftover sliver shows the theme colour) */
+  aspect-ratio: 1600 / 892;
   overflow: hidden;
   border-radius: 0 0 17px 17px;
 }
 .shot {
-  object-fit: cover;
+  object-fit: contain;
   object-position: top center;
   transition: transform 1.2s var(--ease-out-soft);
 }
@@ -141,9 +142,6 @@
   .bignum {
     font-size: 96px;
     bottom: -20px;
-  }
-  .screen {
-    height: 118px;
   }
   .bar {
     padding: 8px 12px;

@@ -117,7 +117,6 @@
 .win {
   position: relative;
   width: min(78%, 820px);
-  aspect-ratio: 16 / 9;
   border-radius: 18px;
   background: rgba(14, 17, 15, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -139,11 +138,12 @@
 }
 .shotBox {
   position: relative;
-  flex: 1;
+  /* follows the screenshot's own ratio: the whole image is visible, nothing cropped */
+  aspect-ratio: 1600 / 892;
   overflow: hidden;
 }
 .shot {
-  object-fit: cover;
+  object-fit: contain;
   object-position: top center;
 }
 
