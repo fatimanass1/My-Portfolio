@@ -5,6 +5,21 @@
   align-items: start;
 }
 
+/* Section height while the wall is collapsed (feeds content-visibility's placeholder size: no scrollbar jump) */
+.section {
+  --cv-h: 1060px;
+}
+@media (max-width: 900px) {
+  .section {
+    --cv-h: 1500px;
+  }
+}
+@media (max-width: 640px) {
+  .section {
+    --cv-h: 1350px;
+  }
+}
+
 /* ── Form ── */
 .form {
   position: relative;
@@ -108,6 +123,10 @@
 }
 
 /* ── Wall ── */
+.wallWrap {
+  position: relative;
+  scroll-margin-top: 96px;
+}
 .wall {
   position: relative;
   min-height: 520px;
@@ -121,6 +140,10 @@
   align-content: flex-start;
   margin: 0;
   list-style: none;
+}
+/* room for the "Show all" button that sits over the bottom edge */
+.wall.hasMore {
+  padding-bottom: 84px;
 }
 .wall::before {
   content: "";
@@ -152,6 +175,15 @@
   transform: rotate(0deg) scale(1.07) translateY(-6px);
   box-shadow: 0 26px 50px rgba(0, 0, 0, 0.28);
   z-index: 3;
+}
+/* Collapsed wall: still in the DOM (so expanding is instant) but not rendered or read out */
+.hid {
+  display: none !important;
+}
+/* Notes revealed by "Show all": fade + rise in, a little later one after another (opacity + translate only) */
+.reveal {
+  animation: reveal 0.6s var(--ease-out-soft) backwards;
+  animation-delay: calc(min(var(--k, 0), 8) * 70ms);
 }
 .new {
   animation: pin 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
@@ -201,6 +233,40 @@
   box-shadow: none;
 }
 
+/* soft fade at the bottom of a collapsed wall: "there is more" */
+.fade::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 90px;
+  border-radius: 0 0 32px 32px;
+  background: linear-gradient(to bottom, transparent, var(--tile));
+  pointer-events: none;
+  z-index: 4;
+}
+.more {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.moreBtn {
+  pointer-events: auto;
+  padding: 11px 20px;
+  font-size: 14px;
+  background: var(--tile);
+}
+.chev {
+  transition: rotate 0.4s var(--ease-out-soft);
+}
+.moreBtn[aria-expanded="true"] .chev {
+  rotate: 180deg;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
@@ -232,5 +298,21 @@
 @media (hover: none) {
   .note:hover {
     transform: rotate(var(--r, 0deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+  .chev {
+    transition: none;
+  }
+}
+
+/* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 26px;
   }
 }

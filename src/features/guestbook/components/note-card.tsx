@@ -12,14 +12,18 @@ type Props = {
   rotation: number;
   date: string;
   isNew?: boolean;
+  /** Collapsed wall: kept in the DOM (instant expand, no refetch) but hidden from view and screen readers. */
+  hidden?: boolean;
+  /** Position among the notes revealed by "Show all" — staggers their entrance. */
+  reveal?: number;
 };
 
 /** One sticky note on the wall. */
-export function NoteCard({ name, message, color, doodle, rotation, date, isNew }: Props) {
+export function NoteCard({ name, message, color, doodle, rotation, date, isNew, hidden, reveal }: Props) {
   return (
     <li
-      className={cn(s.note, isNew && s.new)}
-      style={{ background: PAPER[color] ?? PAPER[0], "--r": `${rotation}deg` } as CSSProperties}
+      className={cn(s.note, isNew && s.new, hidden && s.hid, reveal !== undefined && s.reveal)}
+      style={{ background: PAPER[color] ?? PAPER[0], "--r": `${rotation}deg`, "--k": reveal ?? 0 } as CSSProperties}
     >
       <span className={s.pinHead} style={{ background: PINS[color] ?? PINS[0] }} aria-hidden />
       <DoodleIcon index={doodle} size={22} />
