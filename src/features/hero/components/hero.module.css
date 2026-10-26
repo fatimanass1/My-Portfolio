@@ -590,9 +590,6 @@
     font-size: 15px;
     white-space: nowrap;
   }
-  .cvBtn {
-    display: none !important;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nameBox[data-look],

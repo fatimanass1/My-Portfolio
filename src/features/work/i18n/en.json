@@ -52,8 +52,8 @@
         "Reviewer portal to accept or decline reviews and submit reports",
         "Admin portal with filters, stats and an async reviewer-assignment dialog"
       ],
-      "alt1": "",
-      "alt2": ""
+      "alt1": "Explore ICTJ page with the destination preview",
+      "alt2": "Admin panel with article stats and review assignment"
     },
     "assessiq": {
       "title": "AssessIQ",
