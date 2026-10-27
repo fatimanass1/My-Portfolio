@@ -111,18 +111,7 @@
     z-index: 2;
   }
 
-  /* Theme: the new theme wipes in from the top to the bottom */
-  @keyframes theme-wipe {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-  html[data-theme-switching]::view-transition-new(root) {
-    animation: theme-wipe 480ms cubic-bezier(0.76, 0, 0.24, 1) both;
-  }
+  /* Theme: the circle reveal is started from JS (shared/utils/view-transition.ts) */
 
   /* Language: the new page fades in over the old one (the old snapshot stays opaque underneath) */
   @keyframes lang-fade-in {
@@ -138,7 +127,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html[data-theme-switching]::view-transition-new(root),
     html[data-lang-switching]::view-transition-new(root) {
       animation: none;
     }
@@ -153,7 +141,7 @@
     animation: none;
   }
 
-  /* While the wipe runs, nothing else may animate: element colour transitions (hundreds of them would fight the
+  /* While the reveal runs, nothing else may animate: element colour transitions (hundreds of them would fight the
      reveal and force a repaint every frame) and the fixed full-screen grain layer. */
   html[data-theme-switching] *,
   html[data-theme-switching] *::before,

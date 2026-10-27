@@ -1,8 +1,8 @@
 /**
  * One helper for the theme and language switches (View Transitions API). The pattern, as in the ERP:
  *  - the click only sets a flag on <html>, then calls `startViewTransition`;
- *  - the animations are declared in CSS (globals.css), so they exist the instant the transition starts —
- *    nothing is attached from JS after `transition.ready`;
+ *  - language: the fade is declared in CSS (globals.css); theme: the circle reveal is attached once the
+ *    transition is ready (as it always was);
  *  - the callback does the minimum: theme = flip `data-theme`; language = the (prefetched) navigation.
  *
  * While a view transition's update callback is pending the browser does NOT render, and that also stops
@@ -13,6 +13,8 @@
  * still get the transition: it costs one style recalculation, and a 4-thread laptop must not lose the effect.
  */
 export type SwitchKind = "theme" | "lang";
+
+type Point = { x: number; y: number };
 
 const FLAG = { theme: "themeSwitching", lang: "langSwitching" } as const;
 
@@ -25,7 +27,7 @@ const whenIdle = (fn: () => void) => {
   return w.requestIdleCallback ? w.requestIdleCallback(fn, { timeout: 400 }) : window.setTimeout(fn, 120);
 };
 
-export function runViewTransition(kind: SwitchKind, update: () => void | Promise<void>) {
+export function runViewTransition(kind: SwitchKind, update: () => void | Promise<void>, origin?: Point | null) {
   const root = document.documentElement;
 
   if (!document.startViewTransition || prefersReducedMotion()) {
@@ -50,6 +52,20 @@ export function runViewTransition(kind: SwitchKind, update: () => void | Promise
       if (!(flag in root.dataset)) root.dataset[flag] = "";
     });
     transition.finished.then(clear, clear);
+    if (kind === "theme") {
+      // Theme: the new colours are revealed by a circle that grows from the click point to the farthest corner.
+      const x = origin?.x ?? window.innerWidth / 2;
+      const y = origin?.y ?? 0;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      transition.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 600, easing: "cubic-bezier(.76,0,.24,1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        })
+        .catch(() => {});
+    }
   } catch {
     clear();
     void update();

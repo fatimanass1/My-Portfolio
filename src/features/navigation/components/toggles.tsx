@@ -21,6 +21,8 @@ function warmFonts(next: string) {
   }
 }
 
+const origin = (e: React.MouseEvent) => ({ x: e.clientX, y: e.clientY });
+
 export function LanguageToggle({ label, aria }: { label: string; aria: string }) {
   const locale = useLocale();
   const router = useRouter();
@@ -80,9 +82,9 @@ export function ThemeToggle({ aria }: { aria: string }) {
       type="button"
       className="icon-btn"
       aria-label={aria}
-      onClick={() => {
+      onClick={(e) => {
         const next = getTheme() === "light" ? "dark" : "light";
-        runViewTransition("theme", () => applyTheme(next));
+        runViewTransition("theme", () => applyTheme(next), origin(e));
         window.setTimeout(() => {
           persistTheme(next);
           play("chime");
