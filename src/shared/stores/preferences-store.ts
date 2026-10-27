@@ -35,8 +35,13 @@ export function getTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-export function setTheme(theme: Theme) {
+/** The whole theme swap: one attribute on <html>. No React state, no store update, nothing re-renders. */
+export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+}
+
+/** Saves the choice (kept outside the view-transition callback so the swap itself stays minimal). */
+export function persistTheme(theme: Theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {

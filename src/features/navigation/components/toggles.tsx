@@ -8,8 +8,8 @@ import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
 import { play } from "@/shared/sound/use-sound";
-import { getTheme, setTheme, usePreferences } from "@/shared/stores/preferences-store";
-import { circleTransition, waitForAttribute } from "@/shared/utils/circle-transition";
+import { applyTheme, getTheme, persistTheme, usePreferences } from "@/shared/stores/preferences-store";
+import { runViewTransition, waitForAttribute } from "@/shared/utils/view-transition";
 import s from "./navigation.module.css";
 
 /** Downloads the other script's font files while the browser is idle, so the switch doesn't wait on them. */
@@ -52,7 +52,7 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
       onMouseEnter={prefetch}
       onPointerDown={prefetch}
       onFocus={prefetch}
-      onClick={(e) => {
+      onClick={() => {
         // Sound + analytics are not needed for the first frame: run them once the transition has started.
         window.setTimeout(() => {
           play("chime");
@@ -65,7 +65,7 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
         } catch {
           /* ignore */
         }
-        circleTransition(origin(e), async () => {
+        runViewTransition("lang", async () => {
           router.replace(`${pathname}${window.location.hash}`, { locale: next, scroll: false });
           await waitForAttribute(document.documentElement, "lang", next);
         });
@@ -84,8 +84,9 @@ export function ThemeToggle({ aria }: { aria: string }) {
       aria-label={aria}
       onClick={(e) => {
         const next = getTheme() === "light" ? "dark" : "light";
-        circleTransition(origin(e), () => setTheme(next), true);
+        runViewTransition("theme", () => applyTheme(next), origin(e));
         window.setTimeout(() => {
+          persistTheme(next);
           play("chime");
           track("theme_switch", { to: next });
         }, 0);
