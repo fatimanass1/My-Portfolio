@@ -121,7 +121,8 @@
     }
   }
   html[data-theme-switching]::view-transition-new(root) {
-    animation: theme-ripple 220ms cubic-bezier(0.4, 0, 0.9, 1) both;
+    /* ease-out so the circle is visible from the first frames (an ease-in 220ms ripple looked like an instant swap) */
+    animation: theme-ripple 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* Language: the new page fades in over the old one (the old snapshot stays opaque underneath) */
