@@ -17,6 +17,8 @@ export async function Splash() {
       <div className={cn(s.splash, s.panel)} role="status" aria-label={t("loading")}>
         <div className={s.sp}>
           <div className={s.mark}>
+            <span className={s.ring} />
+            <span className={s.pulse} />
             <span className={s.dot} />
             <svg className={s.f} viewBox="0 0 64 64" aria-hidden>
               <path
@@ -25,16 +27,20 @@ export async function Splash() {
                 d="M222 836H60L72 905L241 944L264 1066Q301 1264 408.0 1353.0Q515 1442 693 1442Q784 1442 852 1421L813 1199H749L737 1311Q716 1332 681 1332Q628 1332 595.0 1278.5Q562 1225 538 1098L509 940H715L697 836H491L269 -436H0Z"
               />
             </svg>
-            <SparkleIcon className={cn(s.st, s.s1)} size={16} style={{ color: "#C9B3F5" }} aria-hidden />
-            <SparkleIcon className={cn(s.st, s.s2)} size={11} style={{ color: "#F7B99A" }} aria-hidden />
-            <SparkleIcon className={cn(s.st, s.s3)} size={13} style={{ color: "#8FD3F4" }} aria-hidden />
-            <SparkleIcon className={cn(s.st, s.s4)} size={9} style={{ color: "var(--accent)" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s1)} size={20} style={{ color: "#C9B3F5" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s2)} size={14} style={{ color: "#F7B99A" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s3)} size={17} style={{ color: "#8FD3F4" }} aria-hidden />
+            <SparkleIcon className={cn(s.st, s.s4)} size={12} style={{ color: "var(--accent)" }} aria-hidden />
           </div>
           <div className={s.txt}>
             <span className={cn(s.name, "disp")}>{common("name")}</span>
+            <span className={cn(s.role, "mono")}>{common("role")}</span>
             <span className={cn(s.bar, "mono")} dir="ltr" aria-hidden>
               <i />
               <b className={s.n} />
+            </span>
+            <span className={cn(s.msg, "mono")} aria-hidden>
+              {t("loading")}
             </span>
           </div>
         </div>

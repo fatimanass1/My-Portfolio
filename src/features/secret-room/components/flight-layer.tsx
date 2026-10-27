@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { CONST_PATH } from "../data/constellation";
+import { KEY_PATH, KEY_TRANSFORM } from "../data/constellation";
 import type { FlyingStar, Rect } from "../hooks/use-constellation-flight";
 import s from "./secret-room.module.css";
 
@@ -20,17 +20,19 @@ export function FlightLayer({ stars, rect, go }: { stars: FlyingStar[]; rect: Re
           viewBox="0 0 420 200"
           style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
         >
-          <path
-            className={s.flyLine}
-            pathLength={1}
-            d={CONST_PATH}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ filter: "drop-shadow(0 0 6px var(--accent))" }}
-          />
+          <g transform={KEY_TRANSFORM}>
+            <path
+              className={s.flyLine}
+              pathLength={1}
+              d={KEY_PATH}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ filter: "drop-shadow(0 0 6px var(--accent))" }}
+            />
+          </g>
         </svg>
       )}
       {stars.map((f, i) => {

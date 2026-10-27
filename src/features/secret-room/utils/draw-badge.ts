@@ -1,4 +1,4 @@
-import { CONST_STARS, CONST_VIEWBOX } from "../data/constellation";
+import { CONST_VIEWBOX, KEY_PATH, KEY_RING, KEY_ROTATION, KEY_STARS, rotateKey } from "../data/constellation";
 
 type BadgeText = {
   tag: string;
@@ -45,37 +45,33 @@ export async function drawBadge(text: BadgeText, accent: string, number: number,
   const ox = (W - CONST_VIEWBOX.w * sc) / 2;
   const oy = 330;
   const P = (x: number, y: number): [number, number] => [ox + x * sc, oy + y * sc];
-  const segments: [number, number][][] = [
-    [
-      [165, 180],
-      [165, 20],
-      [285, 20],
-    ],
-    [
-      [165, 98],
-      [255, 98],
-    ],
-  ];
   g.strokeStyle = accent;
   g.lineWidth = 5;
   g.lineCap = "round";
   g.lineJoin = "round";
   g.shadowColor = accent;
   g.shadowBlur = 24;
-  for (const seg of segments) {
-    g.beginPath();
-    seg.forEach(([x, y], j) => {
-      const [px, py] = P(x, y);
-      if (j) g.lineTo(px, py);
-      else g.moveTo(px, py);
-    });
-    g.stroke();
-  }
+  // The key is drawn upright (KEY_PATH) and tilted around its centre, exactly like the SVG in the room.
+  g.save();
+  g.translate(...P(KEY_ROTATION.cx, KEY_ROTATION.cy));
+  g.rotate((KEY_ROTATION.deg * Math.PI) / 180);
+  g.scale(sc, sc);
+  g.translate(-KEY_ROTATION.cx, -KEY_ROTATION.cy);
+  g.lineWidth = 5 / sc;
+  g.stroke(new Path2D(KEY_PATH));
+  g.shadowBlur = 0;
+  g.lineWidth = 2 / sc;
+  g.strokeStyle = "rgba(190,226,124,.45)";
+  g.setLineDash([2, 4.5]);
+  g.beginPath();
+  g.arc(KEY_RING.cx, KEY_RING.cy, KEY_RING.r, 0, Math.PI * 2);
+  g.stroke();
+  g.restore();
   g.fillStyle = "#ffffff";
   g.shadowColor = "#ffffff";
   g.shadowBlur = 18;
-  for (const [x, y, r] of CONST_STARS) {
-    const [px, py] = P(x, y);
+  for (const [x, y, r] of KEY_STARS) {
+    const [px, py] = P(...rotateKey(x, y));
     g.beginPath();
     g.arc(px, py, r * 1.4, 0, Math.PI * 2);
     g.fill();

@@ -2,7 +2,7 @@
 
 import { CodeXml, FileText, Gift, Mail, Share, X, Zap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { siteConfig, siteHost } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SparkleIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
@@ -10,11 +10,12 @@ import { useCopy } from "@/shared/hooks/use-copy";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { play } from "@/shared/sound/use-sound";
 import { useUi } from "@/shared/stores/ui-store";
-import { CONST_PATH, CONST_STARS, OWN_STAR } from "../data/constellation";
+import { OWN_STAR } from "../data/constellation";
 import { useConstellationFlight } from "../hooks/use-constellation-flight";
 import { useSky } from "../hooks/use-sky";
 import { drawBadge } from "../utils/draw-badge";
 import { FlightLayer } from "./flight-layer";
+import { KeyConstellation } from "./key-constellation";
 import s from "./secret-room.module.css";
 
 const TECH = [
@@ -58,6 +59,15 @@ export default function SecretRoom() {
   const wa = useCopy(2000);
   const [badgeUrl, setBadgeUrl] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
+
+  // The key's twinkles / glints loop forever: stop them while the tab is hidden (the room itself is unmounted when closed).
+  useEffect(() => {
+    const el = constRef.current;
+    const sync = () => el?.toggleAttribute("data-paused", document.hidden);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
 
   const onClose = useCallback(() => (badgeUrl ? setBadgeUrl(null) : close()), [badgeUrl, close]);
   useOverlay(true, onClose);
@@ -131,25 +141,11 @@ export default function SecretRoom() {
           ref={constRef}
           className={cn(s.const, flight.viaFlight && s.drawn)}
           viewBox="0 0 420 200"
+          style={{ direction: "ltr" }}
           role="img"
           aria-label={t("constellation")}
         >
-          <path
-            className={s.line}
-            pathLength={1}
-            d={CONST_PATH}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ filter: "drop-shadow(0 0 6px var(--accent))" }}
-          />
-          <g fill="#fff" style={{ filter: "drop-shadow(0 0 6px #fff)" }}>
-            {CONST_STARS.map(([cx, cy, r, d]) => (
-              <circle key={`${cx}-${cy}`} className={s.pt} cx={cx} cy={cy} r={r} style={{ animationDelay: `${d}s` }} />
-            ))}
-          </g>
+          <KeyConstellation />
         </svg>
 
         <div className={s.card}>
@@ -157,7 +153,7 @@ export default function SecretRoom() {
           <h2 className="disp m-0 text-[clamp(34px,5vw,60px)] leading-[1.1] font-bold tracking-[-0.03em]">
             {t("title")}
           </h2>
-          <p className="m-0 max-w-[620px] text-lg leading-[1.7] text-[#B9C1B6]">{t("text")}</p>
+          <p className="m-0 max-w-[720px] text-lg leading-[1.7] text-[#B9C1B6]">{t("text")}</p>
           <span className={s.count}>
             ✦ {t("count.before")}
             <b>{sky.explorerNumber}</b>
