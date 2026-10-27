@@ -23,7 +23,7 @@ export function GuestbookBoard() {
   const common = useTranslations("common");
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
-  const { notes, newId, draft, update, submit, status } = useGuestbook(ref);
+  const { notes, loading, newId, draft, update, submit, status } = useGuestbook(ref);
 
   const wallId = useId();
   const wallRef = useRef<HTMLUListElement>(null);
@@ -161,7 +161,13 @@ export function GuestbookBoard() {
         className={cn(s.wallWrap, collapsed && s.fade, "up-item")}
         style={{ "--i": 1 } as CSSProperties}
       >
-        <ul id={wallId} ref={wallRef} className={cn(s.wall, hiddenCount > 0 && s.hasMore)} aria-label={t("wall")}>
+        <ul
+          id={wallId}
+          ref={wallRef}
+          aria-busy={loading}
+          className={cn(s.wall, hiddenCount > 0 && s.hasMore)}
+          aria-label={t("wall")}
+        >
           <NoteCard name={common("first")} message={t("hello")} color={0} doodle={3} rotation={-3} date="2026" />
           {notes.map((n, i) => (
             <NoteCard
@@ -177,11 +183,20 @@ export function GuestbookBoard() {
               reveal={reveal(i + 1)}
             />
           ))}
-          {Array.from({ length: empties }, (_, i) => (
-            <li key={`empty-${i}`} className={cn(s.note, s.empty)} aria-hidden>
-              {t("empty")}
-            </li>
-          ))}
+          {Array.from({ length: empties }, (_, i) =>
+            loading ? (
+              <li key={`skeleton-${i}`} className={cn(s.note, s.skeleton)} aria-hidden>
+                <span className={s.skLine} style={{ width: "40%" }} />
+                <span className={s.skLine} style={{ width: "85%" }} />
+                <span className={s.skLine} style={{ width: "65%" }} />
+                <span className={cn(s.skLine, s.skFoot)} />
+              </li>
+            ) : (
+              <li key={`empty-${i}`} className={cn(s.note, s.empty)} aria-hidden>
+                {t("empty")}
+              </li>
+            ),
+          )}
         </ul>
 
         {hiddenCount > 0 && (

@@ -21,6 +21,7 @@ const emptyDraft: Draft = { name: "", message: "", color: 0, doodle: 0, website:
 export function useGuestbook(sectionRef: RefObject<HTMLElement | null>) {
   const near = useNearViewport(sectionRef);
   const [notes, setNotes] = useState<Note[]>([]);
+  const [loading, setLoading] = useState(true);
   const [newId, setNewId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
@@ -33,7 +34,8 @@ export function useGuestbook(sectionRef: RefObject<HTMLElement | null>) {
       .then((list) => !cancelled && setNotes(list))
       .catch(() => {
         /* wall stays with Fatima's note only */
-      });
+      })
+      .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
@@ -73,5 +75,5 @@ export function useGuestbook(sectionRef: RefObject<HTMLElement | null>) {
     [draft],
   );
 
-  return { notes, newId, draft, update, submit, status };
+  return { notes, loading, newId, draft, update, submit, status };
 }
