@@ -111,18 +111,17 @@
     z-index: 2;
   }
 
-  /* Theme: a circle grows from the click point (--vt-* are set by the click handler) */
-  @keyframes theme-ripple {
+  /* Theme: the new theme wipes in from the top to the bottom */
+  @keyframes theme-wipe {
     from {
-      clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+      clip-path: inset(0 0 100% 0);
     }
     to {
-      clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+      clip-path: inset(0 0 0 0);
     }
   }
   html[data-theme-switching]::view-transition-new(root) {
-    /* ease-out so the circle is visible from the first frames (an ease-in 220ms ripple looked like an instant swap) */
-    animation: theme-ripple 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: theme-wipe 480ms cubic-bezier(0.76, 0, 0.24, 1) both;
   }
 
   /* Language: the new page fades in over the old one (the old snapshot stays opaque underneath) */
@@ -154,7 +153,7 @@
     animation: none;
   }
 
-  /* While the ripple runs, nothing else may animate: element colour transitions (hundreds of them would fight the
+  /* While the wipe runs, nothing else may animate: element colour transitions (hundreds of them would fight the
      reveal and force a repaint every frame) and the fixed full-screen grain layer. */
   html[data-theme-switching] *,
   html[data-theme-switching] *::before,
