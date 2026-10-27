@@ -13,7 +13,11 @@ export async function Work() {
   const t = await getTranslations("work");
 
   return (
-    <section id="work" className="sec relative px-6 py-[120px]">
+    <section
+      id="work"
+      className="sec cv-auto relative px-6 py-[120px]"
+      style={{ "--cv-h": "2933px", "--cv-hm": "2797px" } as CSSProperties}
+    >
       <div className="deco" aria-hidden>
         <div
           className="gridbg"

@@ -28,8 +28,6 @@
   justify-content: center;
   color: var(--text);
   background: var(--nav);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line2);
   opacity: var(--ring-o, 0);
   visibility: var(--ring-v, hidden);

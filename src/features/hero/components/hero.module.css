@@ -135,6 +135,19 @@
 .ltr:hover {
   color: var(--text);
 }
+:global(html[data-lite]) .ltr {
+  animation-name: rise-lite;
+}
+@keyframes rise-lite {
+  from {
+    opacity: 0;
+    transform: translateY(55%) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;

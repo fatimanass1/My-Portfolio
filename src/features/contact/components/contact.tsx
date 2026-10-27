@@ -21,7 +21,12 @@ export async function Contact() {
   const { github, linkedin } = siteConfig.socials;
 
   return (
-    <section id="contact" className={s.section} data-loop-zone>
+    <section
+      id="contact"
+      className={cn("cv-auto", s.section)}
+      style={{ "--cv-h": "855px", "--cv-hm": "1147px" } as CSSProperties}
+      data-loop-zone
+    >
       <div aria-hidden className="gridbg gridmove opacity-80" />
       <Orb color="var(--accent)" size={600} opacity={0.14} style={{ left: "50%", top: 120, marginLeft: -300 }} />
       <Orb color="var(--violet)" size={380} opacity={0.16} delay="-4s" style={{ left: "10%", top: 0 }} />

@@ -1,9 +1,11 @@
 /**
  * Runs before the first paint (no flash of the wrong theme).
  * - applies the saved theme
+ * - flags weak devices (<= 4 cores, <= 4 GB, or Save-Data) with <html data-lite>: the CSS then turns off the purely
+ *   decorative effects, and theme / language switches swap instantly
  * - skips the splash intro for returning visitors in the same tab / reduced motion
  */
-const script = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("fn-theme");if(t==="light"||t==="dark")d.dataset.theme=t;if(sessionStorage.getItem("fn-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="skip"}catch(e){}})()`;
+const script = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("fn-theme");if(t==="light"||t==="dark")d.dataset.theme=t;var n=navigator,c=n.connection;if(n.hardwareConcurrency<=4||n.deviceMemory<=4||(c&&c.saveData)){window.__lite=1;d.dataset.lite=""}if(sessionStorage.getItem("fn-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="skip"}catch(e){}})()`;
 
 export function BootScript() {
   return <script dangerouslySetInnerHTML={{ __html: script }} />;

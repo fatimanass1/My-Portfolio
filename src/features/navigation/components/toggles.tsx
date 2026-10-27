@@ -53,8 +53,11 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
       onPointerDown={prefetch}
       onFocus={prefetch}
       onClick={(e) => {
-        play("chime");
-        track("language_switch", { to: next });
+        // Sound + analytics are not needed for the first frame: run them once the transition has started.
+        window.setTimeout(() => {
+          play("chime");
+          track("language_switch", { to: next });
+        }, 0);
         // The page re-mounts in the new language: don't replay its entrance animations (RootState re-applies
         // this flag to <html> after the swap — setting it now would only force an extra full-page style recalc).
         try {
@@ -80,10 +83,12 @@ export function ThemeToggle({ aria }: { aria: string }) {
       className="icon-btn"
       aria-label={aria}
       onClick={(e) => {
-        play("chime");
         const next = getTheme() === "light" ? "dark" : "light";
-        track("theme_switch", { to: next });
-        circleTransition(origin(e), () => setTheme(next));
+        circleTransition(origin(e), () => setTheme(next), true);
+        window.setTimeout(() => {
+          play("chime");
+          track("theme_switch", { to: next });
+        }, 0);
       }}
     >
       <Sun className={s.sun} size={18} strokeWidth={2} aria-hidden />

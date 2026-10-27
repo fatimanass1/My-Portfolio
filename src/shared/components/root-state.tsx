@@ -10,6 +10,7 @@ import { useLayoutEffect } from "react";
 export function RootState() {
   useLayoutEffect(() => {
     const root = document.documentElement;
+    if ((window as Window & { __lite?: number }).__lite) root.dataset.lite = "";
     try {
       const theme = localStorage.getItem("fn-theme");
       if (theme === "light" || theme === "dark") root.dataset.theme = theme;

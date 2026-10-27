@@ -13,7 +13,7 @@ export async function Philosophy() {
   const principles = t.raw("principles") as { title: string; text: string }[];
 
   return (
-    <section className={s.section} aria-label={t("label")}>
+    <section className={cn(s.section, "cv-auto")} aria-label={t("label")}>
       <div className={s.pin}>
         <div className={s.orb} aria-hidden />
         <div className={s.orb2} aria-hidden />

@@ -31,9 +31,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 24px;
-  background: var(--nav);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* near-solid instead of a backdrop blur: the bar sits over scrolling content */
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   border-bottom: 1px solid var(--line);
 }
 
