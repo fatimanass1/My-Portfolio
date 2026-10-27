@@ -22,7 +22,7 @@ export async function Journey() {
     <section
       id="journey"
       className="sec cv-auto relative px-6 pt-[120px] pb-[100px]"
-      style={{ background: "var(--sec4)", "--cv-h": "1150px" } as CSSProperties}
+      style={{ background: "var(--sec4)", "--cv-h": "742px", "--cv-hm": "1004px" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <div className={s.stripes} />

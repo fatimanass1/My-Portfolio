@@ -48,8 +48,8 @@
   --sec2: linear-gradient(180deg, #0b0d0c, #0f1211 40%, #0b0d0c);
   --sec4: linear-gradient(180deg, #0b0d0c, #100e15 50%, #0b0d0c);
   --orbk: 1;
-  --grain-blend: overlay;
-  --grain-op: 0.07;
+  --grain-img: url("/grain-dark.png");
+  --grain-op: 0.04;
   --glare-a: 0.1;
 }
 
@@ -94,7 +94,7 @@
   --sec2: linear-gradient(180deg, #e8e2d5, #d9e2e6 45%, #e8e2d5);
   --sec4: linear-gradient(180deg, #e8e2d5, #ddd4ec 50%, #e8e2d5);
   --orbk: 1.6;
-  --grain-blend: multiply;
+  --grain-img: url("/grain-light.png");
   --grain-op: 0.06;
   --glare-a: 0.45;
 }

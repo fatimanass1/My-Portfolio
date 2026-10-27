@@ -5,18 +5,18 @@
   align-items: start;
 }
 
-/* Section height while the wall is collapsed (feeds content-visibility's placeholder size: no scrollbar jump) */
+/* Section height while the wall is collapsed (content-box height: feeds content-visibility's placeholder size, so the scrollbar does not jump) */
 .section {
-  --cv-h: 1060px;
+  --cv-h: 815px;
 }
 @media (max-width: 900px) {
   .section {
-    --cv-h: 1500px;
+    --cv-h: 1260px;
   }
 }
 @media (max-width: 640px) {
   .section {
-    --cv-h: 1350px;
+    --cv-h: 1365px;
   }
 }
 
@@ -30,11 +30,6 @@
   border-radius: 28px;
   background: var(--tile);
   border: 1px solid var(--line);
-}
-@media (hover: hover) and (pointer: fine) {
-  .form {
-    backdrop-filter: blur(10px);
-  }
 }
 .field {
   display: flex;

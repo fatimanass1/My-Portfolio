@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, type ReactNode } from "react";
+import { useCallback, useRef, type CSSProperties, type ReactNode } from "react";
 import { usePointerVars, type Pointer } from "@/shared/hooks/use-pointer-vars";
 import s from "./hero.module.css";
 
@@ -43,7 +43,13 @@ export function HeroShell({ children }: { children: ReactNode }) {
   usePointerVars(ref, compute, onLeave);
 
   return (
-    <section id="top" ref={ref} className={s.hero} data-loop-zone>
+    <section
+      id="top"
+      ref={ref}
+      className={`${s.hero} cv-auto`}
+      style={{ "--cv-h": "763px", "--cv-hm": "937px" } as CSSProperties}
+      data-loop-zone
+    >
       {children}
     </section>
   );

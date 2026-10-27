@@ -14,7 +14,7 @@ export async function About() {
     <section
       id="about"
       className="sec cv-auto relative px-6 py-[140px]"
-      style={{ "--cv-h": "1200px" } as CSSProperties}
+      style={{ "--cv-h": "974px", "--cv-hm": "1256px" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <div className="dots" />

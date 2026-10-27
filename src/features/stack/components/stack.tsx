@@ -27,7 +27,7 @@ export async function Stack() {
     <section
       aria-label={t("title")}
       className="sec cv-auto relative overflow-hidden pt-20 pb-[120px]"
-      style={{ "--cv-h": "420px" } as CSSProperties}
+      style={{ "--cv-h": "292px", "--cv-hm": "164px" } as CSSProperties}
     >
       <div className="up mx-auto mb-12 flex max-w-[var(--max-w)] flex-wrap items-end justify-between gap-5 px-6">
         <h2 className="disp m-0 text-[clamp(32px,4vw,56px)] leading-[1.1] font-bold tracking-[-0.03em]">

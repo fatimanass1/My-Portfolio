@@ -103,6 +103,15 @@
     mix-blend-mode: normal;
   }
 
+  /* Weak devices (see BootScript): no film grain, and the purely decorative loops stand still. */
+  html[data-lite] .grain {
+    display: none;
+  }
+  html[data-lite] .orb,
+  html[data-lite] .gridmove::before {
+    animation: none;
+  }
+
   /* While the reveal runs, element color/background transitions must not run too — otherwise the page keeps
      repainting a second, slower colour fade underneath the circle (felt as lag). Set by circleTransition(). */
   html[data-vt] *,

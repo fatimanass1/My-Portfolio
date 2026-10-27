@@ -8,6 +8,11 @@
 
 # Long-term caching for self-hosted fonts & hashed assets is handled by Next.js.
 [[headers]]
-  for = "/grain.png"
+  for = "/grain-*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=31536000"
+
+[[headers]]
+  for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

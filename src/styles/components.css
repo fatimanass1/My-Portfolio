@@ -91,21 +91,20 @@
   pointer-events: none;
 }
 
-/* Film grain overlay — a tiny tiled PNG instead of a live SVG noise filter. */
+/*
+  Film grain overlay — a tiny tiled PNG per theme, drawn with plain alpha (opacity only, own layer).
+  The old version used `mix-blend-mode` (overlay / multiply), which forces the browser to blend the WHOLE
+  viewport with the grain on every frame. The PNGs are pre-tinted so normal blending gives the same result.
+*/
 .grain {
   position: fixed;
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: calc(var(--grain-op) * 0.5); /* touch screens: no blend mode, so keep it subtle */
-  background: url("/grain.png") repeat;
+  opacity: var(--grain-op);
+  background: var(--grain-img) repeat;
   background-size: 128px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .grain {
-    opacity: var(--grain-op);
-    mix-blend-mode: var(--grain-blend);
-  }
+  contain: strict;
 }
 
 /* Buttons */
@@ -283,9 +282,6 @@
     box-shadow 0.5s;
 }
 @media (hover: hover) and (pointer: fine) {
-  .tile {
-    backdrop-filter: blur(10px);
-  }
   .tile:hover {
     transform: translateY(-6px);
     border-color: var(--hover);
@@ -394,6 +390,12 @@
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--cv-h, 900px);
+}
+/* --cv-h = the section's measured content-box height (without padding) on desktop, --cv-hm on phones; the real height replaces it once rendered */
+@media (max-width: 640px) {
+  .cv-auto {
+    contain-intrinsic-size: auto var(--cv-hm, var(--cv-h, 900px));
+  }
 }
 
 /* Section paddings on small screens (same breakpoints as the design) */

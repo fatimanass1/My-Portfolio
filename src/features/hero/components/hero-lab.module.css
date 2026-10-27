@@ -261,11 +261,9 @@
   font-size: 13px;
   color: var(--text);
 }
-@media (hover: hover) and (pointer: fine) {
-  .sat {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
+/* Weak devices (<html data-lite>): the floating satellites stand still */
+:global(html[data-lite]) :is(.s1, .s2, .s3) {
+  animation: none !important;
 }
 .s1 {
   right: -6px;

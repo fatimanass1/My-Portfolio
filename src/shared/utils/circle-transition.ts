@@ -17,12 +17,18 @@ const whenIdle = (fn: () => void) => {
   return w.requestIdleCallback ? w.requestIdleCallback(fn, { timeout: 400 }) : window.setTimeout(fn, 120);
 };
 
-export function circleTransition(origin: Point | null, update: () => void | Promise<void>) {
+export function circleTransition(
+  origin: Point | null,
+  update: () => void | Promise<void>,
+  /** Theme switch: stop element colour transitions while the reveal runs. Not needed when the page re-mounts. */
+  freezeTransitions = false,
+) {
   const doc = document as Document & {
     startViewTransition?: (cb: () => void | Promise<void>) => { ready: Promise<void>; finished: Promise<void> };
   };
 
-  if (!doc.startViewTransition || prefersReducedMotion()) {
+  // Weak devices (<html data-lite>) and reduced-motion users get an instant swap: no snapshot, no reveal.
+  if (!doc.startViewTransition || prefersReducedMotion() || document.documentElement.hasAttribute("data-lite")) {
     void update();
     return;
   }
@@ -38,9 +44,9 @@ export function circleTransition(origin: Point | null, update: () => void | Prom
     const transition = doc.startViewTransition(async () => {
       // Set in the SAME style recalculation as the theme / locale swap: while the reveal runs, colour
       // transitions must not start (see globals.css). One full-page recalc instead of two.
-      root.dataset.vt = "";
+      if (freezeTransitions) root.dataset.vt = "";
       await update();
-      root.dataset.vt = ""; // React clears unknown <html> attributes when the locale layout re-mounts
+      if (freezeTransitions) root.dataset.vt = ""; // React clears unknown <html> attributes when the locale layout re-mounts
     });
     transition.finished.then(done, done);
     transition.ready

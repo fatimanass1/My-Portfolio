@@ -22,7 +22,7 @@ export async function Services() {
     <section
       id="services"
       className="sec cv-auto relative px-6 pt-[120px] pb-[140px]"
-      style={{ background: "var(--sec2)", "--cv-h": "850px" } as CSSProperties}
+      style={{ background: "var(--sec2)", "--cv-h": "472px", "--cv-hm": "730px" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <Orb color="#5B9BF0" size={[640, 360]} opacity={0.12} style={{ left: "20%", top: "30%" }} />

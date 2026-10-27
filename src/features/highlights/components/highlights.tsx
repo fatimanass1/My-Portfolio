@@ -14,7 +14,7 @@ export async function Highlights() {
       id="highlights"
       aria-label={t("label")}
       className="sec cv-auto relative px-6 pt-[100px] pb-10"
-      style={{ "--cv-h": "560px" } as CSSProperties}
+      style={{ "--cv-h": "429px", "--cv-hm": "601px" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <Orb color="var(--accent)" size={[520, 420]} opacity={0.07} style={{ left: "30%", top: "10%" }} />

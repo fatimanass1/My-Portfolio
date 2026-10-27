@@ -31,7 +31,9 @@ export function usePointerVars<T extends HTMLElement>(
 ) {
   useEffect(() => {
     const el = ref.current;
+    // Pointer-driven effects (tilt, glare, parallax) are for precise pointers on devices that can afford them.
     if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (document.documentElement.hasAttribute("data-lite")) return;
 
     let frame = 0;
     let last: PointerEvent | null = null;
