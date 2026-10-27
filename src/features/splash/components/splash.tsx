@@ -37,7 +37,13 @@ export async function Splash() {
             <span className={cn(s.role, "mono")}>{common("role")}</span>
             <span className={cn(s.bar, "mono")} dir="ltr" aria-hidden>
               <i />
-              <b className={s.n} />
+              <b className={s.n}>
+                <span>
+                  {Array.from({ length: 101 }, (_, i) => (
+                    <span key={i}>{i}</span>
+                  ))}
+                </span>
+              </b>
             </span>
             <span className={cn(s.msg, "mono")} aria-hidden>
               {t("loading")}

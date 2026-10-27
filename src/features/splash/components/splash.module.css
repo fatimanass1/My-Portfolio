@@ -1,9 +1,3 @@
-@property --spn {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
 .splash {
   position: fixed;
   inset: 0;
@@ -249,7 +243,7 @@
   }
 }
 
-/* progress line + 0→100 counter (CSS-only: an @property integer) */
+/* progress line + 0→100 counter (CSS-only) */
 .bar {
   display: flex;
   align-items: center;
@@ -265,29 +259,36 @@
   background: linear-gradient(90deg, var(--accent), #c9b3f5, #f7b99a);
   transform-origin: left;
   transform: scaleX(0);
-  animation: prog 1.65s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+  animation: prog 1.65s linear 0.25s forwards;
 }
 @keyframes prog {
   to {
     transform: scaleX(1);
   }
 }
+/* The counter is a strip of 0…100 that slides up one line per step: a `transform` animation runs on the compositor, so
+   the number keeps counting even while the main thread is busy hydrating (an animated integer custom property
+   runs on the main thread and used to jump from 0 straight to 100). */
 .n {
+  display: block;
+  overflow: hidden;
   min-width: 3ch;
+  height: 1.4em;
+  line-height: 1.4em;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  counter-reset: spn var(--spn);
-  animation: count 1.65s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
 }
-.n::before {
-  content: counter(spn);
+.n > span {
+  display: block;
+  animation: count 1.65s steps(100, end) 0.25s forwards;
+}
+.n > span > span {
+  display: block;
+  height: 1.4em;
 }
 @keyframes count {
-  from {
-    --spn: 0;
-  }
   to {
-    --spn: 100;
+    transform: translateY(-140em);
   }
 }
 
