@@ -8,8 +8,7 @@ import { env } from "./env";
  */
 export function visitorHash(request: Request): string {
   const ip =
-    request.headers.get("x-nf-client-connection-ip") ?? // Netlify
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? // set by Vercel (the real client IP)
     request.headers.get("x-real-ip") ??
     "unknown";
   return createHash("sha256").update(`${env.IP_HASH_SALT}:${ip}`).digest("hex").slice(0, 32);
