@@ -189,10 +189,10 @@
   align-items: center;
   animation-duration: 30s;
 }
-/* The text is smaller on phones, so the same duration means a much slower strip: shorten it to keep the pace. */
+/* Phones: same on-screen speed as the band under the hero (~45px/s). */
 @media (max-width: 640px) {
   .marqTrack {
-    animation-duration: 16s;
+    animation-duration: 32s;
   }
 }
 
