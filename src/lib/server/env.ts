@@ -15,7 +15,14 @@ const schema = z.object({
   IP_HASH_SALT: z.string().min(8).default("dev-only-salt-change-me"),
 });
 
-const parsed = schema.safeParse(process.env);
+// A copied .env.example has EMPTY values ("SUPABASE_URL="): treat them as "not set" instead of failing validation.
+const blankToUndefined = (value: string | undefined) => (value?.trim() ? value : undefined);
+
+const parsed = schema.safeParse({
+  SUPABASE_URL: blankToUndefined(process.env.SUPABASE_URL),
+  SUPABASE_SERVICE_ROLE_KEY: blankToUndefined(process.env.SUPABASE_SERVICE_ROLE_KEY),
+  IP_HASH_SALT: blankToUndefined(process.env.IP_HASH_SALT),
+});
 
 if (!parsed.success) {
   console.error("❌ Invalid environment variables:", z.prettifyError(parsed.error));
