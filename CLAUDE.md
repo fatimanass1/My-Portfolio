@@ -4,7 +4,7 @@ Fatima Nasser's portfolio. Follow these rules for every change. (See `README.md`
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · React 19 + React Compiler · TypeScript strict · Tailwind CSS v4 · next-intl (locales `en`/`ar`, prefix `always`, RTL for `ar`) · Zustand · lucide-react · zod/mini · Supabase (server only).
+Next.js 16 (App Router, Turbopack) · React 19 + React Compiler · TypeScript strict · Tailwind CSS v4 · next-intl (locales `en`/`ar`, English at `/` and Arabic at `/ar` (prefix `as-needed`), RTL for `ar`) · Zustand · lucide-react · zod/mini · Supabase (server only).
 
 **Before using any Next.js API, check `node_modules/next/dist/docs/`.** This version differs from older training data — e.g. `src/proxy.ts` instead of `middleware.ts`, and `next/root-params` (used in `src/i18n/request.ts`). Run `pnpm install` first if `node_modules` is missing.
 

@@ -2,8 +2,8 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
 /**
- * Redirects "/" (and any path without a locale) to /en or /ar
- * (English by default — the browser language is ignored, see i18n/routing.ts).
+ * Serves English at "/" and Arabic at "/ar" ("/en" redirects to "/").
+ * English is the default — the browser language is ignored, see i18n/routing.ts.
  */
 export default createMiddleware(routing);
 

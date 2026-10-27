@@ -3,7 +3,8 @@
 import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
@@ -28,7 +29,10 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
   const router = useRouter();
   const pathname = usePathname();
   const next = locale === "ar" ? "en" : "ar";
-  const prefetch = () => router.prefetch(pathname, { locale: next });
+  // The other language's URL: "/" for English, "/ar" for Arabic. Built here (not with next-intl's `router.*({ locale })`,
+  // which always adds the prefix and so would go through the "/en" → "/" redirect).
+  const target = getPathname({ href: pathname, locale: next });
+  const prefetch = () => router.prefetch(target);
 
   // Warm the other language's page once the browser is idle, so the switch doesn't wait on the network.
   // (Hover alone never fires on touch screens.)
@@ -41,7 +45,7 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
     });
     return () => cancel(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, next]);
+  }, [target]);
 
   return (
     <button
@@ -66,7 +70,7 @@ export function LanguageToggle({ label, aria }: { label: string; aria: string })
           /* ignore */
         }
         runViewTransition("lang", async () => {
-          router.replace(`${pathname}${window.location.hash}`, { locale: next, scroll: false });
+          router.replace(`${target}${window.location.hash}`, { scroll: false });
           await waitForAttribute(document.documentElement, "lang", next);
         });
       }}
