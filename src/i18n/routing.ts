@@ -1,16 +1,19 @@
 import { defineRouting } from "next-intl/routing";
 
 /**
- * Locale routing: every page lives under /en or /ar.
- * Visiting "/" always redirects to English (see src/proxy.ts) — the browser language is NOT used.
+ * Locale routing: English is the default and lives at "/" (no prefix); Arabic lives under "/ar".
+ * "/en" redirects to "/" (see src/proxy.ts). The browser language is NOT used: the site always opens in English.
  */
 export const routing = defineRouting({
   locales: ["en", "ar"],
   defaultLocale: "en",
-  localePrefix: "always",
+  localePrefix: "as-needed",
   // Ignore the browser's Accept-Language and the saved locale cookie: the site opens in English by default.
   localeDetection: false,
 });
+
+/** The public URL path of a locale's home page: "/" for English, "/ar" for Arabic. */
+export const localeHome = (locale: Locale) => (locale === routing.defaultLocale ? "/" : `/${locale}`);
 
 export type Locale = (typeof routing.locales)[number];
 

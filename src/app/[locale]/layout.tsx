@@ -6,7 +6,7 @@ import { fontVariables } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import { UmamiScript } from "@/features/analytics";
 import { clientNamespaces } from "@/i18n/messages";
-import { isRtl, routing } from "@/i18n/routing";
+import { isRtl, localeHome, routing } from "@/i18n/routing";
 import { BootScript } from "@/shared/components/boot-script";
 import { RootState } from "@/shared/components/root-state";
 import "@/styles/globals.css";
@@ -17,7 +17,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : "en", namespace: "common" });
+  const current = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale: current, namespace: "common" });
   const title = t("meta.title");
   const description = t("meta.description");
 
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title,
     description,
     alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", ar: "/ar", "x-default": "/en" },
+      canonical: localeHome(current),
+      languages: { en: localeHome("en"), ar: localeHome("ar"), "x-default": localeHome("en") },
     },
     openGraph: {
       type: "website",
-      url: `/${locale}`,
+      url: localeHome(current),
       title,
       description,
       siteName: t("name"),
