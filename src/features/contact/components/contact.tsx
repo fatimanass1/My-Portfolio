@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { BackToTopLink } from "@/shared/components/back-to-top-link";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { Orb } from "@/shared/components/orb";
@@ -149,9 +150,7 @@ export async function Contact() {
         <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7 max-sm:flex-col max-sm:items-start max-sm:gap-3 max-sm:pt-6">
           <span className="mono text-[13px] leading-relaxed text-muted2 max-sm:text-xs">{t("copyright")}</span>
           <SecretTeaser />
-          <a className={cn(s.top, "mono")} href="#top">
-            {common("backToTop")}
-          </a>
+          <BackToTopLink className={cn(s.top, "mono")}>{common("backToTop")}</BackToTopLink>
         </footer>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { BackToTopLink } from "@/shared/components/back-to-top-link";
 import s from "./effects.module.css";
 
 /**
@@ -11,7 +12,7 @@ export async function ScrollProgress() {
   return (
     <>
       <div className={s.bar} aria-hidden />
-      <a href="#top" className={s.ring} aria-label={common("backToTop")}>
+      <BackToTopLink className={s.ring} aria-label={common("backToTop")}>
         <svg width="56" height="56" viewBox="0 0 56 56" className="absolute inset-0 size-full" aria-hidden>
           <circle cx="28" cy="28" r="22" fill="none" stroke="var(--line2)" strokeWidth="3" />
           <circle
@@ -27,7 +28,7 @@ export async function ScrollProgress() {
           />
         </svg>
         <ArrowUp size={20} aria-hidden />
-      </a>
+      </BackToTopLink>
     </>
   );
 }

@@ -53,22 +53,36 @@ const recipes: Record<SoundName, (ac: AudioContext) => void> = {
   egg: (ac) => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(ac, f, f, 0.55, 0.035, i * 0.12)),
 };
 
-/** Browsers only allow audio after the visitor has interacted with the page. */
+/**
+ * Browsers only allow audio after the visitor has interacted with the page. iOS Safari only counts `touchend` /
+ * `click` (not `pointerdown`) as an activation, so the context is resumed on every one of them until it is running.
+ */
 let unlocked = false;
 if (typeof window !== "undefined") {
+  const events = ["pointerup", "touchend", "click", "keydown"] as const;
   const unlock = () => {
     unlocked = true;
-    getContext();
+    // iOS mutes Web Audio while the silent switch is on, unless the page declares itself "playback".
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "playback";
+    const ac = getContext();
+    if (ac?.state === "running") events.forEach((e) => window.removeEventListener(e, unlock, true));
   };
-  window.addEventListener("pointerdown", unlock, { once: true, capture: true });
-  window.addEventListener("keydown", unlock, { once: true, capture: true });
+  events.forEach((e) => window.addEventListener(e, unlock, { capture: true, passive: true }));
 }
 
 export function playSound(name: SoundName) {
   if (!unlocked && name === "hover") return;
   try {
     const ac = getContext();
-    if (ac) recipes[name](ac);
+    if (!ac) return;
+    // A context that is still resuming (first tap on a phone) must be running before tones are scheduled.
+    if (ac.state === "running") recipes[name](ac);
+    else
+      void ac.resume().then(
+        () => recipes[name](ac),
+        () => {},
+      );
   } catch {
     /* audio is a nice-to-have — never break the UI */
   }
