@@ -2,12 +2,12 @@
   "links": {
     "about": "عنّي",
     "services": "خدماتي",
-    "work": "أعمالي",
+    "work": "المشاريع",
     "journey": "مسيرتي",
     "guestbook": "سجل الزوار",
-    "contact": "تواصل"
+    "contact": "التواصل"
   },
-  "talk": "لنتحدّث",
+  "talk": "خلّينا نتحدّث",
   "menu": "القائمة",
   "mainNav": "التنقّل الرئيسي",
   "langButton": "EN",
