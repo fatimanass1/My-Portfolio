@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { isPreviewDeployment } from "@/config/deployment";
 import { analytics } from "@/lib/analytics/config";
 
 /**
@@ -7,7 +8,8 @@ import { analytics } from "@/lib/analytics/config";
  * Page views for client navigations (language switch, `?case=`) come from Umami patching history.pushState/replaceState.
  */
 export function UmamiScript() {
-  if (!analytics.enabled) return null;
+  // Vercel previews never load the tracker (besides `data-domains`, which already ignores other hosts).
+  if (!analytics.enabled || isPreviewDeployment) return null;
 
   return (
     <Script

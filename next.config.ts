@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // Files in /public are served with `max-age=0, must-revalidate` by default; the grain textures never change.
+      ...["grain-dark.png", "grain-light.png"].map((file) => ({
+        source: `/${file}`,
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }],
+      })),
       {
         source: "/cv/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],

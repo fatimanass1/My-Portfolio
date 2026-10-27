@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { fontVariables } from "@/config/fonts";
+import { isPreviewDeployment } from "@/config/deployment";
 import { siteConfig } from "@/config/site";
 import { UmamiScript } from "@/features/analytics";
 import { clientNamespaces } from "@/i18n/messages";
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     },
     twitter: { card: "summary_large_image", title, description },
     authors: [{ name: "Fatima Nasser", url: siteConfig.url }],
-    robots: { index: true, follow: true },
+    robots: isPreviewDeployment ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
