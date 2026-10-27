@@ -9,7 +9,8 @@
  * requestAnimationFrame — so anything awaited inside the callback must never depend on rAF
  * (use `waitForAttribute`, which is MutationObserver + timer).
  *
- * Instant swap (no animation) for reduced-motion users, weak devices (<html data-lite>) and old browsers.
+ * Instant swap (no animation) for reduced-motion users and browsers without the API. Weak devices (<html data-lite>)
+ * still get the transition: it costs one style recalculation, and a 4-thread laptop must not lose the effect.
  */
 type Point = { x: number; y: number };
 export type SwitchKind = "theme" | "lang";
@@ -28,7 +29,7 @@ const whenIdle = (fn: () => void) => {
 export function runViewTransition(kind: SwitchKind, update: () => void | Promise<void>, origin?: Point | null) {
   const root = document.documentElement;
 
-  if (!document.startViewTransition || prefersReducedMotion() || root.hasAttribute("data-lite")) {
+  if (!document.startViewTransition || prefersReducedMotion()) {
     void update();
     return;
   }
