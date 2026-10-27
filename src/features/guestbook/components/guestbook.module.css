@@ -135,6 +135,7 @@
   align-content: flex-start;
   margin: 0;
   list-style: none;
+  container-type: inline-size;
 }
 /* room for the "Show all" button that sits over the bottom edge */
 .wall.hasMore {
@@ -165,6 +166,12 @@
   transition:
     transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
     box-shadow 0.5s;
+}
+/* Wide wall: four notes per row instead of three */
+@container (min-width: 740px) {
+  .note {
+    width: calc((100% - 3 * 26px) / 4);
+  }
 }
 .note:hover {
   transform: rotate(0deg) scale(1.07) translateY(-6px);

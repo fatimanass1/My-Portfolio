@@ -13,7 +13,7 @@ import { DoodleIcon } from "./doodle-icon";
 import { NoteCard } from "./note-card";
 import s from "./guestbook.module.css";
 
-const MIN_SLOTS = 3;
+const MIN_SLOTS = 4;
 /** The collapsed wall shows this many rows of notes. */
 const COLLAPSED_ROWS = 2;
 
