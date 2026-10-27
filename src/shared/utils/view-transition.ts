@@ -14,8 +14,6 @@
  */
 export type SwitchKind = "theme" | "lang";
 
-type Point = { x: number; y: number };
-
 const FLAG = { theme: "themeSwitching", lang: "langSwitching" } as const;
 
 const prefersReducedMotion = () =>
@@ -27,7 +25,7 @@ const whenIdle = (fn: () => void) => {
   return w.requestIdleCallback ? w.requestIdleCallback(fn, { timeout: 400 }) : window.setTimeout(fn, 120);
 };
 
-export function runViewTransition(kind: SwitchKind, update: () => void | Promise<void>, origin?: Point | null) {
+export function runViewTransition(kind: SwitchKind, update: () => void | Promise<void>) {
   const root = document.documentElement;
 
   if (!document.startViewTransition || prefersReducedMotion()) {
@@ -53,15 +51,34 @@ export function runViewTransition(kind: SwitchKind, update: () => void | Promise
     });
     transition.finished.then(clear, clear);
     if (kind === "theme") {
-      // Theme: the new colours are revealed by a circle that grows from the click point to the farthest corner.
-      const x = origin?.x ?? window.innerWidth / 2;
-      const y = origin?.y ?? 0;
+      // Theme: the new colours are revealed by a circle that grows from the centre of the page to the farthest corner.
+      const x = window.innerWidth / 2;
+      const y = window.innerHeight / 2;
       const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      // A wavy circle: a polygon whose radius ripples around the edge; the ripple turns as it grows.
+      const lobes = 4;
+      const amp = 16;
+      const points = 360;
+      const frames = 8;
+      const blob = (r: number, phase: number) => {
+        const pts: string[] = [];
+        for (let i = 0; i < points; i++) {
+          const a = (i / points) * Math.PI * 2;
+          const rr = r + amp * Math.sin(lobes * a + phase);
+          pts.push(`${(x + rr * Math.cos(a)).toFixed(1)}px ${(y + rr * Math.sin(a)).toFixed(1)}px`);
+        }
+        return `polygon(${pts.join(",")})`;
+      };
+      const maxR = radius + amp * 2;
+      const clipPath = Array.from({ length: frames + 1 }, (_, f) => {
+        const t = f / frames;
+        return blob(amp * 2 + (maxR - amp * 2) * t, t * Math.PI * 2);
+      });
       transition.ready
         .then(() => {
           root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 600, easing: "cubic-bezier(.76,0,.24,1)", pseudoElement: "::view-transition-new(root)" },
+            { clipPath },
+            { duration: 700, easing: "cubic-bezier(.76,0,.24,1)", pseudoElement: "::view-transition-new(root)" },
           );
         })
         .catch(() => {});
