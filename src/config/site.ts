@@ -6,7 +6,14 @@
  * NEXT_PUBLIC_SITE_URL is the single source of truth for the site's public URL (canonical links, sitemap, robots,
  * Umami's data-domains, the share badge). The fallback is the production domain on Vercel.
  */
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://fatima-nasser.vercel.app").replace(/\/+$/, "");
+const PRODUCTION_URL = "https://fatima-nasser.vercel.app";
+const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";
+// A localhost value (copied from .env.local into the host's env vars) must never leak into a production build.
+const isLocalUrl = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(envUrl);
+const siteUrl = (!envUrl || (isLocalUrl && process.env.NODE_ENV === "production") ? PRODUCTION_URL : envUrl).replace(
+  /\/+$/,
+  "",
+);
 
 export const siteConfig = {
   url: siteUrl,

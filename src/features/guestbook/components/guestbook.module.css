@@ -235,6 +235,45 @@
   box-shadow: none;
 }
 
+/* Loading placeholder: same size as a note, soft pulsing bars (opacity only) */
+@keyframes skPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.skeleton {
+  background: var(--tile2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--line);
+  box-shadow: none;
+  transform: none;
+  justify-content: flex-start;
+  animation: skPulse 1.4s ease-in-out infinite;
+}
+.skeleton:hover {
+  transform: none;
+  box-shadow: none;
+}
+.skLine {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line2);
+}
+.skFoot {
+  width: 45%;
+  margin-top: auto;
+  height: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
 /* soft fade at the bottom of a collapsed wall: "there is more" */
 .fade::after {
   content: "";

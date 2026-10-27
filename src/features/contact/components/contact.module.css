@@ -189,6 +189,12 @@
   align-items: center;
   animation-duration: 30s;
 }
+/* The text is smaller on phones, so the same duration means a much slower strip: shorten it to keep the pace. */
+@media (max-width: 640px) {
+  .marqTrack {
+    animation-duration: 16s;
+  }
+}
 
 .top {
   padding: 12px 4px;

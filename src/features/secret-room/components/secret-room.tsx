@@ -20,11 +20,16 @@ import s from "./secret-room.module.css";
 
 const TECH = [
   "Next.js 16",
+  "React 19 + Compiler",
+  "TypeScript",
+  "Tailwind CSS v4",
   "Scroll-driven animations",
   "View Transitions API",
   "Web Audio API",
   "CSS 3D transforms",
-  "RTL + i18n",
+  "next-intl + RTL",
+  "Canvas API",
+  "Zustand",
   "Supabase",
 ];
 
