@@ -1,4 +1,4 @@
-const LOOK_MS = 2400;
+const LOOK_MS = 4000; // long enough to read the "click my name ×5" label
 let timer: number | undefined;
 
 /**

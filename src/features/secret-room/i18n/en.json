@@ -29,8 +29,7 @@
     "text": "Copy the code, then <link>send it to me in your message</link> to get 10% off your project.",
     "copy": "Copy code",
     "copied": "Copied ✓",
-    "mailSubject": "Secret room gift — {code}",
-    "mailBody": "Hi Fatima,\n\nI found your secret room! My code is {code}.\n\nAbout my project:\n"
+    "whatsappText": "Hi Fatima! I found your secret room. My code is {code}."
   },
   "hood": {
     "title": "Under the hood",

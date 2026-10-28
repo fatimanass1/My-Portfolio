@@ -306,13 +306,18 @@
    Only opacity/transform move. */
 .clickHint {
   position: absolute;
-  inset-inline-end: 0;
-  top: 46%;
+  inset-inline-start: 4px;
+  top: calc(100% + 2px);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  color: var(--accent-ink);
+  padding: 4px 12px 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--text);
   pointer-events: none;
   opacity: 0;
   transform: translateY(8px);
@@ -320,12 +325,28 @@
     opacity 0.35s var(--ease-out-soft),
     transform 0.35s var(--ease-out-soft);
 }
-.calli .clickHint {
-  top: 52%;
-}
-.hintSpark {
+.hintArrow {
   color: var(--accent-ink);
-  animation: hintTwinkle 1.8s ease-in-out infinite;
+  animation: hintPoint 0.9s ease-in-out infinite;
+}
+/* Phones: there is no room under the name, so the label sits in the free corner next to the first line */
+@media (max-width: 640px) {
+  .clickHint {
+    top: 8%;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: 108px;
+    white-space: normal;
+    line-height: 1.25;
+    border-radius: 16px;
+    padding: 6px 10px;
+  }
+}
+/* the arrow points UP at the name and nudges toward it */
+@keyframes hintPoint {
+  50% {
+    transform: translateY(-4px);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .nameBox:hover .clickHint,
@@ -347,6 +368,13 @@
   opacity: 1;
   transform: none;
   transition-delay: 0s;
+}
+/* While the hint is on, the name itself lights up in the accent colour (outline for Latin, glow for the calligraphy) */
+.nameBox[data-look] {
+  --stroke: var(--accent);
+}
+.calli[data-look] .calliSvg {
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 60%, transparent));
 }
 /* Never while the letters fly into the secret room */
 .gone .clickHint {
@@ -612,7 +640,7 @@
   .clickHint {
     transform: none;
   }
-  .hintSpark {
+  .hintArrow {
     animation: none;
   }
 }
@@ -665,17 +693,6 @@
   }
   100% {
     transform: translateY(-6em);
-  }
-}
-@keyframes hintTwinkle {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.8) rotate(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15) rotate(45deg);
   }
 }
 @keyframes lookHere {

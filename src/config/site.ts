@@ -19,6 +19,8 @@ export const siteConfig = {
   url: siteUrl,
   email: "fanasser36550@gmail.com",
   whatsappUsername: "fatimanass1",
+  /** Phone number in international format (no "+", no spaces): 07741790396 → 964 7741790396. Used by wa.me links. */
+  whatsappNumber: "9647741790396",
   cvPath: "/cv/Fatima-Nasser-CV.pdf",
   secretCode: "FN-STAR",
   socials: {
@@ -28,5 +30,9 @@ export const siteConfig = {
   /** Brand accent (lime). The light theme uses a darker "ink" version for contrast. */
   accent: "#BEE27C",
 } as const;
+
+/** Opens a WhatsApp chat with Fatima, optionally with the message already typed. */
+export const whatsappUrl = (text?: string) =>
+  `https://wa.me/${siteConfig.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export const siteHost = new URL(siteConfig.url).host;

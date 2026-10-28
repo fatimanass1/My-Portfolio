@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappUrl } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { BackToTopLink } from "@/shared/components/back-to-top-link";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
@@ -18,7 +18,7 @@ const MARQ_COLORS = ["var(--accent-ink)", "var(--lilac)", "var(--peach)", "var(-
 export async function Contact() {
   const [t, common] = await Promise.all([getTranslations("contact"), getTranslations("common")]);
   const marquee = t.raw("marquee") as string[];
-  const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(t("mailSubject"))}`;
+  const startProjectUrl = whatsappUrl(t("whatsappText"));
   const { github, linkedin } = siteConfig.socials;
 
   return (
@@ -46,7 +46,13 @@ export async function Contact() {
             </h2>
             <p className="m-0 max-w-[520px] text-lg leading-[1.7] text-muted max-sm:text-base">{t("text")}</p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <TrackedLink channel="email" className={cn("btn btn-primary", s.big)} href={mailto}>
+              <TrackedLink
+                channel="whatsapp"
+                className={cn("btn btn-primary", s.big)}
+                href={startProjectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t("startProject")}
                 <ArrowRight className="flip" size={20} aria-hidden />
               </TrackedLink>
