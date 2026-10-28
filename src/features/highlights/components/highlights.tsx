@@ -33,11 +33,14 @@ export async function Highlights() {
           {stats.map((st, i) => (
             <div key={st.key} className={cn(s.stat, "up-item")} style={{ "--i": i } as CSSProperties}>
               <div className={s.in}>
-                <span className="sr-only">{st.value}</span>
+                <span className="sr-only">
+                  {st.value}
+                  {st.suffix}
+                </span>
                 <span
                   aria-hidden
                   className={cn(s.num, "disp")}
-                  style={{ color: st.color, "--to": st.value } as CSSProperties}
+                  style={{ color: st.color, "--to": st.value, "--suffix": `"${st.suffix}"` } as CSSProperties}
                 />
                 <span aria-hidden className={s.bar} style={{ background: st.color }} />
                 <span className={cn(s.title, "disp")}>{t(`stats.${st.key}.title`)}</span>
