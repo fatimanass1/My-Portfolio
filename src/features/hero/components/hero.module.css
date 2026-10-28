@@ -86,7 +86,7 @@
 }
 .term b {
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .term i {
   font-style: normal;
@@ -324,7 +324,7 @@
   top: 52%;
 }
 .hintSpark {
-  color: var(--accent);
+  color: var(--accent-ink);
   animation: hintTwinkle 1.8s ease-in-out infinite;
 }
 @media (hover: hover) and (pointer: fine) {

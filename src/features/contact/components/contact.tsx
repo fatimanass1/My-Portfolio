@@ -87,7 +87,7 @@ export async function Contact() {
               <div className={s.sep} />
 
               <div className={s.row}>
-                <span className={s.icon} style={{ color: "#25D366" }}>
+                <span className={s.icon} style={{ color: "var(--brand-wa)" }}>
                   <WhatsAppIcon size={23} />
                 </span>
                 <span className={s.txt}>
@@ -105,7 +105,7 @@ export async function Contact() {
               <div className={s.sep} />
 
               <TrackedLink channel="linkedin" className={s.row} href={linkedin.url} target="_blank" rel="noopener">
-                <span className={s.icon} style={{ color: "#3B8FE0" }}>
+                <span className={s.icon} style={{ color: "var(--brand-blue)" }}>
                   <LinkedInIcon size={23} />
                 </span>
                 <span className={s.txt}>

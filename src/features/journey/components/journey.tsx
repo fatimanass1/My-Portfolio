@@ -8,10 +8,10 @@ import s from "./journey.module.css";
 type Item = { year: string; title: string; text: string };
 
 const DOTS: CSSProperties[] = [
-  { borderColor: "#C9B3F5" },
-  { borderColor: "#8FD3F4" },
-  { background: "var(--accent)", borderColor: "var(--accent)" },
-  { borderColor: "#F7B99A", borderStyle: "dashed" },
+  { borderColor: "var(--lilac)" },
+  { borderColor: "var(--sky)" },
+  { background: "var(--accent)", borderColor: "var(--accent-ink)" },
+  { borderColor: "var(--peach)", borderStyle: "dashed" },
 ];
 
 export async function Journey() {

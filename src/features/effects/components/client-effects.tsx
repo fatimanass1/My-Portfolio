@@ -66,6 +66,9 @@ export function ClientEffects() {
       a.playState === "running" &&
       a.effect?.getComputedTiming().iterations === Infinity;
 
+    // A marquee row the pointer is on stays paused (see the hover effect below).
+    const isHovered = (a: Animation) => !!(a.effect as KeyframeEffect | null)?.target?.closest?.(".mrow:hover");
+
     const pause = (root: Element) => {
       if (paused.has(root)) return;
       const loops = root.getAnimations({ subtree: true }).filter(isLoop);
@@ -73,7 +76,7 @@ export function ClientEffects() {
       paused.set(root, loops);
     };
     const resume = (root: Element) => {
-      paused.get(root)?.forEach((a) => a.playState === "paused" && a.play());
+      paused.get(root)?.forEach((a) => a.playState === "paused" && !isHovered(a) && a.play());
       paused.delete(root);
     };
 
@@ -100,6 +103,38 @@ export function ClientEffects() {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       paused.forEach((_, root) => resume(root));
+    };
+  }, []);
+
+  // "Hover to pause" on the marquee rows. The CSS rule (`.mrow:hover .track { animation-play-state: paused }`) stops
+  // working once the effect above has paused/played the same animation from script (script overrides the CSS
+  // play state), so the pause is done here, with the same API.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    let current: Element | null = null;
+    const setRunning = (row: Element, run: boolean) =>
+      row
+        .getAnimations({ subtree: true })
+        .filter((a) => a.timeline === document.timeline && a.effect?.getComputedTiming().iterations === Infinity)
+        .forEach((a) => (run ? a.play() : a.pause()));
+    const onOver = (e: MouseEvent) => {
+      const row = (e.target as Element | null)?.closest?.(".mrow") ?? null;
+      if (row === current) return;
+      if (current) setRunning(current, true);
+      current = row;
+      if (row) setRunning(row, false);
+    };
+    const onLeaveWindow = (e: MouseEvent) => {
+      if (e.relatedTarget || !current) return;
+      setRunning(current, true);
+      current = null;
+    };
+    document.addEventListener("mouseover", onOver, { passive: true });
+    document.addEventListener("mouseout", onLeaveWindow, { passive: true });
+    return () => {
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onLeaveWindow);
+      if (current) setRunning(current, true);
     };
   }, []);
 

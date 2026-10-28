@@ -29,6 +29,8 @@
   --stroke: rgba(237, 241, 234, 0.5);
   --grid: rgba(255, 255, 255, 0.035);
   --dot: rgba(255, 255, 255, 0.09);
+  --brand-wa: #25d366;
+  --brand-blue: #3b8fe0;
   --lilac: #c9b3f5;
   --peach: #f7b99a;
   --pink: #f4a6c0;
@@ -54,8 +56,8 @@
 }
 
 [data-theme="light"] {
-  --accent-ink: #5b6c3c;
-  --grad: linear-gradient(100deg, #5b6c3c, #6a4bc2, #c2582b, #5b6c3c);
+  --accent-ink: #536336;
+  --grad: linear-gradient(100deg, #536336, #6a4bc2, #c2582b, #5b6c3c);
 
   --bg: #e8e2d5;
   --bg2: #e1dacb;
@@ -75,10 +77,12 @@
   --stroke: rgba(29, 33, 30, 0.55);
   --grid: rgba(29, 33, 30, 0.06);
   --dot: rgba(29, 33, 30, 0.14);
+  --brand-wa: #0f7a41;
+  --brand-blue: #1a5ca3;
   --lilac: #5e42b0;
-  --peach: #a84a24;
+  --peach: #9f4420;
   --pink: #a3345c;
-  --sky: #1a6e92;
+  --sky: #16678a;
   --pist: #4c6e1a;
   --violet: #a58deb;
   --hover: #4c6e1a;
