@@ -138,7 +138,7 @@ export async function Contact() {
           <div className={cn("track disp", s.marqTrack)}>
             {Array.from({ length: 4 }).flatMap((_, r) =>
               marquee.map((w, i) => (
-                <span key={`${r}-${i}`} className="contents">
+                <span key={`${r}-${i}`} className={cn("contents", r >= 2 && s.extra)}>
                   <span className={(r + i) % 2 ? "m-out" : undefined}>{w}</span>
                   <span style={{ color: MARQ_COLORS[(r * 2 + i) % 4] }}>✦</span>
                 </span>
