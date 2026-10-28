@@ -23,7 +23,16 @@
   },
   "cares": {
     "label": "What I care about",
-    "items": ["Clean code", "Calm interfaces", "Meaningful motion", "Accessibility", "Pixel accuracy"]
+    "items": [
+      "Clean code",
+      "Calm interfaces",
+      "Meaningful motion",
+      "Accessibility",
+      "Pixel accuracy",
+      "Fast performance",
+      "Responsive design",
+      "Reusable components"
+    ]
   },
   "availability": {
     "label": "Availability",
