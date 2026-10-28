@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SparkleIcon } from "@/shared/components/brand-icons";
 import { useUi } from "@/shared/stores/ui-store";
@@ -28,7 +29,7 @@ export function NameTrigger({ className, oneMore, clickHint, children }: Props) 
         {children}
         {/* Decorative hint: appears after hovering ~2s, after the first tap on touch, or during the footer's "look here". */}
         <span className={s.clickHint} aria-hidden>
-          <SparkleIcon size={14} className={s.hintSpark} />
+          <ArrowUp size={14} strokeWidth={2.4} className={s.hintArrow} />
           <b className="mono">{clickHint}</b>
         </span>
       </div>

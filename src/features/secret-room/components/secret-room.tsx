@@ -3,7 +3,7 @@
 import { CodeXml, FileText, Gift, Mail, Share, X, Zap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { siteConfig, siteHost } from "@/config/site";
+import { siteConfig, siteHost, whatsappUrl } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SparkleIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
 import { TrackedLink } from "@/shared/components/tracked-link";
@@ -62,9 +62,7 @@ export default function SecretRoom() {
   const sky = useSky();
   const [dots] = useState(makeSkyDots);
   const code = useCopy();
-  const giftMailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-    t("gift.mailSubject", { code: siteConfig.secretCode }),
-  )}&body=${encodeURIComponent(t("gift.mailBody", { code: siteConfig.secretCode }))}`;
+  const giftWhatsapp = whatsappUrl(t("gift.whatsappText", { code: siteConfig.secretCode }));
   const wa = useCopy(2000);
   const [badgeUrl, setBadgeUrl] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
@@ -213,10 +211,16 @@ export default function SecretRoom() {
               </span>
               <h3 className="disp m-0 text-[22px] font-[650]">{t("gift.title")}</h3>
               <p className={s.tileP}>
-                {/* the important part is coloured, and it is the link that opens an email already containing the code */}
+                {/* the important part is coloured, and it is the link that opens a WhatsApp chat with the code already typed */}
                 {t.rich("gift.text", {
                   link: (chunks) => (
-                    <TrackedLink channel="email" className={s.giftLink} href={giftMailto}>
+                    <TrackedLink
+                      channel="whatsapp"
+                      className={s.giftLink}
+                      href={giftWhatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {chunks}
                     </TrackedLink>
                   ),
