@@ -38,19 +38,22 @@ export function SecretTeaser() {
     };
   }, []);
 
+  // The words that are clickable ("clicking my name") look like a link: accent colour + underline.
+  const link = (chunks: React.ReactNode) => (
+    <button type="button" className={s.teaserLink} onClick={lookAtName}>
+      {chunks}
+    </button>
+  );
+
   return (
     <span ref={ref} className="mono text-[13px] leading-relaxed text-muted" aria-live="polite">
       {count > 0
         ? t.rich("teaser", {
             count,
             b: (chunks) => <b className={s.num}>{chunks}</b>,
-            link: (chunks) => (
-              <button type="button" className={s.teaserLink} onClick={lookAtName}>
-                {chunks}
-              </button>
-            ),
+            link,
           })
-        : t("eggHint")}
+        : t.rich("eggHint", { link })}
     </span>
   );
 }
