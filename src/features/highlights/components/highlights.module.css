@@ -19,6 +19,14 @@
   /* one scroll timeline shared by the counter and the colour bar */
   view-timeline: --stat block;
 }
+/* The global `.up-item` reveal staggers each item by --i × 7% of the scroll range, so when the page rests at a
+   spot the last stats are still mid-reveal (lower and dimmer than the first). A strip must line up: the stagger is
+   reduced to 2% and the reveal ends earlier, so at rest all four sit on the same line. */
+@supports (animation-timeline: view()) {
+  .grid > .stat {
+    animation-range: entry calc(var(--i, 0) * 2%) entry calc(55% + var(--i, 0) * 2%);
+  }
+}
 .stat:first-child {
   padding-inline-start: 0;
 }

@@ -10,12 +10,12 @@
       "text": "Platforms in production, front end built by me."
     },
     "interfaces": {
-      "title": "Interfaces shipped",
-      "text": "Public sites, portals and dashboards."
+      "title": "Screens designed & built",
+      "text": "Across public sites, portals and dashboards."
     },
-    "tools": {
-      "title": "Tools in my stack",
-      "text": "React, Next.js, TypeScript and more — they scroll by just below."
+    "dashboards": {
+      "title": "Dashboards built",
+      "text": "Admin, author, reviewer and owner portals for real teams."
     },
     "languages": {
       "title": "Languages",

@@ -21,7 +21,7 @@
       "title": "Innovate Iraq",
       "kind": "National innovation platform",
       "desc": "A national platform where innovators submit their projects and administrators review them.",
-      "role": "Front-end developer, in a team of front-end and back-end developers",
+      "role": "Front-end developer — built the front end, working alongside the back-end team",
       "type": "National innovation platform",
       "overview": "A platform where innovators submit projects through a guided five-step flow and administrators review them, with a built-in discussion thread between both sides.",
       "contribution": "I built the front end across the public site, the submission wizard, the owner dashboard and the admin console.",
@@ -40,10 +40,10 @@
       "title": "ICTJ",
       "kind": "Peer-reviewed journal platform",
       "desc": "A journal platform for author submission, peer review and publication.",
-      "role": "Front-end developer, in a team of front-end and back-end developers",
+      "role": "Front-end developer — built the front end, working alongside the back-end team",
       "type": "Academic journal platform",
       "overview": "A peer-reviewed journal platform: a public website, plus separate portals where authors submit manuscripts, reviewers evaluate them and editors manage the process through publication.",
-      "contribution": "I redesigned and rebuilt the entire front end — the public website and the admin, author and reviewer portals.",
+      "contribution": "I redesigned the public website and built the admin, author and reviewer dashboards from scratch.",
       "features": [
         "Hero visual rendered off the main thread — a Web Worker draws wireframe spheres to an OffscreenCanvas",
         "Server-rendered public site with cached, revalidated data and route-level loading states",
@@ -109,7 +109,7 @@
         "Privacy policy and terms pages, responsive across every screen"
       ],
       "alt1": "Interactive company-profile book you can flip through",
-      "alt2": "Consultation request form with direct contact channels"
+      "alt2": "Integrated model page: four specialised units, one strategic framework"
     }
   }
 }
