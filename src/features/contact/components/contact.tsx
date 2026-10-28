@@ -61,6 +61,10 @@ export async function Contact() {
                 <FileText size={18} aria-hidden />
               </OpenCvButton>
             </div>
+            {/* the secret-room line lives here, in the body of the last section, not in the tiny footer row */}
+            <div className="mt-3 max-w-[520px]">
+              <SecretTeaser />
+            </div>
           </div>
 
           <div className={cn(s.card, "up-item")} style={{ "--i": 1 } as CSSProperties}>
@@ -155,7 +159,6 @@ export async function Contact() {
 
         <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7 max-sm:flex-col max-sm:items-start max-sm:gap-3 max-sm:pt-6">
           <span className="mono text-[13px] leading-relaxed text-muted2 max-sm:text-xs">{t("copyright")}</span>
-          <SecretTeaser />
           <BackToTopLink className={cn(s.top, "mono")}>{common("backToTop")}</BackToTopLink>
         </footer>
       </div>

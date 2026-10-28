@@ -39,7 +39,7 @@ export function SecretTeaser() {
   }, []);
 
   return (
-    <span ref={ref} className="mono text-xs leading-relaxed text-muted2 opacity-80" aria-live="polite">
+    <span ref={ref} className="mono text-[13px] leading-relaxed text-muted" aria-live="polite">
       {count > 0
         ? t.rich("teaser", {
             count,
