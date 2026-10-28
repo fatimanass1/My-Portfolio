@@ -78,6 +78,16 @@
     background 0.3s,
     color 0.3s;
 }
+/* The pill is small (26px tall, 11px text): an invisible extension makes the whole area around the word clickable. */
+.tab {
+  position: relative;
+  touch-action: manipulation;
+}
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: -10px -1px;
+}
 .tab.on {
   background: var(--text);
   color: var(--bg);
