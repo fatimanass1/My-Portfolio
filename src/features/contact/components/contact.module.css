@@ -248,17 +248,20 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+/* A button that must read as a link: accent colour, bold and always underlined */
 .teaserLink {
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
+  color: var(--accent-ink);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  text-underline-offset: 4px;
 }
 .teaserLink:hover,
 .teaserLink:focus-visible {
-  text-decoration: underline;
-  color: var(--text);
+  text-decoration-color: currentColor;
 }
