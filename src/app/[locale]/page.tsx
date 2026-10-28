@@ -9,7 +9,7 @@ import { Journey } from "@/features/journey";
 import { Header } from "@/features/navigation";
 import { Philosophy } from "@/features/philosophy";
 import { QuickContact } from "@/features/quick-contact";
-import { SecretHint, SecretRoomRoot } from "@/features/secret-room";
+import { SecretRoomRoot } from "@/features/secret-room";
 import { Services } from "@/features/services";
 import { Splash } from "@/features/splash";
 import { Stack } from "@/features/stack";
@@ -44,7 +44,6 @@ export default function HomePage() {
 
       {/* Overlays (loaded on demand) */}
       <CaseStudyRoot />
-      <SecretHint />
       <SecretRoomRoot />
       <CvViewerRoot />
       <ClientEffects />
