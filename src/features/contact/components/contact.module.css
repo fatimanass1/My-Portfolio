@@ -189,10 +189,15 @@
   align-items: center;
   animation-duration: 30s;
 }
-/* Phones: same on-screen speed as the band under the hero (~45px/s). */
+/* Phones: only two of the four repeats are rendered (half is still wider than the screen, so the loop stays seamless).
+   The strip is half as wide, which keeps the animated layer small enough to stay smooth; 16s = the same ~45px/s as
+   the band under the hero. */
 @media (max-width: 640px) {
+  .extra {
+    display: none;
+  }
   .marqTrack {
-    animation-duration: 32s;
+    animation-duration: 16s;
   }
 }
 
