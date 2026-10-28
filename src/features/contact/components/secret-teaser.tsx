@@ -45,6 +45,9 @@ export function SecretTeaser() {
     </button>
   );
 
+  // The giggle emoji is decoration (screen readers skip it) — it says "this is a playful secret".
+  const e = (chunks: React.ReactNode) => <span aria-hidden>{chunks}</span>;
+
   return (
     <span ref={ref} className="mono text-[13px] leading-relaxed text-muted" aria-live="polite">
       {count > 0
@@ -52,8 +55,9 @@ export function SecretTeaser() {
             count,
             b: (chunks) => <b className={s.num}>{chunks}</b>,
             link,
+            e,
           })
-        : t.rich("eggHint", { link })}
+        : t.rich("eggHint", { link, e })}
     </span>
   );
 }

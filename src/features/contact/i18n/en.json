@@ -11,7 +11,7 @@
   "whatsappHint": "username",
   "marquee": ["Let’s work together", "Open to freelance"],
   "copyright": "© 2026 Fatima Nasser — designed & coded by me",
-  "eggHint": "psst… <link>click my name</link> 5 times ✦",
-  "teaser": "✦ Psst… {count, plural, one {<b>#</b> explorer found} other {<b>#</b> explorers found}} the secret room. Try <link>clicking my name</link>.",
+  "eggHint": "<e>🤫</e> psst… <link>click my name</link> 5 times ✦",
+  "teaser": "<e>🤫</e> Psst… {count, plural, one {<b>#</b> explorer found} other {<b>#</b> explorers found}} the secret room. Try <link>clicking my name</link>.",
   "whatsappText": "Hi Fatima, I’d like to start a project with you."
 }
