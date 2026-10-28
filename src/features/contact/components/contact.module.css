@@ -215,7 +215,7 @@
   }
 }
 @media (max-width: 640px) {
-  /* Footer on phones: one tidy left-aligned column (copyright · teaser · back to top) */
+  /* Footer on phones: one tidy left-aligned column (copyright · back to top) */
   .top {
     margin-top: 4px;
     padding: 10px 0;
@@ -242,7 +242,7 @@
   }
 }
 
-/* Footer secret-room teaser */
+/* Secret-room teaser (under the contact buttons) */
 .num {
   color: var(--accent-ink);
   font-weight: 600;
