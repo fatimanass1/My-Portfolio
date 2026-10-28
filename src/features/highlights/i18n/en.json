@@ -7,19 +7,19 @@
   "stats": {
     "platforms": {
       "title": "Live platforms",
-      "text": "National platforms in production, front end built by me."
+      "text": "Platforms in production, front end built by me."
     },
     "interfaces": {
       "title": "Interfaces shipped",
       "text": "Public sites, portals and dashboards."
     },
-    "roles": {
-      "title": "User roles",
-      "text": "Each with its own tailored experience."
+    "tools": {
+      "title": "Tools in my stack",
+      "text": "React, Next.js, TypeScript and more — they scroll by just below."
     },
     "languages": {
-      "title": "Languages, RTL-first",
-      "text": "Arabic and English, native in both."
+      "title": "Languages",
+      "text": "Arabic, English and Kurdish."
     }
   }
 }

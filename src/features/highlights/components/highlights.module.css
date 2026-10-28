@@ -54,8 +54,19 @@
   counter-reset: n var(--n);
   transition: translate 0.5s var(--ease-out-soft);
 }
+/* LTR flex: "20" then "+" in both languages (a plain RTL line would draw the "+" on the left of the digits) */
+.num {
+  display: flex;
+  direction: ltr;
+}
+[dir="rtl"] .num {
+  justify-content: flex-end;
+}
 .num::before {
   content: counter(n);
+}
+.num::after {
+  content: var(--suffix, "");
 }
 
 /* Short colour bar: grows from the inline start (transform only) */
