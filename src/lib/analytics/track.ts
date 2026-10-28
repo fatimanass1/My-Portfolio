@@ -10,8 +10,6 @@ type EventName =
   | "cv_download"
   | "case_open" // { project }
   | "secret_room_found"
-  | "secret_hint_shown" // the "a secret is hiding in my name" card appeared
-  | "secret_hint_click" // …and "Show me" was pressed
   | "star_lit"
   | "guestbook_post"
   | "language_switch" // { to }
