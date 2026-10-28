@@ -4,11 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiClientError } from "@/lib/api-client";
 import { track } from "@/lib/analytics/track";
 import { play } from "@/shared/sound/use-sound";
+import { FINDER_KEY, MINE_KEY } from "../data/storage-keys";
 import { newStarSchema, type Star } from "../schemas/star.schema";
 import { explorersApi } from "../services/explorers.api";
-
-const MINE_KEY = "fn-star-v2";
-const FINDER_KEY = "fn-finder-v1";
 
 type Mine = { id: string; number: number; name: string; x: number; y: number };
 
