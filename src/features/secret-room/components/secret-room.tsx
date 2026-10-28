@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { siteConfig, siteHost } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SparkleIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
+import { TrackedLink } from "@/shared/components/tracked-link";
 import { useCopy } from "@/shared/hooks/use-copy";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { play } from "@/shared/sound/use-sound";
@@ -61,6 +62,9 @@ export default function SecretRoom() {
   const sky = useSky();
   const [dots] = useState(makeSkyDots);
   const code = useCopy();
+  const giftMailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    t("gift.mailSubject", { code: siteConfig.secretCode }),
+  )}&body=${encodeURIComponent(t("gift.mailBody", { code: siteConfig.secretCode }))}`;
   const wa = useCopy(2000);
   const [badgeUrl, setBadgeUrl] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
@@ -208,13 +212,22 @@ export default function SecretRoom() {
                 <Gift size={22} strokeWidth={1.8} aria-hidden />
               </span>
               <h3 className="disp m-0 text-[22px] font-[650]">{t("gift.title")}</h3>
-              <p className={s.tileP}>{t("gift.text")}</p>
+              <p className={s.tileP}>
+                {/* the important part is coloured, and it is the link that opens an email already containing the code */}
+                {t.rich("gift.text", {
+                  link: (chunks) => (
+                    <TrackedLink channel="email" className={s.giftLink} href={giftMailto}>
+                      {chunks}
+                    </TrackedLink>
+                  ),
+                })}
+              </p>
               <div className={s.code} dir="ltr">
                 <span className="mono text-lg font-medium tracking-[.08em] text-[#EDF1EA]">
                   {siteConfig.secretCode}
                 </span>
                 <button type="button" className={s.copy} onClick={() => code.copy(siteConfig.secretCode)}>
-                  {code.copied ? common("copied") : common("copy")}
+                  {code.copied ? t("gift.copied") : t("gift.copy")}
                 </button>
               </div>
             </div>
