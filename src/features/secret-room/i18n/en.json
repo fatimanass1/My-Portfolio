@@ -26,7 +26,11 @@
   },
   "gift": {
     "title": "A gift for you",
-    "text": "Mention this code when you message me and get 10% off your project."
+    "text": "Copy the code, then <link>send it to me in your message</link> to get 10% off your project.",
+    "copy": "Copy code",
+    "copied": "Copied ✓",
+    "mailSubject": "Secret room gift — {code}",
+    "mailBody": "Hi Fatima,\n\nI found your secret room! My code is {code}.\n\nAbout my project:\n"
   },
   "hood": {
     "title": "Under the hood",
