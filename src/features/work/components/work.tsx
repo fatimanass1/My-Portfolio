@@ -16,7 +16,7 @@ export async function Work() {
     <section
       id="work"
       className="sec cv-auto relative px-6 py-[120px]"
-      style={{ "--cv-h": "2933px", "--cv-hm": "2797px" } as CSSProperties}
+      style={{ "--cv-h": "3483px", "--cv-hm": "3415px" } as CSSProperties}
     >
       <div className="deco" aria-hidden>
         <div
