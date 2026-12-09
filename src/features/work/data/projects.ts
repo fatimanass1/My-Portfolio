@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import accountingAccounts from "../assets/accounting-accounts.webp";
+import accountingHero from "../assets/accounting-hero.webp";
+import accountingRules from "../assets/accounting-rules.webp";
 import assessiqHero from "../assets/assessiq-hero.webp";
 import assessiqList from "../assets/assessiq-list.webp";
 import assessiqQuiz from "../assets/assessiq-quiz.webp";
@@ -31,7 +34,7 @@ export type Project = {
   cover: StaticImageData;
   gallery: [StaticImageData, StaticImageData] | null;
   theme: {
-    /** card background token (--card1 … --card5) */
+    /** card background token (--card1 … --card6) */
     card: string;
     /** accent used for numbers & labels */
     ink: string;
@@ -43,7 +46,7 @@ export type Project = {
   };
 };
 
-export const projectSlugs = ["innovate-iraq", "ictj", "assessiq", "hr-erp", "loom"] as const;
+export const projectSlugs = ["innovate-iraq", "ictj", "assessiq", "hr-erp", "accounting", "loom"] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
 
 export const projects: Project[] = [
@@ -115,6 +118,24 @@ export const projects: Project[] = [
       screen: "#1E1630",
       grad: "linear-gradient(135deg, #2E1722, #A0476C 55%, #F4A6C0)",
       blob: "#F4A6C0",
+    },
+  },
+  {
+    slug: "accounting",
+    year: "2026",
+    live: null,
+    host: "accounting · internal",
+    tags: ["React", "TanStack Router", "TanStack Query", "Zustand"],
+    stack:
+      "React · TypeScript · TanStack Router / Query · Zustand · Tailwind · React Hook Form + Zod · i18next · Vitest · Playwright",
+    cover: accountingHero,
+    gallery: [accountingRules, accountingAccounts],
+    theme: {
+      card: "var(--card6)",
+      ink: "color-mix(in srgb, #3ddbb4 62%, var(--text))",
+      screen: "#0C1417",
+      grad: "linear-gradient(135deg, #0A3B46, #0B5563 55%, #3DDBB4)",
+      blob: "#3DDBB4",
     },
   },
   {

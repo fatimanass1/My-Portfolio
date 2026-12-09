@@ -92,6 +92,27 @@
       "alt1": "Employees list with search and filters — light theme",
       "alt2": "The same screen in the dark theme"
     },
+    "accounting": {
+      "title": "Accounting System",
+      "kind": "Accounting module of an ERP platform",
+      "desc": "A bilingual admin portal for the accounting module of an ERP — journal entries, vouchers, the chart of accounts, financial statements and fiscal year-end — on top of a shared sign-in.",
+      "role": "Front-end developer — built the entire front end",
+      "type": "Internal accounting system",
+      "overview": "An internal accounting platform where a company keeps its books in one place — from journal entries that move through review, approval and posting, to vouchers, ledgers, financial statements and closing the fiscal year. It also receives transactions from the other ERP modules.",
+      "contribution": "I owned the whole front end — the journal and voucher flows, the chart of accounts, the reports and template editor, the fiscal-year close wizard, the settings pages, and the bilingual light / dark interface.",
+      "features": [
+        "Journal entries with a full lifecycle: draft, review, approval, posting, rejection and reversal",
+        "Payment and receipt vouchers, with cheque printing and a calibration screen for each bank template",
+        "Chart of accounts as a tree, with Excel import and ready-made chart templates",
+        "General ledger, trial balance and financial statements with PDF and Excel export",
+        "Report template editor with formulas, and a fiscal-year close wizard with a period log",
+        "Incoming transactions and payment requests from the other ERP modules",
+        "Cost centers, posting rules, bank reconciliation and a full audit log",
+        "Fully bilingual Arabic / English with RTL, and light / dark themes"
+      ],
+      "alt1": "Posting rules that map each ERP movement to its debit and credit accounts",
+      "alt2": "Chart of accounts tree with search and filters"
+    },
     "loom": {
       "title": "LOOM",
       "kind": "Company website",
