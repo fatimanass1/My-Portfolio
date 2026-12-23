@@ -15,6 +15,10 @@ export const routing = defineRouting({
 /** The public URL path of a locale's home page: "/" for English, "/ar" for Arabic. */
 export const localeHome = (locale: Locale) => (locale === routing.defaultLocale ? "/" : `/${locale}`);
 
+/** The public URL path of any page: localePath("ar", "/work/loom") → "/ar/work/loom". */
+export const localePath = (locale: Locale, path: `/${string}`) =>
+  locale === routing.defaultLocale ? path : `/${locale}${path}`;
+
 export type Locale = (typeof routing.locales)[number];
 
 export const rtlLocales: readonly Locale[] = ["ar"];

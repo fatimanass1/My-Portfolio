@@ -14,6 +14,8 @@ import { Services } from "@/features/services";
 import { Splash } from "@/features/splash";
 import { Stack } from "@/features/stack";
 import { CaseStudyRoot, Work } from "@/features/work";
+import { SkipLink } from "@/shared/components/skip-link";
+import { StructuredData } from "@/shared/components/structured-data";
 
 /**
  * The page only COMPOSES features — no logic lives here.
@@ -22,13 +24,15 @@ import { CaseStudyRoot, Work } from "@/features/work";
 export default function HomePage() {
   return (
     <>
+      <StructuredData />
+      <SkipLink />
       <Splash />
       <div className="grain" aria-hidden />
       <ScrollProgress />
       <QuickContact />
       <Header />
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <HeroMarquee />
         <About />

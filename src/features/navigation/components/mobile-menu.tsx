@@ -1,14 +1,16 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { useUi } from "@/shared/stores/ui-store";
 import { navLinks, type NavLinkId } from "../data/nav-links";
 import s from "./navigation.module.css";
+import { SectionLink } from "./section-link";
 
 type Props = {
+  home: string;
   labels: Record<NavLinkId, string>;
   menu: string;
   close: string;
@@ -32,16 +34,24 @@ export function MenuButton({ label }: { label: string }) {
   );
 }
 
-export function MobileMenu({ labels, menu, close, talk, viewCv }: Props) {
+export function MobileMenu({ home, labels, menu, close, talk, viewCv }: Props) {
   const open = useUi((st) => st.menuOpen);
   const setMenu = useUi((st) => st.setMenu);
   const onClose = useCallback(() => setMenu(false), [setMenu]);
-  useOverlay(open, onClose);
+  const dialog = useRef<HTMLDivElement>(null);
+  useOverlay(open, onClose, dialog);
 
   if (!open) return null;
 
   return (
-    <div className={s.menu} role="dialog" aria-modal="true" aria-label={menu}>
+    <div
+      ref={dialog}
+      tabIndex={-1}
+      className={`${s.menu} outline-none`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={menu}
+    >
       <div className={s.menuTop}>
         <span className={`disp ${s.logo}`} dir="ltr">
           Fatima
@@ -52,22 +62,23 @@ export function MobileMenu({ labels, menu, close, talk, viewCv }: Props) {
       </div>
       <nav className={s.menuLinks} aria-label={menu}>
         {navLinks.map((id, i) => (
-          <a
+          <SectionLink
             key={id}
+            home={home}
+            id={id}
             className={`disp ${s.menuLink}`}
-            href={`#${id}`}
             onClick={onClose}
             style={{ animationDelay: `${0.2 + i * 0.05}s` }}
           >
             <span className="mono">0{i + 1}</span>
             {labels[id]}
-          </a>
+          </SectionLink>
         ))}
       </nav>
       <div className={s.menuActions}>
-        <a href="#contact" className="btn btn-primary" onClick={onClose}>
+        <SectionLink home={home} id="contact" className="btn btn-primary" onClick={onClose}>
           {talk}
-        </a>
+        </SectionLink>
         <OpenCvButton className="btn btn-cv">{viewCv}</OpenCvButton>
       </div>
     </div>

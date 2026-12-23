@@ -7,7 +7,8 @@ import { isPreviewDeployment } from "@/config/deployment";
 import { siteConfig } from "@/config/site";
 import { UmamiScript } from "@/features/analytics";
 import { clientNamespaces } from "@/i18n/messages";
-import { isRtl, localeHome, routing } from "@/i18n/routing";
+import { pageMetadata } from "@/i18n/page-metadata";
+import { isRtl, routing } from "@/i18n/routing";
 import { BootScript } from "@/shared/components/boot-script";
 import { RootState } from "@/shared/components/root-state";
 import "@/styles/globals.css";
@@ -20,36 +21,25 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   const current = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const t = await getTranslations({ locale: current, namespace: "common" });
-  const title = t("meta.title");
-  const description = t("meta.description");
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title,
-    description,
-    alternates: {
-      canonical: localeHome(current),
-      languages: { en: localeHome("en"), ar: localeHome("ar"), "x-default": localeHome("en") },
-    },
-    openGraph: {
-      type: "website",
-      url: localeHome(current),
-      title,
-      description,
+    ...pageMetadata({
+      locale: current,
+      path: "/",
+      title: t("meta.title"),
+      description: t("meta.description"),
       siteName: t("name"),
-      locale: locale === "ar" ? "ar_IQ" : "en_US",
-    },
-    twitter: { card: "summary_large_image", title, description },
+      image: { url: `/og/${current}.jpg`, width: 1200, height: 630 },
+    }),
     authors: [{ name: "Fatima Nasser", url: siteConfig.url }],
     robots: isPreviewDeployment ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D0C" },
-    { media: "(prefers-color-scheme: light)", color: "#E8E2D5" },
-  ],
+  // The site opens dark whatever the system preference is; applyTheme / RootState keep this in step with the switch.
+  themeColor: siteConfig.themeColors.dark,
   colorScheme: "dark light",
 };
 

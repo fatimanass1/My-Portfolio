@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { siteConfig } from "@/config/site";
 
 export type Theme = "dark" | "light";
 
@@ -38,6 +39,14 @@ export function getTheme(): Theme {
 /** The whole theme swap: one attribute on <html>. No React state, no store update, nothing re-renders. */
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  syncThemeColor(theme);
+}
+
+/** Phones tint the browser toolbar with this meta tag: keep it equal to the page background. */
+export function syncThemeColor(theme: Theme) {
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((meta) => meta.setAttribute("content", siteConfig.themeColors[theme]));
 }
 
 /** Saves the choice (kept outside the view-transition callback so the swap itself stays minimal). */

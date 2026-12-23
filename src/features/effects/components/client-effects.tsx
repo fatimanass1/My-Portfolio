@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { playSound } from "@/shared/sound/sound-engine";
 import { usePreferences } from "@/shared/stores/preferences-store";
 import { useClickBursts } from "../hooks/use-click-bursts";
+import { useSectionLanding } from "../hooks/use-section-landing";
 import s from "./effects.module.css";
 
 const HOVER_TARGETS = "a,button,.pill,[data-sound]";
@@ -16,12 +17,14 @@ let consoleHintLogged = false;
 /**
  * Global, invisible-until-used effects:
  * - restores saved preferences (sound on/off)
+ * - section links land exactly on their section
  * - click fireworks + click / hover sounds
  * - fallbacks for browsers without scroll-driven animations
  * - a friendly hint for developers in the console
  */
 export function ClientEffects() {
   const bursts = useClickBursts();
+  useSectionLanding();
   const t = useTranslations("common");
   const locale = useLocale();
 
