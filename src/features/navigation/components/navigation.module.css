@@ -17,8 +17,8 @@
   border-radius: 999px;
   background: var(--nav);
   border: 1px solid var(--line);
+  /* Unprefixed only: the build adds -webkit- itself, and drops the standard property when both are written. */
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .logo {

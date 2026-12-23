@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale: current, namespace: "common" });
   const title = t("meta.title");
   const description = t("meta.description");
+  // The picture shown when the link is shared (WhatsApp, LinkedIn, X…).
+  const ogImage = { url: `/og/${current}.jpg`, width: 1200, height: 630, alt: title };
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -37,19 +39,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       title,
       description,
       siteName: t("name"),
-      locale: locale === "ar" ? "ar_IQ" : "en_US",
+      locale: current === "ar" ? "ar_IQ" : "en_US",
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [ogImage] },
     authors: [{ name: "Fatima Nasser", url: siteConfig.url }],
     robots: isPreviewDeployment ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D0C" },
-    { media: "(prefers-color-scheme: light)", color: "#E8E2D5" },
-  ],
+  // The site opens dark whatever the system preference is; applyTheme / RootState keep this in step with the switch.
+  themeColor: siteConfig.themeColors.dark,
   colorScheme: "dark light",
 };
 

@@ -74,6 +74,7 @@ src/
 | المشاريع (صور، روابط، تقنيات)         | `src/features/work/data/projects.ts`                                          |
 | نصوص المشاريع                         | `src/features/work/i18n/*.json`                                               |
 | الأرقام في «بنظرة سريعة»              | `src/features/highlights/data/stats.ts`                                       |
+| صورة المشاركة (واتساب، لينكدإن)       | `public/og/en.jpg` و `public/og/ar.jpg` (‎1200×630)                           |
 | السيرة الذاتية PDF                    | `public/cv/Fatima-Nasser-CV.pdf` + صور الصفحات في `features/cv-viewer/assets` |
 
 ---

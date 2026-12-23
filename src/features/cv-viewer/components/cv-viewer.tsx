@@ -3,7 +3,7 @@
 import { Download, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
+import { useRef } from "react";
 import { siteConfig } from "@/config/site";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
@@ -23,16 +23,18 @@ export default function CvViewer() {
   const t = useTranslations("cvViewer");
   const common = useTranslations("common");
   const closeCv = useUi((st) => st.closeCv);
-  const onClose = useCallback(() => closeCv(), [closeCv]);
-  useOverlay(true, onClose);
+  const dialog = useRef<HTMLDivElement>(null);
+  useOverlay(true, closeCv, dialog);
 
   return (
     <div
-      className={s.backdrop}
+      ref={dialog}
+      tabIndex={-1}
+      className={cn(s.backdrop, "outline-none")}
       role="dialog"
       aria-modal="true"
       aria-label={t("title")}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => e.target === e.currentTarget && closeCv()}
     >
       <div className={s.panel}>
         <div className={s.bar}>
@@ -60,7 +62,7 @@ export default function CvViewer() {
             >
               <ExternalLink size={17} aria-hidden />
             </a>
-            <button type="button" className="icon-btn" onClick={onClose} aria-label={common("close")} autoFocus>
+            <button type="button" className="icon-btn" onClick={closeCv} aria-label={common("close")}>
               <X size={17} aria-hidden />
             </button>
           </div>

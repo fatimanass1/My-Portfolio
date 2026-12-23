@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { getTheme, syncThemeColor } from "@/shared/stores/preferences-store";
 
 /**
  * Switching language re-mounts the root layout, and React then clears every attribute it doesn't own on <html>
@@ -19,6 +20,7 @@ export function RootState() {
     } catch {
       /* storage blocked — nothing to restore */
     }
+    syncThemeColor(getTheme());
   }, []);
 
   return null;

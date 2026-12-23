@@ -27,6 +27,17 @@ export const siteConfig = {
     github: { handle: "fatimanass1", url: "https://github.com/fatimanass1" },
     linkedin: { handle: "in/fatimanasser1", url: "https://www.linkedin.com/in/fatimanasser1/" },
   },
+  /** Facts for search engines (JSON-LD, see shared/components/structured-data.tsx). */
+  profile: {
+    names: { en: "Fatima Nasser", ar: "فاطمة ناصر" },
+    employer: "Simple Applicable Solutions",
+    university: "University of Technology, Iraq",
+    city: "Baghdad",
+    country: "IQ",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Web accessibility", "Arabic RTL interfaces"],
+  },
+  /** Browser toolbar colour on phones, per site theme (= --bg in tokens.css). */
+  themeColors: { dark: "#0B0D0C", light: "#E8E2D5" },
   /** Brand accent (lime). The light theme uses a darker "ink" version for contrast. */
   accent: "#BEE27C",
 } as const;
