@@ -27,6 +27,7 @@ Next.js 16 (App Router, Turbopack) · React 19 + React Compiler · TypeScript st
   - `src/lib` — generic helpers; `src/lib/server` is server-only (`env`, `http`, `supabase`, `visitor`)
   - `src/config` — `site.ts` (personal info/links) and `fonts.ts`
   - `src/styles` — `tokens.css`, `components.css`, `motion.css`, `globals.css`
+- **Project pages:** every slug in `src/features/work/data/slugs.ts` gets a static page (`/work/<slug>`, `/ar/work/<slug>`) and a sitemap entry. The page and the overlay opened from the home page render the same `CaseStudyArticle`. While the overlay is open the URL is the project's page, written with the native History API (`use-case-url.ts`): the router must keep thinking it is on the home page.
 - **Translations:** a new feature's namespace must be registered in `src/i18n/messages.ts` (the `loaders` map **and** the `Messages` type). Add it to `clientNamespaces` **only** if a Client Component uses it. The English JSON is the type source of truth, so `ar.json` must mirror its keys.
 
 ## Backend

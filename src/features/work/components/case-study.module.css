@@ -54,6 +54,7 @@
     border-color 0.3s;
 }
 .x:hover {
+  color: var(--text);
   transform: scale(1.05);
   border-color: var(--hover);
 }
@@ -77,6 +78,10 @@
   line-height: 1;
   letter-spacing: -0.045em;
   font-weight: 800;
+}
+/* Arabic letters reach further below the line: keep them clear of the text underneath */
+[dir="rtl"] .title {
+  line-height: 1.25;
 }
 
 .meta {
@@ -226,6 +231,7 @@
     transform 0.5s var(--ease-out-soft);
 }
 .next:hover {
+  color: var(--text);
   transform: translateY(-6px);
 }
 .arrow {

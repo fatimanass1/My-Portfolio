@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding: 140px 24px 56px;
+  padding: 140px 24px 104px; /* bottom: clears the floating chat and back-to-top buttons */
   border-top: 1px solid var(--line);
   background: var(--contact);
 }
@@ -39,11 +39,17 @@
   letter-spacing: -0.045em;
   font-weight: 800;
 }
+[dir="rtl"] .title {
+  line-height: 1.25; /* Arabic dots sit above and below the letters: 1.02 makes two lines touch */
+}
 .gradText {
   display: block;
   font-style: italic;
   font-weight: 300;
   padding-inline-end: 0.14em; /* room for the italic overhang so it isn't clipped */
+  /* The gradient is only painted inside the box: room for descenders and Arabic marks above / below the letters */
+  padding-block: 0.2em 0.3em;
+  margin-block: -0.2em -0.3em;
   background-image: var(--grad);
   background-clip: text;
   -webkit-background-clip: text;
@@ -223,7 +229,7 @@
   }
   .section {
     padding-top: 64px;
-    padding-bottom: 96px; /* clears the floating chat and back-to-top buttons */
+    padding-bottom: 96px;
   }
   .title {
     font-size: clamp(36px, 10.5vw, 44px);

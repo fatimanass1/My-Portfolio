@@ -12,7 +12,7 @@ const OPT_OUT = `try{var u=new URL(location.href),v=u.searchParams.get("notrack"
 /**
  * Umami Cloud tracker (cookie-less, anonymous → no consent banner needed).
  * `lazyOnload` = it loads after everything else, so it never touches LCP / TBT.
- * Page views for client navigations (language switch, `?case=`) come from Umami patching history.pushState/replaceState.
+ * Page views for client navigations (language switch, project pages) come from Umami patching history.pushState/replaceState.
  */
 export function UmamiScript() {
   // Vercel previews never load the tracker (besides `data-domains`, which already ignores other hosts).

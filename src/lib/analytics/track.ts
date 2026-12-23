@@ -18,13 +18,27 @@ type EventName =
 
 declare global {
   interface Window {
-    umami?: { track: (name: string, data?: Record<string, string | number>) => unknown };
+    umami?: {
+      track: {
+        (name: string, data?: Record<string, string | number>): unknown;
+        (payload: (defaults: Record<string, unknown>) => Record<string, unknown>): unknown;
+      };
+    };
   }
 }
 
 export function track(name: EventName, data?: Record<string, string | number>) {
   try {
     window.umami?.track(name, data);
+  } catch {
+    /* never break the UI */
+  }
+}
+
+/** Reports a page view for a URL that Umami can't notice by itself (it only watches the router's navigations). */
+export function trackPageView(url: string) {
+  try {
+    window.umami?.track((defaults) => ({ ...defaults, url }));
   } catch {
     /* never break the UI */
   }
