@@ -9,6 +9,8 @@
   --max-w: 1360px;
   --accent: #bee27c;
   --accent-ink: #bee27c;
+  /* How much of a bright project colour stays when it is used for small text (the rest is --text) */
+  --ink-bright: 62%;
   --grad: linear-gradient(100deg, #bee27c, #c9b3f5, #f7b99a, #bee27c);
 
   --bg: #0b0d0c;
@@ -58,6 +60,7 @@
 
 [data-theme="light"] {
   --accent-ink: #536336;
+  --ink-bright: 36%;
   --grad: linear-gradient(100deg, #536336, #6a4bc2, #c2582b, #5b6c3c);
 
   --bg: #e8e2d5;

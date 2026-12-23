@@ -22,6 +22,10 @@
   align-items: center;
 }
 
+.copy {
+  gap: 30px;
+}
+
 /* Parallax layers (move against the pointer) */
 .para {
   position: absolute;
@@ -594,7 +598,38 @@
     grid-template-columns: 1fr;
   }
 }
+/* Laptops: the name shrinks with the height of the window, so both buttons are on the first screen.
+   430px = everything else in the column (header, chip, tagline, intro, buttons and the gaps between them). */
+@media (min-width: 981px) and (max-height: 900px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 112px;
+    padding-bottom: 48px;
+  }
+  .grid {
+    align-items: start;
+  }
+  .copy {
+    gap: 20px;
+  }
+  .name {
+    font-size: clamp(56px, min(11.4vw, (100svh - 430px) / 1.72), 184px);
+  }
+  .calli {
+    width: clamp(240px, (100svh - 430px) * 1.6, 640px);
+  }
+  .rot {
+    font-size: 24px;
+  }
+  .intro {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}
 @media (max-width: 640px) {
+  .copy {
+    gap: 18px;
+  }
   .hero {
     padding-top: 104px !important;
     padding-bottom: 40px !important;

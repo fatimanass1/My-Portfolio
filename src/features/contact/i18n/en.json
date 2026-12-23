@@ -10,8 +10,7 @@
   "reachMe": "Reach me directly",
   "whatsappHint": "username",
   "marquee": ["Let’s work together", "Open to freelance"],
-  "copyright": "© 2026 Fatima Nasser — designed & coded by me",
+  "copyright": "© <year></year> Fatima Nasser — designed & coded by me",
   "eggHint": "<e>🤫</e> A secret room is hiding here. Try <link>clicking my name</link>.",
-  "teaser": "<e>🤫</e> A secret room is hiding here. <b>{count}</b> found the key. Try <link>clicking my name</link>.",
-  "whatsappText": "Hi Fatima, I’d like to start a project with you."
+  "teaser": "<e>🤫</e> A secret room is hiding here. <b>{count}</b> found the key. Try <link>clicking my name</link>."
 }
