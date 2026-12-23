@@ -1,69 +1,77 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useEffect, useRef } from "react";
+import { trackPageView } from "@/lib/analytics/track";
 import { useUi } from "@/shared/stores/ui-store";
-import { getProject } from "../data/projects";
+import { casePath, isProjectSlug, type ProjectSlug } from "../data/slugs";
 
-const PARAM = "case";
+/** Marks a history entry as "home page with a case study open over it" (not the project's own page). */
+const OVERLAY = "fnCaseOverlay";
 
-const readParam = () => new URLSearchParams(window.location.search).get(PARAM);
-
-/**
- * Changes the address bar without telling the Next.js router (it wraps `history.pushState / replaceState`).
- * After a plain "#work" link the current entry has no router state; the wrapper would save it as an entry the router
- * doesn't recognise, and going back to such an entry reloads the whole page.
- */
-const setUrl = (mode: "push" | "replace", url: string) =>
-  History.prototype[mode === "push" ? "pushState" : "replaceState"].call(window.history, window.history.state, "", url);
-
-function writeParam(slug: string | null, mode: "push" | "replace") {
-  const { pathname, search, hash } = window.location;
-  const params = new URLSearchParams(search);
-  if (slug) params.set(PARAM, slug);
-  else params.delete(PARAM);
-  const query = params.toString();
-
-  // Drop a "#work"-style hash from the entry we leave behind: closing the case study goes back to it, and with the
-  // hash the page would jump to that section instead of staying on the card the visitor opened.
-  if (mode === "push" && hash) setUrl("replace", pathname + search);
-  setUrl(mode, pathname + (query && `?${query}`));
+/** The case study that belongs to the current history entry, or null. */
+function readEntry(): ProjectSlug | null {
+  const slug = window.location.pathname.match(/\/work\/([^/]+)$/)?.[1];
+  const state = window.history.state as Record<string, unknown> | null;
+  // An entry of the router without our mark is the real page: the router renders that one itself.
+  return isProjectSlug(slug) && (!state || state[OVERLAY]) ? slug : null;
 }
 
 /**
- * Keeps the open case study in the URL (`?case=loom`):
- * - links to a case study are shareable
+ * Changes the address bar without telling the Next.js router (it wraps `history.pushState / replaceState`): for the
+ * router the visitor is still on the home page.
+ * After a plain "#work" link the current entry has no state at all. It must stay that way: the router reloads the
+ * whole page when it meets a state it didn't write.
+ */
+function setEntry(mode: "push" | "replace", url: string, overlay: boolean) {
+  const current = window.history.state as Record<string, unknown> | null;
+  const state = current && { ...current, [OVERLAY]: overlay || undefined };
+  History.prototype[mode === "push" ? "pushState" : "replaceState"].call(window.history, state, "", url);
+}
+
+/**
+ * Gives a case study opened on the home page the URL of the project's own page (`/work/loom`):
+ * - copying or reloading it leads to the real page
  * - the phone's back button closes the case study instead of leaving the site
  */
 export function useCaseUrl() {
   const caseSlug = useUi((s) => s.caseSlug);
+  const locale = useLocale();
   const pushed = useRef(false);
 
-  // URL → store (first load + back/forward buttons)
+  // URL → store (back / forward buttons)
   useEffect(() => {
+    const { openCase, closeCase } = useUi.getState();
     const sync = () => {
-      const slug = readParam();
-      const { openCase, closeCase } = useUi.getState();
-      if (slug && getProject(slug)) openCase(slug);
+      const slug = readEntry();
+      pushed.current = slug !== null;
+      if (slug) openCase(slug);
       else closeCase();
-      if (!slug) pushed.current = false;
     };
-    sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      closeCase(); // leaving the home page: it must not come back with a case study open
+    };
   }, []);
 
   // store → URL
   useEffect(() => {
-    const current = readParam();
-    if (caseSlug === current) return;
-    if (caseSlug) {
-      writeParam(caseSlug, pushed.current ? "replace" : "push");
+    if (caseSlug === readEntry()) return;
+    if (isProjectSlug(caseSlug)) {
+      const { pathname, search, hash } = window.location;
+      const url = casePath(locale, caseSlug);
+      // Drop a "#work"-style hash from the entry we leave behind: closing the case study goes back to it, and with the
+      // hash the page would jump to that section instead of staying on the card the visitor opened.
+      if (!pushed.current && hash) setEntry("replace", pathname + search, false);
+      setEntry(pushed.current ? "replace" : "push", url, true);
       pushed.current = true;
+      // Applies to this entry only: after a reload the project's page starts at its top, not at the home page's position.
+      window.history.scrollRestoration = "manual";
+      trackPageView(url);
     } else if (pushed.current) {
       pushed.current = false;
       window.history.back();
-    } else {
-      writeParam(null, "replace");
     }
-  }, [caseSlug]);
+  }, [caseSlug, locale]);
 }

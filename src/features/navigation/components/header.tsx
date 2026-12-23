@@ -1,29 +1,37 @@
 import { FileText } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { localeHome } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { navLinks, type NavLinkId } from "../data/nav-links";
 import { MenuButton, MobileMenu } from "./mobile-menu";
+import { SectionLink } from "./section-link";
 import { LanguageToggle, SoundToggle, ThemeToggle } from "./toggles";
 import s from "./navigation.module.css";
 
-export async function Header() {
-  const [t, common] = await Promise.all([getTranslations("navigation"), getTranslations("common")]);
+/** `subpage`: the sections live on another page, so every link leads to the home page first. */
+export async function Header({ subpage = false }: { subpage?: boolean }) {
+  const [t, common, locale] = await Promise.all([
+    getTranslations("navigation"),
+    getTranslations("common"),
+    getLocale(),
+  ]);
+  const home = subpage ? localeHome(locale) : "";
   const labels = Object.fromEntries(navLinks.map((id) => [id, t(`links.${id}`)])) as Record<NavLinkId, string>;
 
   return (
     <>
       <header className={s.header}>
         <nav aria-label={t("mainNav")} className={s.nav}>
-          <a href="#top" className={cn("disp", s.logo)} dir="ltr">
+          <SectionLink home={home} id="top" className={cn("disp", s.logo)} dir="ltr">
             Fatima
-          </a>
+          </SectionLink>
 
           <div className={s.links}>
             {navLinks.map((id) => (
-              <a key={id} className={s.link} href={`#${id}`}>
+              <SectionLink key={id} home={home} id={id} className={s.link}>
                 {labels[id]}
-              </a>
+              </SectionLink>
             ))}
           </div>
 
@@ -35,15 +43,22 @@ export async function Header() {
               CV
               <FileText size={15} aria-hidden />
             </OpenCvButton>
-            <a href="#contact" className={cn("btn btn-primary", s.talk)}>
+            <SectionLink home={home} id="contact" className={cn("btn btn-primary", s.talk)}>
               {t("talk")}
-            </a>
+            </SectionLink>
             <MenuButton label={t("menu")} />
           </div>
         </nav>
       </header>
 
-      <MobileMenu labels={labels} menu={t("menu")} close={common("close")} talk={t("talk")} viewCv={common("viewCv")} />
+      <MobileMenu
+        home={home}
+        labels={labels}
+        menu={t("menu")}
+        close={common("close")}
+        talk={t("talk")}
+        viewCv={common("viewCv")}
+      />
     </>
   );
 }
