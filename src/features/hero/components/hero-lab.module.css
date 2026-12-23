@@ -407,6 +407,13 @@
   }
 }
 
+/* Low laptop windows */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .lab {
+    zoom: 0.84;
+  }
+}
+
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
 @keyframes build {
   0% {
