@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { play } from "@/shared/sound/use-sound";
@@ -21,8 +21,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   const openCase = useUi((st) => st.openCase);
   const scroller = useRef<HTMLDivElement>(null);
 
-  const onClose = useCallback(() => closeCase(), [closeCase]);
-  useOverlay(true, onClose);
+  useOverlay(true, closeCase, scroller);
 
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
@@ -41,16 +40,23 @@ export default function CaseStudy({ project }: { project: Project }) {
   }, [project.slug]);
 
   return (
-    <div ref={scroller} className={s.case} role="dialog" aria-modal="true" aria-label={p("title")}>
+    <div
+      ref={scroller}
+      tabIndex={-1}
+      className={cn(s.case, "outline-none")}
+      role="dialog"
+      aria-modal="true"
+      aria-label={p("title")}
+    >
       <div className={s.top}>
-        <button type="button" className={s.x} onClick={onClose}>
+        <button type="button" className={s.x} onClick={closeCase}>
           <ArrowLeft className="flip" size={18} aria-hidden />
           {t("case.back")}
         </button>
         <span className="mono text-[13px] text-muted2" dir="ltr">
           {num(index + 1)} / {num(projects.length)}
         </span>
-        <button type="button" className={cn(s.x, s.xRound)} onClick={onClose} aria-label={common("close")}>
+        <button type="button" className={cn(s.x, s.xRound)} onClick={closeCase} aria-label={common("close")}>
           <X size={18} aria-hidden />
         </button>
       </div>

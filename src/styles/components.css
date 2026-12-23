@@ -29,6 +29,10 @@
   font-weight: 700;
   text-wrap: balance;
 }
+/* Arabic dots sit above and below the letters: 1.02 makes two lines touch */
+[dir="rtl"] .sec-h {
+  line-height: 1.2;
+}
 .sec-it {
   font-style: italic;
   font-weight: 300;

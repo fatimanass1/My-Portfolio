@@ -8,11 +8,25 @@ const PARAM = "case";
 
 const readParam = () => new URLSearchParams(window.location.search).get(PARAM);
 
+/**
+ * Changes the address bar without telling the Next.js router (it wraps `history.pushState / replaceState`).
+ * After a plain "#work" link the current entry has no router state; the wrapper would save it as an entry the router
+ * doesn't recognise, and going back to such an entry reloads the whole page.
+ */
+const setUrl = (mode: "push" | "replace", url: string) =>
+  History.prototype[mode === "push" ? "pushState" : "replaceState"].call(window.history, window.history.state, "", url);
+
 function writeParam(slug: string | null, mode: "push" | "replace") {
-  const url = new URL(window.location.href);
-  if (slug) url.searchParams.set(PARAM, slug);
-  else url.searchParams.delete(PARAM);
-  window.history[mode === "push" ? "pushState" : "replaceState"](null, "", url);
+  const { pathname, search, hash } = window.location;
+  const params = new URLSearchParams(search);
+  if (slug) params.set(PARAM, slug);
+  else params.delete(PARAM);
+  const query = params.toString();
+
+  // Drop a "#work"-style hash from the entry we leave behind: closing the case study goes back to it, and with the
+  // hash the page would jump to that section instead of staying on the card the visitor opened.
+  if (mode === "push" && hash) setUrl("replace", pathname + search);
+  setUrl(mode, pathname + (query && `?${query}`));
 }
 
 /**

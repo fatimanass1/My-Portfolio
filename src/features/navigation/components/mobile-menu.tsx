@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { OpenCvButton } from "@/shared/components/open-cv-button";
 import { useOverlay } from "@/shared/hooks/use-overlay";
 import { useUi } from "@/shared/stores/ui-store";
@@ -36,12 +36,20 @@ export function MobileMenu({ labels, menu, close, talk, viewCv }: Props) {
   const open = useUi((st) => st.menuOpen);
   const setMenu = useUi((st) => st.setMenu);
   const onClose = useCallback(() => setMenu(false), [setMenu]);
-  useOverlay(open, onClose);
+  const dialog = useRef<HTMLDivElement>(null);
+  useOverlay(open, onClose, dialog);
 
   if (!open) return null;
 
   return (
-    <div className={s.menu} role="dialog" aria-modal="true" aria-label={menu}>
+    <div
+      ref={dialog}
+      tabIndex={-1}
+      className={`${s.menu} outline-none`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={menu}
+    >
       <div className={s.menuTop}>
         <span className={`disp ${s.logo}`} dir="ltr">
           Fatima

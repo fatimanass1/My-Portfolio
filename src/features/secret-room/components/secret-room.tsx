@@ -2,7 +2,7 @@
 
 import { CodeXml, FileText, Gift, Mail, Share, X, Zap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { siteConfig, siteHost, whatsappUrl } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { SparkleIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
@@ -76,8 +76,10 @@ export default function SecretRoom() {
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
 
-  const onClose = useCallback(() => (badgeUrl ? setBadgeUrl(null) : close()), [badgeUrl, close]);
-  useOverlay(true, onClose);
+  const room = useRef<HTMLDivElement>(null);
+  const badge = useRef<HTMLDivElement>(null);
+  useOverlay(true, close, room);
+  useOverlay(badgeUrl !== null, () => setBadgeUrl(null), badge);
 
   const makeBadge = async () => {
     setDrawing(true);
@@ -109,7 +111,9 @@ export default function SecretRoom() {
       <FlightLayer stars={flight.stars} rect={flight.rect} go={flight.go} />
 
       <div
-        className={cn(s.room, flight.viaFlight && s.via, flight.phase === "measuring" && s.measuring)}
+        ref={room}
+        tabIndex={-1}
+        className={cn(s.room, "outline-none", flight.viaFlight && s.via, flight.phase === "measuring" && s.measuring)}
         role="dialog"
         aria-modal="true"
         aria-label={t("title")}
@@ -283,7 +287,14 @@ export default function SecretRoom() {
       </div>
 
       {badgeUrl && (
-        <div className={s.badge} role="dialog" aria-modal="true" aria-label={t("badge.button")}>
+        <div
+          ref={badge}
+          tabIndex={-1}
+          className={cn(s.badge, "outline-none")}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("badge.button")}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- generated data URL */}
           <img src={badgeUrl} alt={t("badge.alt")} />
           <div className="flex flex-wrap justify-center gap-3">
