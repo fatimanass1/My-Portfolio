@@ -1,6 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
 import { localeHome } from "@/i18n/routing";
+import { JsonLd } from "./json-ld";
+
+/** The one id for Fatima in the structured data: other pages point to it as the author. */
+export const personId = `${siteConfig.url}/#person`;
 
 /** schema.org data (JSON-LD): tells search engines who this page is about and which profiles are the same person. */
 export async function StructuredData() {
@@ -16,7 +20,7 @@ export async function StructuredData() {
     inLanguage: locale,
     mainEntity: {
       "@type": "Person",
-      "@id": `${siteConfig.url}/#person`,
+      "@id": personId,
       name: t("name"),
       alternateName: Object.values(profile.names).filter((name) => name !== t("name")),
       jobTitle: t("role"),
@@ -30,11 +34,5 @@ export async function StructuredData() {
     },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      // "<" is escaped so no text can ever close the script tag.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
+  return <JsonLd data={data} />;
 }

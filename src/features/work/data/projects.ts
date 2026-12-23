@@ -17,6 +17,7 @@ import innovateWizard from "../assets/innovate-iraq-wizard.webp";
 import loomContact from "../assets/loom-contact.webp";
 import loomHero from "../assets/loom-hero.webp";
 import loomProfile from "../assets/loom-profile.webp";
+import type { ProjectSlug } from "./slugs";
 
 /**
  * Everything about a project that does NOT change with the language.
@@ -45,9 +46,6 @@ export type Project = {
     blob: string;
   };
 };
-
-export const projectSlugs = ["innovate-iraq", "ictj", "assessiq", "hr-erp", "accounting", "loom"] as const;
-export type ProjectSlug = (typeof projectSlugs)[number];
 
 export const projects: Project[] = [
   {
@@ -156,5 +154,8 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** The project after this one (the last one leads back to the first). */
+export const nextProject = (project: Project) => projects[(projects.indexOf(project) + 1) % projects.length];
 
 export const getProject = (slug: string | null) => projects.find((p) => p.slug === slug) ?? null;

@@ -68,14 +68,16 @@ src/
 
 ### تعديل المحتوى بسرعة
 
-| أريد أغيّر…                           | الملف                                                                         |
-| ------------------------------------- | ----------------------------------------------------------------------------- |
-| الإيميل، واتساب، الروابط، رابط الموقع | `src/config/site.ts`                                                          |
-| المشاريع (صور، روابط، تقنيات)         | `src/features/work/data/projects.ts`                                          |
-| نصوص المشاريع                         | `src/features/work/i18n/*.json`                                               |
-| الأرقام في «بنظرة سريعة»              | `src/features/highlights/data/stats.ts`                                       |
-| صورة المشاركة (واتساب، لينكدإن)       | `public/og/en.jpg` و `public/og/ar.jpg` (‎1200×630)                           |
-| السيرة الذاتية PDF                    | `public/cv/Fatima-Nasser-CV.pdf` + صور الصفحات في `features/cv-viewer/assets` |
+| أريد أغيّر…                            | الملف                                                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| الإيميل، واتساب، الروابط، رابط الموقع  | `src/config/site.ts`                                                          |
+| المشاريع (صور، روابط، تقنيات)          | `src/features/work/data/projects.ts`                                          |
+| إضافة مشروع (يُنشئ صفحته `/work/slug`) | الاسم في `src/features/work/data/slugs.ts` ثم `projects.ts` ونصوص `i18n`      |
+| صورة مشاركة كل مشروع (1200×630)        | `src/features/work/assets/share/` و `src/features/work/data/share-images.ts`  |
+| نصوص المشاريع                          | `src/features/work/i18n/*.json`                                               |
+| الأرقام في «بنظرة سريعة»               | `src/features/highlights/data/stats.ts`                                       |
+| صورة المشاركة (واتساب، لينكدإن)        | `public/og/en.jpg` و `public/og/ar.jpg` (‎1200×630)                           |
+| السيرة الذاتية PDF                     | `public/cv/Fatima-Nasser-CV.pdf` + صور الصفحات في `features/cv-viewer/assets` |
 
 ---
 

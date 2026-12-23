@@ -1,16 +1,17 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { Orb } from "@/shared/components/orb";
 import { SectionLabel } from "@/shared/components/section-label";
 import { projects } from "../data/projects";
+import { casePath } from "../data/slugs";
 import { CardTilt } from "./card-tilt";
 import { CaseButton } from "./case-button";
 import s from "./work.module.css";
 
 export async function Work() {
-  const t = await getTranslations("work");
+  const [t, locale] = await Promise.all([getTranslations("work"), getLocale()]);
 
   return (
     <section
@@ -67,7 +68,7 @@ export async function Work() {
                     ))}
                   </div>
                   <div className="flex flex-wrap items-center gap-6 text-[15px] max-sm:gap-4">
-                    <CaseButton slug={p.slug} label={t("caseBtn")} />
+                    <CaseButton slug={p.slug} href={casePath(locale, p.slug)} label={t("caseBtn")} />
                     {p.live ? (
                       <a className="lnk" href={p.live} target="_blank" rel="noopener" style={{ color: p.theme.ink }}>
                         {t("live")}
