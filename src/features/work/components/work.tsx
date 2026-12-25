@@ -24,7 +24,9 @@ export async function Work() {
           className="gridbg"
           style={{ maskImage: "linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent)" }}
         />
-        <Orb color="var(--accent)" size={560} opacity={0.12} style={{ right: -200, top: "55%" }} />
+        <Orb color="var(--violet)" size={600} opacity={0.16} style={{ left: -200, top: "20%" }} />
+        <Orb color="var(--accent)" size={560} opacity={0.12} delay="-7s" style={{ right: -200, top: "55%" }} />
+        <Orb color="#F4A6C0" size={500} opacity={0.12} delay="-3s" style={{ left: "20%", bottom: -100 }} />
       </div>
 
       <div className="relative mx-auto max-w-[var(--max-w)]">

@@ -4,6 +4,9 @@ import { cn } from "@/lib/cn";
 import { parseQuote } from "../utils/parse-quote";
 import s from "./philosophy.module.css";
 
+const BORDERS = ["var(--accent)", "#C9B3F5", "#8FD3F4", "#F7B99A"];
+const INKS = ["var(--accent-ink)", "var(--lilac)", "var(--sky)", "var(--peach)"];
+
 export async function Philosophy() {
   const t = await getTranslations("philosophy");
   const words = parseQuote(t("quote"));
@@ -13,6 +16,7 @@ export async function Philosophy() {
     <section className={cn(s.section, "cv-auto")} aria-label={t("label")}>
       <div className={s.pin}>
         <div className={s.orb} aria-hidden />
+        <div className={s.orb2} aria-hidden />
         <div className="dots opacity-50" aria-hidden />
 
         <div className={s.inner}>
@@ -44,8 +48,10 @@ export async function Philosophy() {
 
           <div className={s.principles}>
             {principles.map((pr, i) => (
-              <div key={pr.title} className={s.pr}>
-                <span className="mono text-xs text-accent-ink">0{i + 1}</span>
+              <div key={pr.title} className={s.pr} style={{ borderTopColor: BORDERS[i] }}>
+                <span className="mono text-xs" style={{ color: INKS[i] }}>
+                  0{i + 1}
+                </span>
                 <b className="disp">{pr.title}</b>
                 <span>{pr.text}</span>
               </div>
