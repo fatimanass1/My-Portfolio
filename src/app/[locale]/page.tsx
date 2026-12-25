@@ -35,10 +35,10 @@ export default function HomePage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <HeroMarquee />
-        <Work />
-        <Highlights />
         <About />
         <Services />
+        <Highlights />
+        <Work />
         <Philosophy />
         <Journey />
         <Stack />
