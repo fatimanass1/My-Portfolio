@@ -59,7 +59,7 @@ export const projects: Project[] = [
     gallery: [innovateWizard, innovateAdmin],
     theme: {
       card: "var(--card1)",
-      ink: "color-mix(in srgb, #a8c55a 62%, var(--text))",
+      ink: "color-mix(in srgb, #a8c55a var(--ink-bright), var(--text))",
       screen: "#1E1A2B",
       grad: "linear-gradient(135deg, #262E14, #6B8527 55%, #C4DE72)",
       blob: "#C4DE72",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     gallery: [accountingRules, accountingAccounts],
     theme: {
       card: "var(--card6)",
-      ink: "color-mix(in srgb, #3ddbb4 62%, var(--text))",
+      ink: "color-mix(in srgb, #3ddbb4 var(--ink-bright), var(--text))",
       screen: "#0C1417",
       grad: "linear-gradient(135deg, #0A3B46, #0B5563 55%, #3DDBB4)",
       blob: "#3DDBB4",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     gallery: [loomProfile, loomContact],
     theme: {
       card: "var(--card5)",
-      ink: "color-mix(in srgb, #d0de67 62%, var(--text))",
+      ink: "color-mix(in srgb, #d0de67 var(--ink-bright), var(--text))",
       screen: "#0E1008",
       grad: "linear-gradient(135deg, #2B3008, #A3B52A 55%, #E4EE8A)",
       blob: "#E4EE8A",

@@ -10,15 +10,14 @@ import { Orb } from "@/shared/components/orb";
 import { SectionLabel } from "@/shared/components/section-label";
 import { TrackedLink } from "@/shared/components/tracked-link";
 import { CopyButton } from "./copy-button";
+import { CurrentYear } from "./current-year";
 import { SecretTeaser } from "./secret-teaser";
 import s from "./contact.module.css";
-
-const MARQ_COLORS = ["var(--accent-ink)", "var(--lilac)", "var(--peach)", "var(--pink)"];
 
 export async function Contact() {
   const [t, common] = await Promise.all([getTranslations("contact"), getTranslations("common")]);
   const marquee = t.raw("marquee") as string[];
-  const startProjectUrl = whatsappUrl(t("whatsappText"));
+  const startProjectUrl = whatsappUrl(common("whatsappText"));
   const { github, linkedin } = siteConfig.socials;
 
   return (
@@ -28,9 +27,8 @@ export async function Contact() {
       style={{ "--cv-h": "855px", "--cv-hm": "1147px" } as CSSProperties}
       data-loop-zone
     >
-      <div aria-hidden className="gridbg gridmove opacity-80" />
+      <div aria-hidden className="gridbg opacity-80" />
       <Orb color="var(--accent)" size={600} opacity={0.14} style={{ left: "50%", top: 120, marginLeft: -300 }} />
-      <Orb color="var(--violet)" size={380} opacity={0.16} delay="-4s" style={{ left: "10%", top: 0 }} />
 
       <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-16">
         <div className={s.grid}>
@@ -79,7 +77,7 @@ export async function Contact() {
               </div>
 
               <div className={s.row}>
-                <span className={s.icon} style={{ color: "var(--lilac)" }}>
+                <span className={s.icon} style={{ color: "var(--accent-ink)" }}>
                   <Mail size={23} aria-hidden />
                 </span>
                 <span className={s.txt}>
@@ -102,9 +100,16 @@ export async function Contact() {
                 </span>
                 <span className={s.txt}>
                   <span className={cn(s.lb, "mono")}>WhatsApp · {t("whatsappHint")}</span>
-                  <span className={s.val} dir="ltr">
+                  <TrackedLink
+                    channel="whatsapp"
+                    className={s.val}
+                    href={startProjectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir="ltr"
+                  >
                     @{siteConfig.whatsappUsername}
-                  </span>
+                  </TrackedLink>
                 </span>
                 <CopyButton
                   text={siteConfig.whatsappUsername}
@@ -150,7 +155,7 @@ export async function Contact() {
               marquee.map((w, i) => (
                 <span key={`${r}-${i}`} className={cn("contents", r >= 2 && s.extra)}>
                   <span className={(r + i) % 2 ? "m-out" : undefined}>{w}</span>
-                  <span style={{ color: MARQ_COLORS[(r * 2 + i) % 4] }}>✦</span>
+                  <span className="text-accent-ink">✦</span>
                 </span>
               )),
             )}
@@ -158,7 +163,9 @@ export async function Contact() {
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-7 max-sm:flex-col max-sm:items-start max-sm:gap-3 max-sm:pt-6">
-          <span className="mono text-[13px] leading-relaxed text-muted2 max-sm:text-xs">{t("copyright")}</span>
+          <span className="mono text-[13px] leading-relaxed text-muted2 max-sm:text-xs">
+            {t.rich("copyright", { year: () => <CurrentYear initial={new Date().getFullYear()} /> })}
+          </span>
           <BackToTopLink className={cn(s.top, "mono")}>{common("backToTop")}</BackToTopLink>
         </footer>
       </div>

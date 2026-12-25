@@ -22,6 +22,10 @@
   align-items: center;
 }
 
+.copy {
+  gap: 30px;
+}
+
 /* Parallax layers (move against the pointer) */
 .para {
   position: absolute;
@@ -31,9 +35,6 @@
 }
 .para1 {
   transform: translate(calc((var(--fx) - 0.5) * -50px), calc((var(--fy) - 0.5) * -50px));
-}
-.para2 {
-  transform: translate(calc((var(--fx) - 0.5) * 36px), calc((var(--fy) - 0.5) * 36px));
 }
 
 /* Cursor glow */
@@ -169,10 +170,10 @@
   mask-size: 200% 200%;
   mask-repeat: no-repeat;
   mask-position: 50% 50%;
-  /* `steps()` = ~30 fps for this slow ambient drift → half the repaint work, same look */
+  /* `steps()` = 15 fps for this slow ambient drift → very little repaint work */
   animation:
     inkin 1s calc(3.4s + var(--intro-shift)) both,
-    wander 12s steps(90) infinite;
+    wander 20s steps(300) infinite;
 }
 .hero[data-active] .ink {
   animation: inkin 1s calc(3.4s + var(--intro-shift)) both;
@@ -188,7 +189,6 @@
   background-clip: text;
   -webkit-background-clip: text;
   background-size: 300% 100%;
-  animation: flow 3.6s steps(108) infinite alternate;
   transition:
     transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
     filter 0.4s;
@@ -226,6 +226,11 @@
 }
 :global(:root:not([data-intro="skip"])) .ink {
   animation-play-state: running, paused;
+}
+/* These play a fixed number of times: none of it may be lost behind the splash */
+:global(:root:not([data-intro="skip"])) .track,
+:global(:root:not([data-intro="skip"])) .scrollLine::after {
+  animation-play-state: paused;
 }
 
 /* Hovering a letter lifts it in both layers (outline + ink); its direct neighbours on the same line lean in.
@@ -327,6 +332,8 @@
 }
 .hintArrow {
   color: var(--accent-ink);
+}
+:is(.nameBox, .calli):is(:hover, [data-armed], [data-look]) .hintArrow {
   animation: hintPoint 0.9s ease-in-out infinite;
 }
 /* Phones: there is no room under the name, so the label sits in the free corner next to the first line */
@@ -461,7 +468,7 @@
   text-wrap: pretty;
 }
 
-/* ── Rotating words ── */
+/* ── Rotating words: they roll once, then rest on the first one ── */
 .rot {
   display: flex;
   align-items: center;
@@ -489,7 +496,7 @@
 .track {
   display: flex;
   flex-direction: column;
-  animation: wordroll 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+  animation: wordroll 12s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 .track span {
   display: block;
@@ -497,10 +504,7 @@
   line-height: 1.5em;
   white-space: nowrap;
   font-weight: 700;
-  background-image: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 
 /* Scroll cue */
@@ -519,7 +523,7 @@
   width: 100%;
   height: 40%;
   background: var(--text);
-  animation: drip 2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  animation: drip 2s cubic-bezier(0.6, 0, 0.4, 1) 3 both;
 }
 @keyframes drip {
   from {
@@ -594,7 +598,38 @@
     grid-template-columns: 1fr;
   }
 }
+/* Laptops: the name shrinks with the height of the window, so both buttons are on the first screen.
+   430px = everything else in the column (header, chip, tagline, intro, buttons and the gaps between them). */
+@media (min-width: 981px) and (max-height: 900px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 112px;
+    padding-bottom: 48px;
+  }
+  .grid {
+    align-items: start;
+  }
+  .copy {
+    gap: 20px;
+  }
+  .name {
+    font-size: clamp(56px, min(11.4vw, (100svh - 430px) / 1.72), 184px);
+  }
+  .calli {
+    width: clamp(240px, (100svh - 430px) * 1.6, 640px);
+  }
+  .rot {
+    font-size: 24px;
+  }
+  .intro {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}
 @media (max-width: 640px) {
+  .copy {
+    gap: 18px;
+  }
   .hero {
     padding-top: 104px !important;
     padding-bottom: 40px !important;
@@ -666,14 +701,6 @@
 }
 
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
-@keyframes flow {
-  from {
-    background-position: 0% 0;
-  }
-  to {
-    background-position: 100% 0;
-  }
-}
 @keyframes wordroll {
   0%,
   20% {
@@ -713,7 +740,7 @@
   animation: none;
 }
 :global(:root[data-switched]) .ink {
-  animation: wander 12s steps(90) infinite;
+  animation: wander 20s steps(300) infinite;
 }
 :global(:root[data-switched]) .hero[data-active] .ink {
   animation: none;

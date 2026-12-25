@@ -63,7 +63,6 @@ export default function SecretRoom() {
   const [dots] = useState(makeSkyDots);
   const code = useCopy();
   const giftWhatsapp = whatsappUrl(t("gift.whatsappText", { code: siteConfig.secretCode }));
-  const wa = useCopy(2000);
   const [badgeUrl, setBadgeUrl] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
 
@@ -268,10 +267,15 @@ export default function SecretRoom() {
                   <FileText size={18} aria-hidden />
                   {common("viewCv")}
                 </button>
-                <button type="button" className={s.act} onClick={() => wa.copy(siteConfig.whatsappUsername)}>
+                <a
+                  className={s.act}
+                  href={whatsappUrl(common("whatsappText"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <WhatsAppIcon size={18} style={{ color: "#25D366" }} />
-                  {wa.copied ? t("whatsappCopied") : "WhatsApp"}
-                </button>
+                  WhatsApp
+                </a>
                 <a className={s.act} href={`mailto:${siteConfig.email}`}>
                   <Mail size={18} color="#C9B3F5" aria-hidden />
                   {common("email")}
