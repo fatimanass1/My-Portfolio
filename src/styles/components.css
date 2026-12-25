@@ -60,6 +60,21 @@
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
 }
+/* Moving grid: the pattern lives on a pseudo-element that slides with `transform`
+   (GPU-composited) instead of animating background-position (repaints every frame). */
+.gridmove {
+  overflow: hidden;
+  background-image: none;
+}
+.gridmove::before {
+  content: "";
+  position: absolute;
+  inset: -72px 0 0 -72px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: gridpan 20s linear infinite;
+}
 
 /*
   Soft glowing orbs. The design used `filter: blur(90px)`, which is very expensive
@@ -76,6 +91,7 @@
     transparent 100%
   );
   transform: scale(1.35);
+  animation: orb-drift 16s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
@@ -164,12 +180,12 @@
 }
 .btn-cv {
   color: var(--text);
-  border: 1px solid var(--line2);
+  border: 1px solid var(--lilac);
   background: transparent;
 }
 .btn-cv:hover {
-  color: var(--bg);
-  background: var(--text);
+  color: var(--on-lilac);
+  background: var(--lilac);
 }
 .btn-case,
 .btn-case:hover {
@@ -281,7 +297,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: marq 52s linear infinite;
+  animation: marq 34s linear infinite;
 }
 .track.rev {
   animation-direction: reverse;
@@ -294,7 +310,7 @@
   -webkit-text-stroke: 1px var(--stroke);
 }
 
-/* Green "available" dot: pulses three times, then rests */
+/* Green "available" pulse dot */
 .c-dot {
   position: relative;
   flex-shrink: 0;
@@ -310,7 +326,7 @@
   inset: 0;
   border-radius: inherit;
   background: inherit;
-  animation: ping 1.8s ease-out 3;
+  animation: ping 1.8s ease-out infinite;
 }
 
 /* Sparkle star */

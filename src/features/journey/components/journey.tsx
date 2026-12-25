@@ -7,12 +7,11 @@ import s from "./journey.module.css";
 
 type Item = { year: string; title: string; text: string };
 
-/** The current step is filled, the next one is dashed. */
-const DOTS: (CSSProperties | undefined)[] = [
-  undefined,
-  undefined,
-  { background: "var(--accent)" },
-  { borderStyle: "dashed" },
+const DOTS: CSSProperties[] = [
+  { borderColor: "var(--lilac)" },
+  { borderColor: "var(--sky)" },
+  { background: "var(--accent)", borderColor: "var(--accent-ink)" },
+  { borderColor: "var(--peach)", borderStyle: "dashed" },
 ];
 
 export async function Journey() {
@@ -27,7 +26,7 @@ export async function Journey() {
     >
       <div className="deco" aria-hidden>
         <div className={s.stripes} />
-        <Orb color="var(--accent)" size={520} opacity={0.12} style={{ right: -120, top: "20%" }} />
+        <Orb color="var(--violet)" size={520} opacity={0.2} style={{ right: -120, top: "20%" }} />
       </div>
 
       <div className={s.layout}>
@@ -35,7 +34,7 @@ export async function Journey() {
           <SectionLabel>{t("label")}</SectionLabel>
           <h2 className="sec-h disp">
             {t("title.a")}
-            <span className="it sec-it text-accent-ink">{t("title.b")}</span>
+            <span className="it sec-it text-lilac">{t("title.b")}</span>
           </h2>
           <p className="m-0 max-w-[400px] text-[17px] text-muted max-sm:text-[15px]">{t("text")}</p>
         </div>

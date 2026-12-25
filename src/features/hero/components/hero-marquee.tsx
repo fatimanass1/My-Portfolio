@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/cn";
 import s from "./hero.module.css";
 
+const STAR_COLORS = ["var(--accent-ink)", "var(--lilac)", "var(--peach)"];
+
 /** Big scrolling band of keywords under the hero. */
 export async function HeroMarquee() {
   const t = await getTranslations("hero");
@@ -16,7 +18,7 @@ export async function HeroMarquee() {
           return (
             <span key={i} className="contents">
               <span className={k % 2 ? "m-out" : undefined}>{w}</span>
-              <span className="text-accent-ink">✦</span>
+              <span style={{ color: STAR_COLORS[k % 3] }}>✦</span>
             </span>
           );
         })}

@@ -5,12 +5,13 @@ type OrbProps = {
   size: number | [number, number];
   /** intensity before the theme multiplier (--orbk) */
   opacity: number;
+  delay?: string;
   className?: string;
   style?: CSSProperties;
 };
 
 /** Soft ambient glow (decorative). */
-export function Orb({ color, size, opacity, className, style }: OrbProps) {
+export function Orb({ color, size, opacity, delay, className, style }: OrbProps) {
   const [w, h] = Array.isArray(size) ? size : [size, size];
   return (
     <div
@@ -22,6 +23,7 @@ export function Orb({ color, size, opacity, className, style }: OrbProps) {
           width: w,
           height: h,
           opacity: `calc(${opacity} * var(--orbk))`,
+          animationDelay: delay,
           ...style,
         } as CSSProperties
       }

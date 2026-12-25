@@ -27,14 +27,10 @@
   color: #0b0d0c;
   border-color: #bee27c;
 }
-.tech:hover .dot {
-  background: currentColor;
-}
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--accent-ink);
 }
 
 @media (max-width: 640px) {

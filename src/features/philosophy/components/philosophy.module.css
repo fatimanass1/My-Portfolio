@@ -26,9 +26,24 @@
   top: 50%;
   margin: -210px 0 0 -350px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), #9b7bf0, #f7b99a);
   mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
-  opacity: calc(0.16 * var(--orbk));
+  opacity: calc(0.3 * var(--orbk));
+}
+.orb2 {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #9b7bf0, color-mix(in srgb, #9b7bf0 30%, transparent) 60%, transparent);
+  opacity: calc(0.22 * var(--orbk));
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+:global(html[data-lite]) .orb2 {
+  animation: none;
 }
 
 .inner {
@@ -130,7 +145,7 @@
   border-radius: 20px;
   background: var(--tile);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--accent-ink);
+  border-top: 2px solid;
   transition:
     transform 0.5s var(--ease-out-soft),
     border-color 0.4s,
@@ -214,6 +229,7 @@
 @media (prefers-reduced-motion: reduce) {
   .word,
   .orb,
+  .orb2,
   .line,
   .quoteMark,
   .hl::after,
@@ -281,13 +297,20 @@
   .text,
   .sign,
   .pr,
-  .orb {
+  .orb,
+  .orb2 {
     animation: none;
   }
   .orb {
     width: 380px;
     height: 240px;
     margin: -120px 0 0 -190px;
+  }
+  .orb2 {
+    width: 320px;
+    height: 320px;
+    right: -120px;
+    top: -80px;
   }
   @supports (animation-timeline: view()) {
     .text,
@@ -340,6 +363,14 @@
 }
 
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(70px, -50px) scale(1.18);
+  }
+}
 /* Words rise into focus (opacity + translate only: a blur filter on every word was too heavy to scroll). `translate`/`scale` (not `transform`) keep the highlighter's own transform free. */
 @keyframes word-in {
   from {

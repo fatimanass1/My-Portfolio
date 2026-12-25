@@ -18,7 +18,8 @@ export async function About() {
     >
       <div className="deco" aria-hidden>
         <div className="dots" />
-        <Orb color="var(--accent)" size={460} opacity={0.14} style={{ left: -160, top: "38%" }} />
+        <Orb color="var(--violet)" size={520} opacity={0.22} style={{ right: -140, top: 40 }} />
+        <Orb color="var(--accent)" size={460} opacity={0.14} delay="-8s" style={{ left: -160, bottom: -80 }} />
       </div>
 
       <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-14">
@@ -26,7 +27,7 @@ export async function About() {
           <SectionLabel>{t("label")}</SectionLabel>
           <h2 className="sec-h disp max-w-[900px]">
             {t("title.a")}
-            <span className="it sec-it text-accent-ink">{t("title.b")}</span>
+            <span className="it sec-it text-lilac">{t("title.b")}</span>
             {t("title.c")}
           </h2>
         </div>
@@ -45,14 +46,14 @@ export async function About() {
           </div>
 
           <div style={{ "--i": 1 } as CSSProperties} className={cn("up-item tile flex flex-col gap-3.5", s.s2)}>
-            <GraduationCap size={28} strokeWidth={1.6} color="var(--accent-ink)" aria-hidden />
+            <GraduationCap size={28} strokeWidth={1.6} color="var(--lilac)" aria-hidden />
             <span className="mono text-xs text-muted2">{t("education.label")}</span>
             <span className={cn("disp", s.tileTitle)}>{t("education.title")}</span>
             <span className="text-[15px] text-muted">{t("education.text")}</span>
           </div>
 
           <div style={{ "--i": 2 } as CSSProperties} className={cn("up-item tile flex flex-col gap-3.5", s.s2)}>
-            <ArrowUpRight className="flip" size={28} strokeWidth={1.6} color="var(--accent-ink)" aria-hidden />
+            <ArrowUpRight className="flip" size={28} strokeWidth={1.6} color="var(--peach)" aria-hidden />
             <span className="mono text-xs text-muted2">{t("focus.label")}</span>
             <span className={cn("disp", s.tileTitle)} dir="ltr" style={{ textAlign: "start" }}>
               {t("focus.title")}
@@ -78,7 +79,7 @@ export async function About() {
               {t("availability.title")}
             </span>
             <span className="max-w-[420px] text-[15px] text-muted">{t("availability.text")}</span>
-            <a className="lnk self-start text-[15px] text-accent-ink" href="#contact">
+            <a className="lnk self-start text-[15px] text-peach" href="#contact">
               {t("availability.cta")}
               <ArrowRight className="flip" size={14} aria-hidden />
             </a>
