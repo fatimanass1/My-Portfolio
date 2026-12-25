@@ -14,8 +14,6 @@ import { CurrentYear } from "./current-year";
 import { SecretTeaser } from "./secret-teaser";
 import s from "./contact.module.css";
 
-const MARQ_COLORS = ["var(--accent-ink)", "var(--lilac)", "var(--peach)", "var(--pink)"];
-
 export async function Contact() {
   const [t, common] = await Promise.all([getTranslations("contact"), getTranslations("common")]);
   const marquee = t.raw("marquee") as string[];
@@ -29,9 +27,8 @@ export async function Contact() {
       style={{ "--cv-h": "855px", "--cv-hm": "1147px" } as CSSProperties}
       data-loop-zone
     >
-      <div aria-hidden className="gridbg gridmove opacity-80" />
+      <div aria-hidden className="gridbg opacity-80" />
       <Orb color="var(--accent)" size={600} opacity={0.14} style={{ left: "50%", top: 120, marginLeft: -300 }} />
-      <Orb color="var(--violet)" size={380} opacity={0.16} delay="-4s" style={{ left: "10%", top: 0 }} />
 
       <div className="relative mx-auto flex max-w-[var(--max-w)] flex-col gap-16">
         <div className={s.grid}>
@@ -80,7 +77,7 @@ export async function Contact() {
               </div>
 
               <div className={s.row}>
-                <span className={s.icon} style={{ color: "var(--lilac)" }}>
+                <span className={s.icon} style={{ color: "var(--accent-ink)" }}>
                   <Mail size={23} aria-hidden />
                 </span>
                 <span className={s.txt}>
@@ -158,7 +155,7 @@ export async function Contact() {
               marquee.map((w, i) => (
                 <span key={`${r}-${i}`} className={cn("contents", r >= 2 && s.extra)}>
                   <span className={(r + i) % 2 ? "m-out" : undefined}>{w}</span>
-                  <span style={{ color: MARQ_COLORS[(r * 2 + i) % 4] }}>✦</span>
+                  <span className="text-accent-ink">✦</span>
                 </span>
               )),
             )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { play } from "@/shared/sound/use-sound";
 import s from "./hero-lab.module.css";
@@ -35,11 +35,47 @@ const delay = (d: number) => ({ animationDelay: `${d}s` }) as CSSProperties;
 
 /**
  * "Interface lab": a mini-site that builds itself, gets "shipped" by a fake cursor, and flips to show its code.
- * Everything is CSS-driven (one 10s loop) — the only state is the Preview / Code tab.
+ * Everything is CSS-driven: the 10s story plays once, while the stage is on screen (on phones it sits below the fold).
  */
 export function HeroLab({ name, role, dir, labels }: Props) {
   const [tab, setTab] = useState<Tab>("preview");
   const code = tab === "code";
+  const stage = useRef<HTMLDivElement>(null);
+
+  // The story plays once, so it waits until someone can see it: the intro is over and the stage is on screen.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const root = document.documentElement;
+    let onScreen = false;
+    let state: "new" | "waiting" | "started" = "new";
+
+    const update = () => {
+      const wait = !onScreen || root.dataset.intro !== "skip";
+      if (!wait && state === "waiting") {
+        // whatever ran before this was hidden: start from the first frame
+        for (const a of el.getAnimations({ subtree: true })) {
+          if (a instanceof CSSAnimation && (a.effect as KeyframeEffect).target !== el) a.currentTime = 0;
+        }
+      }
+      if (state !== "started") state = wait ? "waiting" : "started";
+      el.toggleAttribute("data-wait", wait);
+    };
+    const introWatch = new MutationObserver(update);
+    introWatch.observe(root, { attributes: true, attributeFilter: ["data-intro"] });
+    const io = new IntersectionObserver(
+      ([en]) => {
+        onScreen = en.intersectionRatio >= 0.4;
+        update();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      introWatch.disconnect();
+    };
+  }, []);
 
   const choose = (next: Tab) => {
     play("click");
@@ -47,7 +83,7 @@ export function HeroLab({ name, role, dir, labels }: Props) {
   };
 
   return (
-    <div dir="ltr" className={cn(s.lab, "fade-in")} style={{ "--d": "2.8s" } as CSSProperties}>
+    <div ref={stage} dir="ltr" className={cn(s.lab, "fade-in")} style={{ "--d": "2.8s" } as CSSProperties}>
       <div className={s.tilt}>
         <div className={s.win}>
           <div className={s.bar}>

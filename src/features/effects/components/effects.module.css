@@ -9,7 +9,7 @@
   transform-origin: left;
   transform: scaleX(var(--sp, 0));
   pointer-events: none;
-  background: linear-gradient(90deg, var(--accent), #c9b3f5, #f7b99a);
+  background: var(--accent-ink);
 }
 [dir="rtl"] .bar {
   transform-origin: right;

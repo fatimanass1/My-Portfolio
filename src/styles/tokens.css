@@ -16,7 +16,7 @@
   --bg: #0b0d0c;
   --bg2: #0e110f;
   --bg3: #0d0f0e;
-  --band: linear-gradient(90deg, #0e110f, #15131c 50%, #0e110f);
+  --band: linear-gradient(90deg, #0e110f, #131810 50%, #0e110f);
   --text: #edf1ea;
   --muted: #b9c1b6;
   --muted2: #9ba39a;
@@ -51,7 +51,7 @@
   --frame: #1b201c;
   --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #172014, #0b0d0c 70%);
   --sec2: linear-gradient(180deg, #0b0d0c, #0f1211 40%, #0b0d0c);
-  --sec4: linear-gradient(180deg, #0b0d0c, #100e15 50%, #0b0d0c);
+  --sec4: linear-gradient(180deg, #0b0d0c, #0f120f 50%, #0b0d0c);
   --orbk: 1;
   --grain-img: url("/grain-dark.png");
   --grain-op: 0.04;
@@ -66,7 +66,7 @@
   --bg: #e8e2d5;
   --bg2: #e1dacb;
   --bg3: #e2dbcc;
-  --band: linear-gradient(90deg, #d9e3c9, #dcd3ec 50%, #ebd6c8);
+  --band: linear-gradient(90deg, #e2dfcd, #d6dfc2 50%, #e2dfcd);
   --text: #1d211e;
   --muted: #3f4641;
   --muted2: #545b55;
@@ -100,8 +100,8 @@
   --card6: linear-gradient(150deg, #b6e0d4, #e9e3d7 68%);
   --frame: #efeadf;
   --contact: radial-gradient(ellipse 80% 60% at 50% 100%, #cfe0b5, #e8e2d5 70%);
-  --sec2: linear-gradient(180deg, #e8e2d5, #d9e2e6 45%, #e8e2d5);
-  --sec4: linear-gradient(180deg, #e8e2d5, #ddd4ec 50%, #e8e2d5);
+  --sec2: linear-gradient(180deg, #e8e2d5, #dfdfcc 45%, #e8e2d5);
+  --sec4: linear-gradient(180deg, #e8e2d5, #dfdfcc 50%, #e8e2d5);
   --orbk: 1.6;
   --grain-img: url("/grain-light.png");
   --grain-op: 0.06;

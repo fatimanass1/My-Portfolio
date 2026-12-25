@@ -11,10 +11,10 @@ import s from "./stack.module.css";
  * Widths are estimated (≈88px of padding + dot + gap per tag, ≈10.2px per character) and deliberately a little low.
  */
 const COVER_PX = 2600;
-const SPEED = 29; // px per second — the pace the marquee always had
-const estimateWidth = (row: [string, string][]) => row.reduce((w, [name]) => w + 88 + name.length * 10.2, 0);
+const SPEED = 20; // px per second
+const estimateWidth = (row: string[]) => row.reduce((w, name) => w + 88 + name.length * 10.2, 0);
 
-function loopOf(row: [string, string][]) {
+function loopOf(row: string[]) {
   const copies = Math.max(1, Math.ceil(COVER_PX / (0.9 * estimateWidth(row))));
   const set = Array.from({ length: copies }, () => row).flat();
   return { set, seconds: Math.round(estimateWidth(set) / SPEED) };
@@ -42,9 +42,9 @@ export async function Stack() {
           return (
             <div key={r} className="mrow up-item overflow-hidden py-2" style={{ "--i": r } as CSSProperties}>
               <div className={cn("track gap-4 pe-4", r === 1 && "rev")} style={{ animationDuration: `${seconds}s` }}>
-                {[...set, ...set].map(([name, color], i) => (
+                {[...set, ...set].map((name, i) => (
                   <span key={i} className={s.tech} aria-hidden={i >= row.length || undefined}>
-                    <span className={s.dot} style={{ background: color }} />
+                    <span className={s.dot} />
                     {name}
                   </span>
                 ))}
