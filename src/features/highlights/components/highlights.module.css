@@ -75,6 +75,7 @@
 }
 .num::after {
   content: var(--suffix, "");
+  color: var(--accent-ink);
 }
 
 /* Short colour bar: grows from the inline start (transform only) */
@@ -82,6 +83,7 @@
   display: block;
   width: 28px;
   height: 3px;
+  background: var(--accent-ink);
   margin-block-start: 18px;
   border-radius: 3px;
   transform-origin: left center;

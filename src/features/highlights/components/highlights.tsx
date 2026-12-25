@@ -25,7 +25,7 @@ export async function Highlights() {
           <SectionLabel>✦ {t("label")}</SectionLabel>
           <h2 className="sec-h disp max-w-[900px]">
             {t("title.a")}
-            <span className="it sec-it text-lilac">{t("title.b")}</span>
+            <span className="it sec-it text-accent-ink">{t("title.b")}</span>
           </h2>
         </div>
 
@@ -40,9 +40,9 @@ export async function Highlights() {
                 <span
                   aria-hidden
                   className={cn(s.num, "disp")}
-                  style={{ color: st.color, "--to": st.value, "--suffix": `"${st.suffix}"` } as CSSProperties}
+                  style={{ "--to": st.value, "--suffix": `"${st.suffix}"` } as CSSProperties}
                 />
-                <span aria-hidden className={s.bar} style={{ background: st.color }} />
+                <span aria-hidden className={s.bar} />
                 <span className={cn(s.title, "disp")}>{t(`stats.${st.key}.title`)}</span>
                 <span className={s.text}>{t(`stats.${st.key}.text`)}</span>
               </div>

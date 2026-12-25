@@ -62,7 +62,7 @@
   min-height: 58px !important;
 }
 
-/* Card with a rotating gradient border */
+/* Card with a light that travels around its border while the pointer is on it */
 .card {
   position: relative;
   border-radius: 32px;
@@ -75,8 +75,14 @@
   content: "";
   position: absolute;
   inset: -60%;
-  background: conic-gradient(from 0deg, transparent 0 60%, #bee27c 72%, #c9b3f5 84%, #f7b99a 94%, transparent 100%);
-  animation: spin 7s linear infinite;
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--accent) 88%, transparent 100%);
+  animation: spin 7s linear infinite paused;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.card:hover::before {
+  opacity: 1;
+  animation-play-state: running;
 }
 .cardIn {
   position: relative;
@@ -193,17 +199,17 @@
   line-height: 1.15;
   gap: 36px;
   align-items: center;
-  animation-duration: 30s;
+  animation-duration: 46s;
 }
 /* Phones: only two of the four repeats are rendered (half is still wider than the screen, so the loop stays seamless).
-   The strip is half as wide, which keeps the animated layer small enough to stay smooth; 16s = the same ~45px/s as
-   the band under the hero. */
+   The strip is half as wide, which keeps the animated layer small enough to stay smooth; 24s keeps the same
+   slow pace as the band under the hero. */
 @media (max-width: 640px) {
   .extra {
     display: none;
   }
   .marqTrack {
-    animation-duration: 16s;
+    animation-duration: 24s;
   }
 }
 

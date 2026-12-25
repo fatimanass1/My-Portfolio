@@ -17,7 +17,7 @@
   content: "";
   position: absolute;
   inset: -60%;
-  background: conic-gradient(from 0deg, transparent 0 62%, #bee27c 75%, #c9b3f5 86%, #f7b99a 94%, transparent 100%);
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--accent) 88%, transparent 100%);
   animation: spin 4.5s linear infinite paused;
   opacity: 0;
   transition: opacity 0.5s;
@@ -69,6 +69,8 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line2);
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   transition: transform 0.7s var(--ease-spring);
 }
 .card:hover .icon {
