@@ -36,6 +36,9 @@
 .para1 {
   transform: translate(calc((var(--fx) - 0.5) * -50px), calc((var(--fy) - 0.5) * -50px));
 }
+.para2 {
+  transform: translate(calc((var(--fx) - 0.5) * 36px), calc((var(--fy) - 0.5) * 36px));
+}
 
 /* Cursor glow */
 .glow {
@@ -170,10 +173,10 @@
   mask-size: 200% 200%;
   mask-repeat: no-repeat;
   mask-position: 50% 50%;
-  /* `steps()` = 15 fps for this slow ambient drift → very little repaint work */
+  /* `steps()` = ~30 fps for this slow ambient drift → half the repaint work, same look */
   animation:
     inkin 1s calc(3.4s + var(--intro-shift)) both,
-    wander 20s steps(300) infinite;
+    wander 12s steps(90) infinite;
 }
 .hero[data-active] .ink {
   animation: inkin 1s calc(3.4s + var(--intro-shift)) both;
@@ -189,6 +192,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   background-size: 300% 100%;
+  animation: flow 3.6s steps(108) infinite alternate;
   transition:
     transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
     filter 0.4s;
@@ -226,11 +230,6 @@
 }
 :global(:root:not([data-intro="skip"])) .ink {
   animation-play-state: running, paused;
-}
-/* These play a fixed number of times: none of it may be lost behind the splash */
-:global(:root:not([data-intro="skip"])) .track,
-:global(:root:not([data-intro="skip"])) .scrollLine::after {
-  animation-play-state: paused;
 }
 
 /* Hovering a letter lifts it in both layers (outline + ink); its direct neighbours on the same line lean in.
@@ -332,8 +331,6 @@
 }
 .hintArrow {
   color: var(--accent-ink);
-}
-:is(.nameBox, .calli):is(:hover, [data-armed], [data-look]) .hintArrow {
   animation: hintPoint 0.9s ease-in-out infinite;
 }
 /* Phones: there is no room under the name, so the label sits in the free corner next to the first line */
@@ -468,7 +465,7 @@
   text-wrap: pretty;
 }
 
-/* ── Rotating words: they roll once, then rest on the first one ── */
+/* ── Rotating words ── */
 .rot {
   display: flex;
   align-items: center;
@@ -496,7 +493,7 @@
 .track {
   display: flex;
   flex-direction: column;
-  animation: wordroll 12s cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: wordroll 10s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 .track span {
   display: block;
@@ -504,7 +501,10 @@
   line-height: 1.5em;
   white-space: nowrap;
   font-weight: 700;
-  color: var(--accent-ink);
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Scroll cue */
@@ -523,7 +523,7 @@
   width: 100%;
   height: 40%;
   background: var(--text);
-  animation: drip 2s cubic-bezier(0.6, 0, 0.4, 1) 3 both;
+  animation: drip 2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 }
 @keyframes drip {
   from {
@@ -701,6 +701,14 @@
 }
 
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
+@keyframes flow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
 @keyframes wordroll {
   0%,
   20% {
@@ -740,7 +748,7 @@
   animation: none;
 }
 :global(:root[data-switched]) .ink {
-  animation: wander 20s steps(300) infinite;
+  animation: wander 12s steps(90) infinite;
 }
 :global(:root[data-switched]) .hero[data-active] .ink {
   animation: none;

@@ -16,8 +16,7 @@ const letters = (word: string, base: number, offset: number) =>
     c,
     k: `L${offset + i}`,
     d: `${(base + i * 0.06).toFixed(2)}s`,
-    /** where this letter sits on the colour gradient that runs through both words */
-    at: `${Math.round(((offset + i) / 11) * 100)}% 0`,
+    fd: `${(-(offset + i) * 0.3).toFixed(2)}s`,
   }));
 
 function EnglishName({ first, last, full }: { first: string; last: string; full: string }) {
@@ -39,7 +38,7 @@ function EnglishName({ first, last, full }: { first: string; last: string; full:
         {lines.map((line, li) => (
           <span key={li} className={li ? s.line2 : s.line}>
             {line.map((l) => (
-              <span key={l.k} className={cn(s.ik, l.k)} style={{ backgroundPosition: l.at }}>
+              <span key={l.k} className={cn(s.ik, l.k)} style={{ animationDelay: l.fd }}>
                 {l.c}
               </span>
             ))}
@@ -69,7 +68,7 @@ function ArabicName({ first, last, full }: { first: string; last: string; full: 
               attributeName="gradientTransform"
               type="translate"
               values="-0.3 0; 0.3 0; -0.3 0"
-              dur="14s"
+              dur="7s"
               repeatCount="indefinite"
             />
           </linearGradient>
@@ -114,7 +113,10 @@ export async function Hero() {
       <div aria-hidden className={s.canvas} />
       <div aria-hidden className={cn(s.para, s.para1)}>
         <Orb color="var(--accent)" size={520} opacity={0.22} style={{ left: -120, top: 80 }} />
-        <Orb color="var(--violet)" size={460} opacity={0.16} style={{ right: -80, top: -60 }} />
+        <Orb color="var(--violet)" size={460} opacity={0.28} delay="-6s" style={{ right: -80, top: -60 }} />
+      </div>
+      <div aria-hidden className={cn(s.para, s.para2)}>
+        <Orb color="#F7B99A" size={380} opacity={0.2} delay="-11s" style={{ right: "22%", bottom: -160 }} />
       </div>
       <div aria-hidden className={s.glow} />
 
