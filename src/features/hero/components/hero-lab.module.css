@@ -1,4 +1,4 @@
-/* "Interface lab": a fixed 500×560 stage. Every loop is 10s so the story stays in sync:
+/* "Interface lab": a fixed 500×560 stage. The story plays ONCE (10s), then the stage rests:
    build (0–6%) → cursor clicks "Ship it" (~40%) → progress fills (43–55%) → toast (55–82%) → cursor clicks Code (~83%). */
 .lab {
   position: relative;
@@ -146,12 +146,14 @@
   margin-left: 2px;
   vertical-align: -2px;
   background: #edf1ea;
+}
+.flip.code .caret {
   animation: caret 1s steps(1) infinite;
 }
 
-/* The card builds itself, holds, then fades out and starts over. */
+/* The card builds itself and stays. */
 .bld {
-  animation: build 10s cubic-bezier(0.2, 0.8, 0.2, 1) infinite backwards;
+  animation: build 10s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 .cover {
   height: 64px;
@@ -219,7 +221,7 @@
   background: rgba(11, 13, 12, 0.18);
   transform-origin: left;
   transform: scaleX(0);
-  animation: prog 10s linear infinite;
+  animation: prog 10s linear both;
 }
 .toast {
   position: absolute;
@@ -239,7 +241,7 @@
   white-space: nowrap;
   transform: translate(-50%, 20px);
   opacity: 0;
-  animation: toast 10s cubic-bezier(0.3, 1.5, 0.5, 1) infinite;
+  animation: toast 10s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
 .toast i {
   width: 16px;
@@ -271,32 +273,25 @@
   font-size: 13px;
   color: var(--text);
 }
-/* Weak devices (<html data-lite>): the floating satellites stand still */
-:global(html[data-lite]) :is(.s1, .s2, .s3) {
-  animation: none !important;
-}
 .s1 {
   right: -6px;
   top: 30px;
   transform: translateZ(70px);
-  animation: float 6s ease-in-out infinite;
 }
 .s2 {
   left: -10px;
   bottom: 72px;
   transform: translateZ(90px);
-  animation: float 7s ease-in-out -2s infinite;
 }
 .s3 {
   right: 4px;
   bottom: 40px;
   transform: translateZ(50px);
-  animation: float 8s ease-in-out -4s infinite;
 }
 .ring {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: ring 10s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  animation: ring 10s cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 .lang {
   position: relative;
@@ -310,10 +305,10 @@
   font-weight: 700;
   color: var(--text);
   font-size: 14px;
-  animation: lang 6s ease-in-out infinite;
+  animation: langA 10s ease-in-out both;
 }
 .lang span + span {
-  animation-delay: -3s;
+  animation-name: langB;
   text-align: right;
 }
 .sw {
@@ -334,12 +329,12 @@
   top: 0;
   z-index: 5;
   pointer-events: none;
-  animation: cur 10s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+  animation: cur 10s cubic-bezier(0.65, 0, 0.25, 1) both;
 }
 .cursor svg {
   display: block;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-  animation: click 10s ease infinite;
+  animation: click 10s ease;
 }
 .cursor b {
   position: absolute;
@@ -354,14 +349,17 @@
   white-space: nowrap;
 }
 
-/* Reduced motion: the lab is fully built and static — no cursor, no build loop, no float, no toast. */
+/* The story waits until the stage is on screen (set by HeroLab) */
+.lab[data-wait] *,
+.lab[data-wait] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: the lab is fully built and static — no cursor, no story, no toast. */
 @media (prefers-reduced-motion: reduce) {
   .bld,
   .ship::after,
   .toast,
-  .s1,
-  .s2,
-  .s3,
   .lang span,
   .caret {
     animation: none;
@@ -407,6 +405,13 @@
   }
 }
 
+/* Low laptop windows */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .lab {
+    zoom: 0.84;
+  }
+}
+
 /* Keyframes must live in the same CSS Module that uses them (module names are scoped). */
 @keyframes build {
   0% {
@@ -414,14 +419,9 @@
     transform: translateY(12px) scale(0.96);
   }
   6%,
-  88% {
+  100% {
     opacity: 1;
     transform: none;
-  }
-  94%,
-  100% {
-    opacity: 0;
-    transform: translateY(-6px);
   }
 }
 @keyframes prog {
@@ -456,42 +456,49 @@
     transform: translate(-50%, 10px);
   }
 }
-@keyframes float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
-}
 @keyframes ring {
   0%,
   8% {
     stroke-dashoffset: 100;
   }
   40%,
-  90% {
+  100% {
     stroke-dashoffset: 0;
   }
-  100% {
-    stroke-dashoffset: 100;
-  }
 }
-@keyframes lang {
+/* "Hello" turns into "أهلاً" and back */
+@keyframes langA {
   0%,
   40% {
     opacity: 1;
     transform: none;
   }
-  50%,
-  90% {
+  45%,
+  85% {
     opacity: 0;
     transform: translateY(-8px);
   }
+  90%,
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes langB {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 @keyframes cur {
@@ -511,11 +518,13 @@
   80% {
     transform: translate(394px, 114px);
   }
-  92% {
+  90% {
     transform: translate(394px, 114px);
+    opacity: 1;
   }
   100% {
-    transform: translate(430px, 500px);
+    transform: translate(430px, 150px);
+    opacity: 0;
   }
 }
 @keyframes click {

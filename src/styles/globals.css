@@ -136,10 +136,6 @@
   html[data-lite] .grain {
     display: none;
   }
-  html[data-lite] .orb,
-  html[data-lite] .gridmove::before {
-    animation: none;
-  }
 
   /* While the reveal runs, nothing else may animate: element colour transitions (hundreds of them would fight the
      reveal and force a repaint every frame) and the fixed full-screen grain layer. */

@@ -3,11 +3,10 @@
 import { Mail, MessageCircleMore, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, type CSSProperties } from "react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappUrl } from "@/config/site";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/cn";
 import { LinkedInIcon, WhatsAppIcon } from "@/shared/components/brand-icons";
-import { useCopy } from "@/shared/hooks/use-copy";
 import { useUi } from "@/shared/stores/ui-store";
 import s from "./quick-contact.module.css";
 
@@ -19,7 +18,6 @@ export function QuickContact() {
   const common = useTranslations("common");
   const open = useUi((st) => st.fabOpen);
   const setFab = useUi((st) => st.setFab);
-  const { copied, copy } = useCopy(2000);
 
   useEffect(() => {
     if (!open) return;
@@ -55,20 +53,19 @@ export function QuickContact() {
           </span>
           LinkedIn
         </a>
-        <button
-          type="button"
+        <a
           className={s.item}
-          onClick={() => {
-            track("contact_click", { channel: "whatsapp" });
-            void copy(siteConfig.whatsappUsername);
-          }}
+          href={whatsappUrl(common("whatsappText"))}
+          target="_blank"
+          rel="noopener noreferrer"
           style={delay(".02s")}
+          onClick={() => track("contact_click", { channel: "whatsapp" })}
         >
           <span className={s.ic} style={{ background: "#1DA851" }}>
             <WhatsAppIcon size={18} />
           </span>
-          <span aria-live="polite">{copied ? t("whatsappCopied") : "WhatsApp"}</span>
-        </button>
+          WhatsApp
+        </a>
       </div>
 
       <button

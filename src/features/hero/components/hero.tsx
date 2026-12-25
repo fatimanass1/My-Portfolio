@@ -16,7 +16,8 @@ const letters = (word: string, base: number, offset: number) =>
     c,
     k: `L${offset + i}`,
     d: `${(base + i * 0.06).toFixed(2)}s`,
-    fd: `${(-(offset + i) * 0.3).toFixed(2)}s`,
+    /** where this letter sits on the colour gradient that runs through both words */
+    at: `${Math.round(((offset + i) / 11) * 100)}% 0`,
   }));
 
 function EnglishName({ first, last, full }: { first: string; last: string; full: string }) {
@@ -38,7 +39,7 @@ function EnglishName({ first, last, full }: { first: string; last: string; full:
         {lines.map((line, li) => (
           <span key={li} className={li ? s.line2 : s.line}>
             {line.map((l) => (
-              <span key={l.k} className={cn(s.ik, l.k)} style={{ animationDelay: l.fd }}>
+              <span key={l.k} className={cn(s.ik, l.k)} style={{ backgroundPosition: l.at }}>
                 {l.c}
               </span>
             ))}
@@ -68,7 +69,7 @@ function ArabicName({ first, last, full }: { first: string; last: string; full: 
               attributeName="gradientTransform"
               type="translate"
               values="-0.3 0; 0.3 0; -0.3 0"
-              dur="7s"
+              dur="14s"
               repeatCount="indefinite"
             />
           </linearGradient>
@@ -113,15 +114,12 @@ export async function Hero() {
       <div aria-hidden className={s.canvas} />
       <div aria-hidden className={cn(s.para, s.para1)}>
         <Orb color="var(--accent)" size={520} opacity={0.22} style={{ left: -120, top: 80 }} />
-        <Orb color="var(--violet)" size={460} opacity={0.28} delay="-6s" style={{ right: -80, top: -60 }} />
-      </div>
-      <div aria-hidden className={cn(s.para, s.para2)}>
-        <Orb color="#F7B99A" size={380} opacity={0.2} delay="-11s" style={{ right: "22%", bottom: -160 }} />
+        <Orb color="var(--violet)" size={460} opacity={0.16} style={{ right: -80, top: -60 }} />
       </div>
       <div aria-hidden className={s.glow} />
 
       <div className={s.grid}>
-        <div className="flex min-w-0 flex-col gap-[30px] max-sm:gap-[18px]">
+        <div className={cn(s.copy, "flex min-w-0 flex-col")}>
           <div className={cn(s.term, "fade-in mono")} style={delay("2.2s")}>
             <b>~/fatima</b>
             <i>$</i>
